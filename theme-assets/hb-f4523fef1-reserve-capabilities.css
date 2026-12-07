@@ -1,0 +1,134 @@
+body[data-page="reserve-v7"] #v7-discover,
+body[data-page="reserve-v7"] #v7-design.reserve-detail-section {
+  background: #000;
+}
+
+body[data-page="reserve-v7"] #v7-discover {
+  height: auto;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding-block: clamp(86px, 11svh, 128px) clamp(96px, 12svh, 140px);
+}
+
+body[data-page="reserve-v7"] #v7-discover .v7-card-stage {
+  height: auto;
+  min-height: 0;
+  position: relative;
+  top: auto;
+  overflow: visible;
+  padding: 0;
+}
+
+body[data-page="reserve-v7"] #v7-discover .v7-section-heading {
+  padding-block: 0;
+  margin-bottom: clamp(28px, 4svh, 48px);
+}
+
+body[data-page="reserve-v7"] #v7-discover .v7-card-window {
+  overflow: auto hidden;
+  scrollbar-width: none;
+  padding: 0;
+  overscroll-behavior-x: contain;
+}
+
+body[data-page="reserve-v7"] #v7-discover .v7-card-track {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: max-content;
+  max-width: none;
+  height: auto;
+  gap: clamp(14px, 2vw, 26px);
+  padding-inline: max(var(--v7-margin), calc((100vw - clamp(440px, 58vw, 820px)) / 2));
+}
+
+body[data-page="reserve-v7"] #v7-discover .v7-capability {
+  width: clamp(440px, 58vw, 820px);
+  height: clamp(270px, min(48svh, calc(100svh - 410px)), 500px);
+  margin: 0;
+  transition: none;
+}
+
+body[data-page="reserve-v7"] #v7-discover .v7-capability-copy {
+  align-self: center;
+  min-width: 0;
+}
+
+.v7-capability-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(24px, 4svh, 46px);
+  padding-block: 5px;
+}
+
+.v7-capability-controls button {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  padding: 10px;
+  border-radius: 50%;
+  border: 1px solid #ffffff30;
+  color: #f3f4f8;
+  background: #ffffff10;
+  scroll-margin-block: 84px 14px;
+}
+
+.v7-capability-controls button:hover:not(:disabled) { background: #ffffff27; }
+.v7-capability-controls button:focus-visible {
+  outline: 2px solid #ff4865;
+  outline-offset: 3px;
+}
+.v7-capability-controls button:disabled { opacity: .45; }
+.v7-capability-controls svg { width: 21px; height: 21px; }
+.v7-capability-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+body[data-page="reserve-v7"] #v7-design.reserve-detail-section {
+  background: linear-gradient(#080b0f 75%, #000);
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding-block: clamp(80px, 13svh, 128px) clamp(76px, 11svh, 110px);
+}
+
+body[data-page="reserve-v7"] #v7-design .reserve-detail-frame { min-width: 0; }
+
+body[data-page="reserve-v7"] #v7-design .reserve-detail-stage {
+  height: clamp(230px, 55svh, 670px);
+  min-height: 0;
+  max-height: none;
+}
+
+@media (max-width: 700px) {
+  body[data-page="reserve-v7"] #v7-discover { padding-block: 84px 94px; }
+  body[data-page="reserve-v7"] #v7-discover .v7-card-track { padding-inline: calc(var(--v7-margin) + 7px); }
+  body[data-page="reserve-v7"] #v7-discover .v7-capability {
+    display: grid;
+    grid-template: clamp(184px, 30svh, 290px) minmax(0, 1fr) / 1fr;
+    width: calc(100vw - 2 * var(--v7-margin) - 14px);
+    height: auto;
+  }
+  body[data-page="reserve-v7"] #v7-discover .v7-capability-film { height: auto; }
+  body[data-page="reserve-v7"] #v7-discover .v7-capability-copy { align-self: start; padding: 22px; }
+  body[data-page="reserve-v7"] #v7-discover .v7-capability h3 { font-size: clamp(25px, 7vw, 34px); }
+  body[data-page="reserve-v7"] #v7-design .reserve-detail-stage { height: clamp(235px, 49svh, 440px); }
+  body[data-page="reserve-v7"] #v7-design .reserve-detail-presets button { padding-inline: clamp(9px, 3.2vw, 18px); }
+}
+
+@media (max-width: 700px) and (max-height: 730px) {
+  body[data-page="reserve-v7"] #v7-discover .v7-section-heading { margin-bottom: 22px; }
+  body[data-page="reserve-v7"] #v7-discover .v7-capability {
+    grid-template-rows: clamp(164px, 28svh, 205px) minmax(0, 1fr);
+  }
+  body[data-page="reserve-v7"] #v7-discover .v7-capability-copy { padding-block: 17px; }
+}
+
+.spring-gallery { touch-action: pan-y pinch-zoom; cursor: grab; }
+.spring-gallery.is-dragging { cursor: grabbing; user-select: none; }
+.spring-gallery .reserve-gallery-slide { animation: none; }
+.spring-gallery :is(img, video) { user-select: none; }

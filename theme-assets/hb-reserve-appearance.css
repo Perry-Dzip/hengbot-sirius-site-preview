@@ -1,0 +1,234 @@
+/* An explicit appearance selection applies to reserve surfaces throughout the page. */
+html[data-appearance="light"] body.v7-reserve {
+  --reserve-ground: #f7f8fa;
+  --reserve-raised: #fff;
+  --reserve-panel: #eaedf2;
+  --reserve-tint: #e1e5eb;
+  --reserve-text: #1e242d;
+  --reserve-muted: #525c69;
+  --reserve-rule: #b7becc;
+  --reserve-header-glass: rgb(247 248 250 / 90%);
+  --v7-nav-glass: rgb(247 248 250 / 83%);
+  --v7-nav-edge: #a4aab680;
+  --v7-nav-ink: #262e39;
+  --v7-nav-red: #b31133;
+  --v7-nav-red-glass: #a41434;
+  color-scheme: light;
+}
+
+html[data-appearance="dark"] body.v7-reserve {
+  --reserve-ground: #171a1f;
+  --reserve-raised: #22262d;
+  --reserve-panel: #242930;
+  --reserve-tint: #303641;
+  --reserve-text: #f5f5f3;
+  --reserve-muted: #bdc5cf;
+  --reserve-rule: #535c69;
+  --reserve-header-glass: rgb(20 23 29 / 90%);
+  --v7-nav-glass: rgb(16 20 27 / 78%);
+  color-scheme: dark;
+}
+
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve {
+  --design-ink: var(--reserve-text);
+  --design-muted: var(--reserve-muted);
+  --design-surface: var(--reserve-panel);
+  --design-surface-strong: var(--reserve-header-glass);
+  --design-rule: var(--reserve-rule);
+  --design-border: var(--reserve-rule);
+  background-color: var(--reserve-ground);
+  color: var(--reserve-text);
+}
+
+html[data-style]:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve .fusion-header {
+  --header-ink: var(--reserve-text);
+  background: var(--reserve-header-glass);
+}
+html[data-style]:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve .fusion-header.v7-over-dark {
+  --header-ink: var(--reserve-text);
+  background: var(--reserve-header-glass);
+}
+
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve[data-page="reserve-v7"] #overview.v7-shop {
+  --shop-ground: var(--reserve-ground);
+  --shop-ink: var(--reserve-text);
+  --shop-muted: var(--reserve-muted);
+  --ticket-paper: var(--reserve-raised);
+  --ticket-credit: #a60827;
+}
+html[data-appearance="dark"] body.v7-reserve[data-page="reserve-v7"] #overview.v7-shop { --ticket-credit: #ff8a9b; }
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve .reserve-shop-kit {
+  background: var(--reserve-raised);
+}
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve .reserve-shop-kit:is(:hover, .is-selected) {
+  background: var(--reserve-panel);
+}
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve .reserve-shop-kit small { color: var(--reserve-muted); }
+
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve[data-page="reserve-v7"]
+  :is(#v7-companion, #v7-discover, #v7-design, #v7-kits, #v7-commerce, .fusion-footer) {
+  --v7-commerce-bg: var(--reserve-ground);
+  background: var(--reserve-ground);
+  color: var(--reserve-text);
+}
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve :is(.v7-capability, .v7-costs) {
+  background: var(--reserve-raised);
+  border-color: var(--reserve-rule);
+}
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve
+  :is(.v7-companion-heading p, .v7-companion-aside p, .v7-capability p, .v7-capability small, .v7-card-progress,
+      .v7-credit-equation > div > span, .v7-credit-arrow, .v7-voucher-clarity, .v7-credit-story > small, .v7-cost-kit,
+      .v7-costs dl > div, .v7-costs > p, .v7-how p, .v7-faq-groups button, .v7-faq-item h4 span, .v7-faq-answer p,
+      .v7-policy-links, .fusion-footer small) {
+  color: var(--reserve-muted);
+}
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve
+  :is(.v7-capability a, .v7-costs .v7-cost-total, .fusion-footer a) { color: var(--reserve-text); }
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve
+  :is(.v7-capability a, .v7-costs .v7-cost-total, .v7-costs .v7-cost-subtotal, .v7-how li::before, .v7-faq-item) { border-color: var(--reserve-rule); }
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve .v7-faq-groups button.is-active {
+  background: var(--reserve-tint);
+  color: var(--reserve-text);
+}
+html:is([data-appearance="light"], [data-appearance="dark"]) body.v7-reserve .v7-progress-line { background: var(--reserve-rule); }
+
+html[data-appearance="light"] body.v7-reserve .v7-spec-comparison {
+  --spec-row: #edf0f4;
+  --spec-base: #fff;
+  --spec-rail: #e2e6ec;
+  --spec-border: #b7becc;
+  --spec-ink: var(--reserve-text);
+  --spec-muted: var(--reserve-muted);
+  --spec-accent: #b31133;
+}
+html[data-appearance="light"] body.v7-reserve :is(.v7-cost-switch, .v7-quantity input) {
+  border-color: var(--reserve-rule);
+  background: var(--reserve-panel);
+  color: var(--reserve-text);
+}
+html[data-appearance="light"] body.v7-reserve .v7-cost-switch button { color: var(--reserve-muted); }
+html[data-appearance="light"] body.v7-reserve .v7-cost-switch button[aria-pressed="true"] {
+  background: var(--reserve-raised);
+  color: var(--reserve-text);
+}
+html[data-appearance="light"] body.v7-reserve :is(.v7-main-menu-panel, .v7-main-menu-panel .style-switch__menu) {
+  background: var(--v7-nav-glass);
+}
+html[data-appearance="light"] body.v7-reserve .v7-chapter-links a { color: var(--v7-nav-ink); }
+html[data-appearance="light"] body.v7-reserve .v7-chapter-links a:is(:hover, [aria-current]) { color: var(--v7-nav-red); }
+
+html[data-appearance="light"] body.v7-reserve .v7-design .reserve-detail-presets button {
+  background: var(--reserve-raised);
+  color: var(--reserve-text);
+  border-color: var(--reserve-rule);
+}
+html[data-appearance="light"] body.v7-reserve .v7-design .reserve-detail-presets button.is-active {
+  background: var(--reserve-text);
+  color: var(--reserve-raised);
+}
+html[data-appearance="light"] body.v7-reserve .v7-capability-controls button {
+  background: var(--reserve-panel);
+  color: var(--reserve-text);
+}
+html[data-appearance="light"] body.v7-reserve .v7-capability-controls button:not(:disabled):hover { background: var(--reserve-tint); }
+html[data-appearance="dark"] body.v7-reserve .v7-finale-glass { background-color: var(--reserve-ground); }
+html[data-appearance="light"] body.v7-reserve .v7-finale-glass {
+  background: radial-gradient(ellipse at 50% 44%, #e8ebf0, transparent 68%), var(--reserve-ground);
+  color: var(--reserve-text);
+}
+html[data-appearance="light"] body.v7-reserve .v7-finale-invitation {
+  background: rgb(255 255 255 / 72%);
+  border-color: #bfc6d0a6;
+  box-shadow: inset 0 1px #fff, 0 24px 68px #151c3020;
+}
+html[data-appearance="light"] body.v7-reserve .v7-finale-value i { color: var(--reserve-muted); }
+
+html[data-appearance="dark"] body.v7-reserve .v7-preview-dialog {
+  border-color: #ffffff36;
+  background: rgb(31 35 42 / 94%);
+  color: var(--reserve-text);
+}
+html[data-appearance="dark"] body.v7-reserve .v7-preview-dialog
+  :is(.v7-dialog-close, .v7-modal-note, .v7-modal-amount span) { color: var(--reserve-muted); }
+html[data-appearance="dark"] body.v7-reserve .v7-preview-dialog .v7-dialog-kicker { color: #ff8a9b; }
+
+/* Search stays a single glass surface with readable links and no row rules. */
+body.v7-reserve .reserve-tool-dialog[data-reserve-tool="search"] {
+  --search-glass: rgb(247 248 251 / 76%);
+  --search-edge: rgb(255 255 255 / 78%);
+  --search-ink: #222a35;
+  --search-subtle: #4b5565;
+  --search-field: rgb(255 255 255 / 48%);
+  --search-hot: rgb(43 53 72 / 9%);
+  --search-focus: #9f1132;
+  --search-screen: rgb(20 24 33 / 25%);
+  width: min(660px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(25px, 4vw, 42px);
+  overflow: auto;
+  border: 1px solid var(--search-edge);
+  background: var(--search-glass);
+  color: var(--search-ink);
+  backdrop-filter: blur(28px) saturate(155%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  box-shadow: inset 0 1px 0 #ffffff48, 0 28px 90px #080b1540;
+}
+html[data-appearance="dark"] body.v7-reserve .reserve-tool-dialog[data-reserve-tool="search"] {
+  --search-glass: rgb(26 30 38 / 76%);
+  --search-edge: rgb(255 255 255 / 24%);
+  --search-ink: #f2f4f7;
+  --search-subtle: #c2c9d2;
+  --search-field: rgb(245 248 255 / 8%);
+  --search-hot: rgb(245 248 255 / 12%);
+  --search-focus: #ff98aa;
+  --search-screen: rgb(7 9 14 / 37%);
+}
+body.v7-reserve .reserve-tool-dialog[data-reserve-tool="search"]::backdrop {
+  background: var(--search-screen);
+  backdrop-filter: blur(4px);
+}
+body.v7-reserve .reserve-tool-dialog[data-reserve-tool="search"] .v7-dialog-close { color: var(--search-subtle); }
+body.v7-reserve .reserve-tool-dialog[data-reserve-tool="search"] input {
+  margin-top: 18px;
+  border: 1px solid color-mix(in srgb, var(--search-ink) 23%, transparent);
+  border-radius: 12px;
+  background: var(--search-field);
+  color: var(--search-ink);
+}
+body.v7-reserve .reserve-tool-dialog[data-reserve-tool="search"] input::placeholder { color: var(--search-subtle); }
+body.v7-reserve .reserve-tool-dialog[data-reserve-tool="search"] :is(input, button, a):focus-visible {
+  outline: 2px solid var(--search-focus);
+  outline-offset: 2px;
+}
+body.v7-reserve .reserve-tool-dialog[data-reserve-tool="search"] .reserve-tool-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px clamp(14px, 3vw, 33px);
+  margin-top: 26px;
+}
+body.v7-reserve .reserve-tool-results h3 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: .01em;
+  color: var(--search-subtle);
+}
+body.v7-reserve .reserve-tool-results ul { margin: 0; padding: 0; list-style: none; }
+body.v7-reserve .reserve-tool-results li { margin: 0; padding: 0; }
+body.v7-reserve .reserve-tool-results a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  margin-inline: -10px 0;
+  border: none;
+  border-radius: 8px;
+  color: var(--search-ink);
+  text-decoration: none;
+  font-size: 15px;
+}
+body.v7-reserve .reserve-tool-results a:is(:hover, :focus-visible) { background: var(--search-hot); }
+body.v7-reserve .reserve-tool-results .reserve-tool-empty { margin: 0; grid-column: 1 / -1; color: var(--search-subtle); }
+@media (max-width: 430px) {
+  body.v7-reserve .reserve-tool-dialog[data-reserve-tool="search"] .reserve-tool-results { grid-template-columns: 1fr; }
+}

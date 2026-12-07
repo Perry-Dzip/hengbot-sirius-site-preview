@@ -1,0 +1,111 @@
+.hb-prologue {
+  position:relative; isolation:isolate; background:#060608; color:#f4f1ee;
+  --prologue-shift:clamp(5vw,8vw,12vw);
+  --prologue-still-height:max(100svh,490px);
+}
+.hb-prologue-stage { position:relative }
+.hb-prologue-media { position:relative }
+.hb-prologue-frame { display:block; height:var(--prologue-still-height); overflow:hidden }
+.hb-prologue-frame img,.hb-prologue-media video {
+  width:100%; height:100%; display:block; object-fit:cover; object-position:center;
+}
+.hb-prologue-media video { position:absolute; inset:0; opacity:0; pointer-events:none }
+.hb-prologue-copy {
+  position:absolute; z-index:2; left:var(--prologue-shift); max-width:36%; margin:0;
+}
+.hb-prologue-copy--lead { top:calc(var(--prologue-still-height)*.49); transform:translateY(-50%) }
+.hb-prologue-copy--traits {
+  top:calc(var(--prologue-still-height)*1.51); transform:translateY(-50%); padding:0; list-style:none;
+  display:grid; gap:clamp(13px,3.2svh,34px); max-width:33%;
+}
+.hb-prologue-copy h2,.hb-prologue-copy h3 {
+  color:#f4f1ee; font-family:var(--design-display,system-ui); font-weight:320; margin:0;
+}
+.hb-prologue-copy h2 { font-size:clamp(35px,5vw,77px); line-height:1.04; letter-spacing:-.055em; text-wrap:balance }
+.hb-prologue-copy h3 { font-size:clamp(24px,3.2vw,46px); line-height:1.07; letter-spacing:-.036em }
+.hb-prologue-copy p {
+  color:#d0cbc9; font:400 clamp(13px,1.25vw,17px)/1.42 var(--design-body,system-ui);
+  margin:6px 0 0; max-width:32ch;
+}
+.hb-prologue-copy [lang="zh-CN"] { letter-spacing:-.025em; line-height:1.17 }
+.hb-prologue-cue { display:none }
+.hb-prologue-skip {
+  position:absolute; z-index:4; bottom:20px; right:20px; transform:translateY(40px);
+  opacity:0; padding:9px 14px; border:1px solid #8b8381; background:#141316; color:white; border-radius:50px;
+}
+.hb-prologue-skip:focus-visible { opacity:1; transform:none }
+.hb-prologue.is-enhanced { min-height:200svh }
+.hb-prologue.is-enhanced .hb-prologue-stage {
+  position:sticky; top:0; height:100svh; min-height:0; overflow:clip; background:#060608;
+}
+.hb-prologue.is-enhanced .hb-prologue-media,.hb-prologue.is-enhanced .hb-prologue-frame { position:absolute; inset:0; height:100%; min-height:0 }
+.hb-prologue.is-enhanced .hb-prologue-frame,
+.hb-prologue.is-enhanced .hb-prologue-media video { opacity:0 }
+.hb-prologue.is-enhanced .hb-prologue-media .is-current { opacity:1; z-index:1 }
+.hb-prologue.is-enhanced .hb-prologue-media .is-outgoing { opacity:1 }
+.hb-prologue.is-enhanced .hb-prologue-media .is-entering {
+  animation:hb-prologue-dissolve .16s ease-out both;
+}
+@keyframes hb-prologue-dissolve { from { opacity:0 } to { opacity:1 } }
+.hb-prologue.is-enhanced .hb-prologue-copy { top:50% }
+.hb-prologue.is-enhanced .hb-prologue-copy--lead,
+.hb-prologue.is-enhanced .hb-prologue-copy--traits li { opacity:0; transition:opacity .28s,transform .38s }
+.hb-prologue.is-enhanced .hb-prologue-copy--lead { transform:translateY(calc(-50% + 24px)) }
+.hb-prologue.is-enhanced .hb-prologue-copy--traits li { transform:translateY(24px) }
+.hb-prologue.is-enhanced[data-visible-scene="1"]:not(.is-first-loading) .hb-prologue-copy--lead {
+  opacity:1; transform:translateY(-50%); transition:opacity .58s .42s,transform .66s .42s;
+}
+.hb-prologue.is-enhanced[data-visible-scene="2"] .hb-prologue-copy--traits li {
+  opacity:1; transform:none; transition:opacity .56s,transform .64s cubic-bezier(.22,.71,.2,1);
+  transition-delay:.18s;
+}
+.hb-prologue.is-enhanced[data-visible-scene="2"] .hb-prologue-copy--traits li:nth-child(2) { transition-delay:.29s }
+.hb-prologue.is-enhanced[data-visible-scene="2"] .hb-prologue-copy--traits li:nth-child(3) { transition-delay:.4s }
+.hb-prologue-steps { display:none }
+.hb-prologue.is-enhanced .hb-prologue-steps:not([hidden]) {
+  display:flex; position:absolute; z-index:3; left:50%; bottom:max(16px,env(safe-area-inset-bottom));
+  transform:translateX(-50%); gap:8px; transition:opacity .32s ease;
+}
+.hb-prologue-steps button {
+  position:relative; min-width:30px; min-height:30px; border:0; padding:0; background:none; cursor:pointer;
+}
+.hb-prologue-steps button::before {
+  content:""; position:absolute; inset:14px 3px auto; height:2px; border-radius:2px; background:#ffffff5c;
+}
+.hb-prologue-steps button:focus-visible { outline:2px solid #fff; outline-offset:1px }
+.hb-prologue-steps [aria-current="step"]::before { background:#fff }
+.hb-prologue.is-enhanced .hb-prologue-cue {
+  position:absolute; z-index:3; left:50%; bottom:max(53px,calc(env(safe-area-inset-bottom) + 37px)); transform:translateX(-50%);
+  display:grid; justify-items:center; gap:8px; color:#dbd6d5; opacity:0; transition:opacity .3s; pointer-events:none;
+  font:500 10px/1.3 var(--design-body,system-ui); letter-spacing:.2em; text-transform:uppercase; white-space:nowrap;
+}
+.hb-prologue.is-enhanced[data-visible-scene="1"]:not(.is-first-loading) .hb-prologue-cue { opacity:1; transition-delay:.78s }
+@media (max-width:700px) and (orientation:portrait) {
+  .hb-prologue { --prologue-shift:7vw }
+  .hb-prologue-copy { max-width:86% }
+  .hb-prologue-copy--lead,.hb-prologue.is-enhanced .hb-prologue-copy--lead {
+    top:auto; bottom:calc(18svh + env(safe-area-inset-bottom)); transform:none;
+  }
+  .hb-prologue.is-enhanced .hb-prologue-copy--lead { transform:translateY(24px) }
+  .hb-prologue.is-enhanced[data-visible-scene="1"]:not(.is-first-loading) .hb-prologue-copy--lead { transform:none }
+  .hb-prologue-copy--traits,.hb-prologue.is-enhanced .hb-prologue-copy--traits {
+    top:auto; bottom:calc(11.5svh + env(safe-area-inset-bottom)); transform:none; gap:10px; max-width:86%;
+  }
+  .hb-prologue:not(.is-enhanced) .hb-prologue-copy--lead { bottom:calc(var(--prologue-still-height)*.16 + env(safe-area-inset-bottom)) }
+  .hb-prologue:not(.is-enhanced) .hb-prologue-copy--traits { bottom:calc(var(--prologue-still-height)*.1 + env(safe-area-inset-bottom)) }
+  .hb-prologue-copy h2 { font-size:clamp(30px,8.15vw,54px); max-width:15ch; text-wrap:pretty }
+  .hb-prologue-copy h3 { font-size:clamp(22px,5.7vw,35px) }
+  .hb-prologue-copy p { margin-top:3px }
+  .hb-prologue.is-enhanced .hb-prologue-stage::before {
+    content:""; position:absolute; inset:54% 0 0; z-index:1; pointer-events:none;
+    background:linear-gradient(180deg,transparent,#050507bb 47%,#050507e6);
+    opacity:0; transition:opacity .4s;
+  }
+  .hb-prologue.is-enhanced:is([data-visible-scene="1"],[data-visible-scene="2"]) .hb-prologue-stage::before { opacity:1 }
+}
+@media (max-height:530px) and (orientation:landscape) {
+  .hb-prologue-copy--traits { gap:8px }
+  .hb-prologue-copy h2 { font-size:clamp(28px,8svh,44px) }
+  .hb-prologue-copy h3 { font-size:clamp(18px,5.8svh,32px) }
+  .hb-prologue-copy p { margin-top:2px; font-size:12px }
+}

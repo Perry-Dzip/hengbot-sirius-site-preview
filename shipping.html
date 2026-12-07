@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en" data-hb-view="shipping">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="./theme-assets/hb-7947f2448-logo-black.png">
+<script>
+(() => {
+  const assets = {
+"/annotation-content.css":"./theme-assets/hb-06fd46ff3-annotation-content.css?v=1",
+"/assets/annotations/life-creator.webp":"./theme-assets/hb-31a1602e5-life-creator.webp?v=1",
+"/assets/annotations/life-desk.webp":"./theme-assets/hb-eb931a164-life-desk.webp?v=1",
+"/assets/annotations/life-petting.webp":"./theme-assets/hb-29b979206-life-petting.webp?v=1",
+"/assets/annotations/red-dot-mark.png":"./theme-assets/hb-1a02e979a-red-dot-mark.png?v=1",
+"/assets/brand/Inter.ttf":"./theme-assets/hb-d12194ac7-Inter.ttf?v=1",
+"/assets/brand/Manrope.ttf":"./theme-assets/hb-84d12286c-Manrope.ttf?v=1",
+"/assets/brand/logo-black.png":"./theme-assets/hb-7947f2448-logo-black.png?v=1",
+"/assets/candid-v2/B01.webp":"./theme-assets/hb-015d45913-B01.webp?v=1",
+"/assets/candid-v2/D01.webp":"./theme-assets/hb-5477a19b6-D01.webp?v=1",
+"/assets/candid-v2/E01.webp":"./theme-assets/hb-70625d75b-E01.webp?v=1",
+"/assets/candid-v2/F02.webp":"./theme-assets/hb-81c031a9e-F02.webp?v=1",
+"/assets/candid-v2/G01.webp":"./theme-assets/hb-fb1218298-G01.webp?v=1",
+"/assets/candid-v2/J01.webp":"./theme-assets/hb-aec84d99f-J01.webp?v=1",
+"/assets/candid-v2/K01.webp":"./theme-assets/hb-dea153223-K01.webp?v=1",
+"/assets/candid-v2/K02.webp":"./theme-assets/hb-eb9a45fc5-K02.webp?v=1",
+"/assets/candid-v2/K03.webp":"./theme-assets/hb-7c3648b8a-K03.webp?v=1",
+"/assets/candid-v2/L01.webp":"./theme-assets/hb-6ca0b399f-L01.webp?v=1",
+"/assets/candid-v2/L02.webp":"./theme-assets/hb-a8e92f532-L02.webp?v=1",
+"/assets/candid-v2/M01.webp":"./theme-assets/hb-f9da4cdf2-M01.webp?v=1",
+"/assets/candid-v2/M02.webp":"./theme-assets/hb-cf644f67a-M02.webp?v=1",
+"/assets/candid-v2/M03.webp":"./theme-assets/hb-6de288c4b-M03.webp?v=1",
+"/assets/candid-v2/N01.webp":"./theme-assets/hb-6a3f3b265-N01.webp?v=1",
+"/assets/candid-v2/N02.webp":"./theme-assets/hb-17abb317a-N02.webp?v=1",
+"/assets/candid-v2/N03.webp":"./theme-assets/hb-0602db3b9-N03.webp?v=1",
+"/assets/character/jumps/native-selected.json":"./theme-assets/hb-085f732a5-native-selected.json?v=1",
+"/assets/character/v67/expression/face_excited_cheerflash2_brief__v0000/page-0.webp":"./theme-assets/hb-986377c5a-page-0.webp?v=1",
+"/assets/character/v67/expression/face_excited_cheerflash2_brief__v0000/poster.webp":"./theme-assets/hb-d2548f47d-poster.webp?v=1",
+"/assets/character/v67/expression/face_excited_cheerflash2_brief__v0000/timing.json":"./theme-assets/hb-5327da334-timing.json?v=1",
+"/assets/character/v67/expression/face_excited_excitedgreet94_brief__v0000/page-0.webp":"./theme-assets/hb-ed84bd412-page-0.webp?v=1",
+"/assets/character/v67/expression/face_excited_excitedgreet94_brief__v0000/page-1.webp":"./theme-assets/hb-08c31611f-page-1.webp?v=1",
+"/assets/character/v67/expression/face_excited_excitedgreet94_brief__v0000/poster.webp":"./theme-assets/hb-94635fed1-poster.webp?v=1",
+"/assets/character/v67/expression/face_excited_excitedgreet94_brief__v0000/timing.json":"./theme-assets/hb-8a09a9621-timing.json?v=1",
+"/assets/character/v67/expression/face_excited_excitedgreet9_brief__v0000/page-0.webp":"./theme-assets/hb-8ea30a592-page-0.webp?v=1",
+"/assets/character/v67/expression/face_excited_excitedgreet9_brief__v0000/page-1.webp":"./theme-assets/hb-987ca20ac-page-1.webp?v=1",
+"/assets/character/v67/expression/face_excited_excitedgreet9_brief__v0000/poster.webp":"./theme-assets/hb-382f1c220-poster.webp?v=1",
+"/assets/character/v67/expression/face_excited_excitedgreet9_brief__v0000/timing.json":"./theme-assets/hb-62834a979-timing.json?v=1",
+"/assets/character/v67/expression/face_excited_idle_idle__v0022/page-0.webp":"./theme-assets/hb-17f6cf92b-page-0.webp?v=1",
+"/assets/character/v67/expression/face_excited_idle_idle__v0022/poster.webp":"./theme-assets/hb-449518e19-poster.webp?v=1",
+"/assets/character/v67/expression/face_excited_idle_idle__v0022/timing.json":"./theme-assets/hb-a353d27e4-timing.json?v=1",
+"/assets/character/v67/expression/face_excited_idle_idle__v0023/page-0.webp":"./theme-assets/hb-d1aebe541-page-0.webp?v=1",
+"/assets/character/v67/expression/face_excited_idle_idle__v0023/poster.webp":"./theme-assets/hb-6a5c28b47-poster.webp?v=1",
+"/assets/character/v67/expression/face_excited_idle_idle__v0023/timing.json":"./theme-assets/hb-73ce59fb2-timing.json?v=1",
+"/assets/character/v67/expression/face_excited_idle_idle__v0024/page-0.webp":"./theme-assets/hb-c6a10b79e-page-0.webp?v=1",
+"/assets/character/v67/expression/face_excited_idle_idle__v0024/poster.webp":"./theme-assets/hb-760728e6b-poster.webp?v=1",
+"/assets/character/v67/expression/face_excited_idle_idle__v0024/timing.json":"./theme-assets/hb-577099c2c-timing.json?v=1",
+"/assets/character/v67/expression/face_excited_proudraisehead105_brief__v0000/page-0.webp":"./theme-assets/hb-ea627e181-page-0.webp?v=1",
+"/assets/character/v67/expression/face_excited_proudraisehead105_brief__v0000/poster.webp":"./theme-assets/hb-840e205d8-poster.webp?v=1",
+"/assets/character/v67/expression/face_excited_proudraisehead105_brief__v0000/timing.json":"./theme-assets/hb-c1fdb9b5c-timing.json?v=1",
+"/assets/character/v67/expression/face_excited_proudraisehead10_brief__v0000/page-0.webp":"./theme-assets/hb-8a7dd9785-page-0.webp?v=1",
+"/assets/character/v67/expression/face_excited_proudraisehead10_brief__v0000/page-1.webp":"./theme-assets/hb-35dd99bfa-page-1.webp?v=1",
+"/assets/character/v67/expression/face_excited_proudraisehead10_brief__v0000/poster.webp":"./theme-assets/hb-0680cd67c-poster.webp?v=1",
+"/assets/character/v67/expression/face_excited_proudraisehead10_brief__v0000/timing.json":"./theme-assets/hb-3dcca4205-timing.json?v=1",
+"/assets/character/v67/expression/face_focused_curiousthink32_brief__v0000/page-0.webp":"./theme-assets/hb-b6f4376d8-page-0.webp?v=1",
+"/assets/character/v67/expression/face_focused_curiousthink32_brief__v0000/poster.webp":"./theme-assets/hb-95faf2bbf-poster.webp?v=1",
+"/assets/character/v67/expression/face_focused_curiousthink32_brief__v0000/timing.json":"./theme-assets/hb-d58045457-timing.json?v=1",
+"/assets/character/v67/expression/face_focused_focusedgaze2_brief__v0000/page-0.webp":"./theme-assets/hb-602ff6d25-page-0.webp?v=1",
+"/assets/character/v67/expression/face_focused_focusedgaze2_brief__v0000/page-1.webp":"./theme-assets/hb-2d7926862-page-1.webp?v=1",
+"/assets/character/v67/expression/face_focused_focusedgaze2_brief__v0000/poster.webp":"./theme-assets/hb-c83c8a264-poster.webp?v=1",
+"/assets/character/v67/expression/face_focused_focusedgaze2_brief__v0000/timing.json":"./theme-assets/hb-a26197e91-timing.json?v=1",
+"/assets/character/v67/expression/face_focused_staredown3_brief__v0000/page-0.webp":"./theme-assets/hb-06d4166ef-page-0.webp?v=1",
+"/assets/character/v67/expression/face_focused_staredown3_brief__v0000/page-1.webp":"./theme-assets/hb-79862acca-page-1.webp?v=1",
+"/assets/character/v67/expression/face_focused_staredown3_brief__v0000/poster.webp":"./theme-assets/hb-98aaa5ed2-poster.webp?v=1",
+"/assets/character/v67/expression/face_focused_staredown3_brief__v0000/timing.json":"./theme-assets/hb-0e7ac47c9-timing.json?v=1",
+"/assets/character/v67/expression/face_focused_staredown3_brief__v0003/page-0.webp":"./theme-assets/hb-ae9514ff1-page-0.webp?v=1",
+"/assets/character/v67/expression/face_focused_staredown3_brief__v0003/poster.webp":"./theme-assets/hb-38c7f6bc4-poster.webp?v=1",
+"/assets/character/v67/expression/face_focused_staredown3_brief__v0003/timing.json":"./theme-assets/hb-606e691f7-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_calmobserve2_brief__v0000/page-0.webp":"./theme-assets/hb-4ede9b06c-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_calmobserve2_brief__v0000/poster.webp":"./theme-assets/hb-2fdf13696-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_calmobserve2_brief__v0000/timing.json":"./theme-assets/hb-020a7790e-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_calmobserve6_brief__v0000/page-0.webp":"./theme-assets/hb-a96aaae6e-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_calmobserve6_brief__v0000/page-1.webp":"./theme-assets/hb-a206ff40f-page-1.webp?v=1",
+"/assets/character/v67/expression/face_generic_calmobserve6_brief__v0000/poster.webp":"./theme-assets/hb-c780b3f6a-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_calmobserve6_brief__v0000/timing.json":"./theme-assets/hb-25868518c-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_fastblink2_brief__v0000/page-0.webp":"./theme-assets/hb-ca1fd983d-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_fastblink2_brief__v0000/poster.webp":"./theme-assets/hb-7e447e3e7-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_fastblink2_brief__v0000/timing.json":"./theme-assets/hb-05c9bb5d4-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_flirtywink2_brief__v0000/page-0.webp":"./theme-assets/hb-a41ed7a7e-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_flirtywink2_brief__v0000/poster.webp":"./theme-assets/hb-752f8691b-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_flirtywink2_brief__v0000/timing.json":"./theme-assets/hb-e088e050f-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_gasp6_brief__v0000/page-0.webp":"./theme-assets/hb-e806b4e94-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_gasp6_brief__v0000/page-1.webp":"./theme-assets/hb-78d2dddc4-page-1.webp?v=1",
+"/assets/character/v67/expression/face_generic_gasp6_brief__v0000/poster.webp":"./theme-assets/hb-6459b2bb0-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_gasp6_brief__v0000/timing.json":"./theme-assets/hb-8df157237-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_gethit42_brief__v0000/page-0.webp":"./theme-assets/hb-216697a76-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_gethit42_brief__v0000/poster.webp":"./theme-assets/hb-513284458-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_gethit42_brief__v0000/timing.json":"./theme-assets/hb-69c085797-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_idle32_idle__v0000/page-0.webp":"./theme-assets/hb-629a64e7c-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle32_idle__v0000/page-1.webp":"./theme-assets/hb-137d7a45f-page-1.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle32_idle__v0000/page-2.webp":"./theme-assets/hb-07f4d5a56-page-2.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle32_idle__v0000/poster.webp":"./theme-assets/hb-62467e8c8-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle32_idle__v0000/timing.json":"./theme-assets/hb-0a3e1a539-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0000/page-0.webp":"./theme-assets/hb-629a64e7c-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0000/page-1.webp":"./theme-assets/hb-137d7a45f-page-1.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0000/page-2.webp":"./theme-assets/hb-07f4d5a56-page-2.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0000/poster.webp":"./theme-assets/hb-2c5e9e774-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0000/timing.json":"./theme-assets/hb-e0c51bc34-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0004/page-0.webp":"./theme-assets/hb-fdfad353c-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0004/poster.webp":"./theme-assets/hb-05b5a4335-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0004/timing.json":"./theme-assets/hb-c835845ec-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0005/page-0.webp":"./theme-assets/hb-513dfbbcb-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0005/poster.webp":"./theme-assets/hb-2277dbf6a-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_idle_idle__v0005/timing.json":"./theme-assets/hb-2b1d6a4eb-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_lookright2_brief__v0000/page-0.webp":"./theme-assets/hb-ed417a731-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_lookright2_brief__v0000/poster.webp":"./theme-assets/hb-aeccf17df-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_lookright2_brief__v0000/timing.json":"./theme-assets/hb-49f53b690-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_naughtyblink2_brief__v0000/page-0.webp":"./theme-assets/hb-4ffdddeeb-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_naughtyblink2_brief__v0000/poster.webp":"./theme-assets/hb-50b7a2866-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_naughtyblink2_brief__v0000/timing.json":"./theme-assets/hb-2bfb2eb31-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_slightfrown42_brief__v0000/page-0.webp":"./theme-assets/hb-ba3640cca-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_slightfrown42_brief__v0000/poster.webp":"./theme-assets/hb-1be0c36ba-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_slightfrown42_brief__v0000/timing.json":"./theme-assets/hb-78eaecaf8-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_slightfrown4_brief__v0000/page-0.webp":"./theme-assets/hb-0e73e023f-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_slightfrown4_brief__v0000/page-1.webp":"./theme-assets/hb-a0a99b31e-page-1.webp?v=1",
+"/assets/character/v67/expression/face_generic_slightfrown4_brief__v0000/poster.webp":"./theme-assets/hb-a4986ca34-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_slightfrown4_brief__v0000/timing.json":"./theme-assets/hb-8e5d57d86-timing.json?v=1",
+"/assets/character/v67/expression/face_generic_slightfrown4_brief__v0002/page-0.webp":"./theme-assets/hb-87817920b-page-0.webp?v=1",
+"/assets/character/v67/expression/face_generic_slightfrown4_brief__v0002/poster.webp":"./theme-assets/hb-7cf3de836-poster.webp?v=1",
+"/assets/character/v67/expression/face_generic_slightfrown4_brief__v0002/timing.json":"./theme-assets/hb-3fe654fc0-timing.json?v=1",
+"/assets/character/v67/expression/face_happy_proudpout4_brief__v0001/page-0.webp":"./theme-assets/hb-1e6baf118-page-0.webp?v=1",
+"/assets/character/v67/expression/face_happy_proudpout4_brief__v0001/poster.webp":"./theme-assets/hb-a1c68c4b5-poster.webp?v=1",
+"/assets/character/v67/expression/face_happy_proudpout4_brief__v0001/timing.json":"./theme-assets/hb-86a445b9e-timing.json?v=1",
+"/assets/character/v67/expression/face_relaxed_enjoystroke91022_brief__v0000/page-0.webp":"./theme-assets/hb-573cd65be-page-0.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_enjoystroke91022_brief__v0000/page-1.webp":"./theme-assets/hb-ac3f8582b-page-1.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_enjoystroke91022_brief__v0000/poster.webp":"./theme-assets/hb-3161c6836-poster.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_enjoystroke91022_brief__v0000/timing.json":"./theme-assets/hb-2513fb432-timing.json?v=1",
+"/assets/character/v67/expression/face_relaxed_enjoystroke922_brief__v0000/page-0.webp":"./theme-assets/hb-b2cfdbc6f-page-0.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_enjoystroke922_brief__v0000/poster.webp":"./theme-assets/hb-cf15d5751-poster.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_enjoystroke922_brief__v0000/timing.json":"./theme-assets/hb-b5a2b0fa8-timing.json?v=1",
+"/assets/character/v67/expression/face_relaxed_enjoystroke9_brief__v0002/page-0.webp":"./theme-assets/hb-3c2ab3d99-page-0.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_enjoystroke9_brief__v0002/poster.webp":"./theme-assets/hb-74b2be55b-poster.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_enjoystroke9_brief__v0002/timing.json":"./theme-assets/hb-571e64fc1-timing.json?v=1",
+"/assets/character/v67/expression/face_relaxed_expression2_brief__v0000/page-0.webp":"./theme-assets/hb-23948001c-page-0.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_expression2_brief__v0000/page-1.webp":"./theme-assets/hb-3a895de71-page-1.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_expression2_brief__v0000/poster.webp":"./theme-assets/hb-3b8c68b6e-poster.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_expression2_brief__v0000/timing.json":"./theme-assets/hb-9e43ed252-timing.json?v=1",
+"/assets/character/v67/expression/face_relaxed_yawnrelax3_brief__v0000/page-0.webp":"./theme-assets/hb-4b242eb55-page-0.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_yawnrelax3_brief__v0000/page-1.webp":"./theme-assets/hb-ecd47afc4-page-1.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_yawnrelax3_brief__v0000/poster.webp":"./theme-assets/hb-dfc82816c-poster.webp?v=1",
+"/assets/character/v67/expression/face_relaxed_yawnrelax3_brief__v0000/timing.json":"./theme-assets/hb-13198688a-timing.json?v=1",
+"/assets/character/v67/expression/ui_dialog_ebubbleheartbeat_brief/page-0.webp":"./theme-assets/hb-3fd1f271e-page-0.webp?v=1",
+"/assets/character/v67/expression/ui_dialog_ebubbleheartbeat_brief/poster.webp":"./theme-assets/hb-fb82527d7-poster.webp?v=1",
+"/assets/character/v67/expression/ui_dialog_ebubbleheartbeat_brief/timing.json":"./theme-assets/hb-579777bc2-timing.json?v=1",
+"/assets/character/v67/posters/stand_default_await_petting_brief.webp":"./theme-assets/hb-f8c5a6a02-stand_default_await_petting_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_dance_01_brief.webp":"./theme-assets/hb-6647dc6f4-stand_default_dance_01_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_dance_moonwalk_brief.webp":"./theme-assets/hb-7d9fd586e-stand_default_dance_moonwalk_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_invite_brief.webp":"./theme-assets/hb-35d2b77c4-stand_default_invite_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_nudge01_brief.webp":"./theme-assets/hb-5a741b474-stand_default_nudge01_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_paw_r_brief.webp":"./theme-assets/hb-e8c402eaa-stand_default_paw_r_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_short_curious_brief.webp":"./theme-assets/hb-91c59a026-stand_default_short_curious_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_show_off_brief.webp":"./theme-assets/hb-667f1719f-stand_default_show_off_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_sneeze_brief.webp":"./theme-assets/hb-b587184bf-stand_default_sneeze_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_wave_hello_brief.webp":"./theme-assets/hb-47f188206-stand_default_wave_hello_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_wide_scan_brief.webp":"./theme-assets/hb-2a799670c-stand_default_wide_scan_brief.webp?v=1",
+"/assets/character/v67/posters/stand_default_yawn_brief.webp":"./theme-assets/hb-b3b73da57-stand_default_yawn_brief.webp?v=1",
+"/assets/deposit-accurate/cta-product-transparent.webp":"./theme-assets/hb-271e022af-cta-product-transparent.webp?v=1",
+"/assets/gesture-20261110/heart-still.webp":"./theme-assets/hb-db2d5e9e4-heart-still.webp?v=1",
+"/assets/gesture-20261110/heart.webp":"./theme-assets/hb-0148accd0-heart.webp?v=1",
+"/assets/gesture-20261110/point-still.webp":"./theme-assets/hb-c41c9ec46-point-still.webp?v=1",
+"/assets/gesture-20261110/point.webp":"./theme-assets/hb-d3d8e221b-point.webp?v=1",
+"/assets/gesture-20261110/thumbs-still.webp":"./theme-assets/hb-b46db0192-thumbs-still.webp?v=1",
+"/assets/gesture-20261110/thumbs.webp":"./theme-assets/hb-dc7643f8a-thumbs.webp?v=1",
+"/assets/gesture-20261110/victory-still.webp":"./theme-assets/hb-c107959b6-victory-still.webp?v=1",
+"/assets/gesture-20261110/victory.webp":"./theme-assets/hb-be62b0429-victory.webp?v=1",
+"/assets/gesture-20261110/wave-still.webp":"./theme-assets/hb-65460be96-wave-still.webp?v=1",
+"/assets/gesture-20261110/wave.webp":"./theme-assets/hb-2fb634c7c-wave.webp?v=1",
+"/assets/home-1107/blog-001-cover.webp":"./theme-assets/hb-a56da9858-blog-001-cover.webp?v=1",
+"/assets/home-1107/press/cnet.svg":"./theme-assets/hb-9228be17b-cnet.svg?v=1",
+"/assets/home-1107/press/d-robotics.png":"./theme-assets/hb-45cf3e509-d-robotics.png?v=1",
+"/assets/home-1107/press/techradar.svg":"./theme-assets/hb-ae3128efa-techradar.svg?v=1",
+"/assets/home-1107/press/yanko-design.png":"./theme-assets/hb-3820b57e2-yanko-design.png?v=1",
+"/assets/home-cinema/hero-portrait.mp4":"./theme-assets/hb-ca677dadd-hero-portrait.mp4?v=1",
+"/assets/home-cinema/hero-portrait.webp":"./theme-assets/hb-535bffd21-hero-portrait.webp?v=1",
+"/assets/home-cinema/hero-wide.mp4":"./theme-assets/hb-4be519895-hero-wide.mp4?v=1",
+"/assets/home-cinema/hero-wide.webp":"./theme-assets/hb-61d80651a-hero-wide.webp?v=1",
+"/assets/home-cinema/kickstarter-campaign-mobile.webp":"./theme-assets/hb-1b7968e08-kickstarter-campaign-mobile.webp?v=1",
+"/assets/home-cinema/kickstarter-campaign.webp":"./theme-assets/hb-8682f3a05-kickstarter-campaign.webp?v=1",
+"/assets/home-scenarios/creation-20261021.webp":"./theme-assets/hb-e7402cd13-creation-20261021.webp?v=1",
+"/assets/home-scenarios/development-20261021.webp":"./theme-assets/hb-257fa9627-development-20261021.webp?v=1",
+"/assets/home-scenarios/home-20261021.webp":"./theme-assets/hb-0aaf4f529-home-20261021.webp?v=1",
+"/assets/home-scenarios/security-20261021.webp":"./theme-assets/hb-952752d8c-security-20261021.webp?v=1",
+"/assets/home-scenes/breakfast.webp":"./theme-assets/hb-a844d5616-breakfast.webp?v=1",
+"/assets/home-scenes/hello.webp":"./theme-assets/hb-c4a14db88-hello.webp?v=1",
+"/assets/home-scenes/plays-along.webp":"./theme-assets/hb-bd1bef150-plays-along.webp?v=1",
+"/assets/home-scenes/take-the-controls.webp":"./theme-assets/hb-aaca3ac61-take-the-controls.webp?v=1",
+"/assets/home-studio/bionic-depth-foreground-mobile.webp":"./theme-assets/hb-a8450ac09-bionic-depth-foreground-mobile.webp?v=1",
+"/assets/home-studio/bionic-depth-foreground.webp":"./theme-assets/hb-f6007d252-bionic-depth-foreground.webp?v=1",
+"/assets/home-studio/bionic-depth-mobile.webp":"./theme-assets/hb-ae7976777-bionic-depth-mobile.webp?v=1",
+"/assets/home-studio/bionic-depth.webp":"./theme-assets/hb-a7903c5d1-bionic-depth.webp?v=1",
+"/assets/home-studio/doglike-1110-foreground-mobile.webp":"./theme-assets/hb-a3514f6d6-doglike-1110-foreground-mobile.webp?v=1",
+"/assets/home-studio/doglike-1110-foreground.webp":"./theme-assets/hb-1ec52c86e-doglike-1110-foreground.webp?v=1",
+"/assets/home-studio/doglike-1110-mobile.webp":"./theme-assets/hb-f6b59ebce-doglike-1110-mobile.webp?v=1",
+"/assets/home-studio/doglike-1110.webp":"./theme-assets/hb-0960611e7-doglike-1110.webp?v=1",
+"/assets/home-studio/lightest-1110-foreground-mobile.webp":"./theme-assets/hb-b56ff65cd-lightest-1110-foreground-mobile.webp?v=1",
+"/assets/home-studio/lightest-1110-foreground.webp":"./theme-assets/hb-0577c5218-lightest-1110-foreground.webp?v=1",
+"/assets/home-studio/lightest-1110-mobile.webp":"./theme-assets/hb-1a3c247be-lightest-1110-mobile.webp?v=1",
+"/assets/home-studio/lightest-1110.webp":"./theme-assets/hb-e554eedf3-lightest-1110.webp?v=1",
+"/assets/home-studio/smallest-1110-foreground-mobile.webp":"./theme-assets/hb-5a102852f-smallest-1110-foreground-mobile.webp?v=1",
+"/assets/home-studio/smallest-1110-foreground.webp":"./theme-assets/hb-4ca85e0f7-smallest-1110-foreground.webp?v=1",
+"/assets/home-studio/smallest-1110-mobile.webp":"./theme-assets/hb-801578177-smallest-1110-mobile.webp?v=1",
+"/assets/home-studio/smallest-1110.webp":"./theme-assets/hb-ea679fa76-smallest-1110.webp?v=1",
+"/assets/home-tiles/detail-7623.webp":"./theme-assets/hb-4ca5616c7-detail-7623.webp?v=1",
+"/assets/home-tiles/detail-7624.webp":"./theme-assets/hb-2edda032f-detail-7624.webp?v=1",
+"/assets/home-tiles/detail-7626.webp":"./theme-assets/hb-388f69707-detail-7626.webp?v=1",
+"/assets/home-tiles/detail-7627.webp":"./theme-assets/hb-778d2f215-detail-7627.webp?v=1",
+"/assets/home-tiles/detail-7628.webp":"./theme-assets/hb-04e96350a-detail-7628.webp?v=1",
+"/assets/home-tiles/detail-7631.webp":"./theme-assets/hb-5d5509646-detail-7631.webp?v=1",
+"/assets/home-tiles/detail-7636.webp":"./theme-assets/hb-047dab092-detail-7636.webp?v=1",
+"/assets/home-tiles/detail-7638.webp":"./theme-assets/hb-9fd3c7106-detail-7638.webp?v=1",
+"/assets/home-tiles/detail-7671.webp":"./theme-assets/hb-dfb648867-detail-7671.webp?v=1",
+"/assets/play-3PrQEvNy.js":"./theme-assets/hb-de1f1fa38-play-3PrQEvNy.js?v=1",
+"/assets/play-LVdECBxv.css":"./theme-assets/hb-4534657c7-play-LVdECBxv.css?v=1",
+"/assets/product-source/box-contents-photo.webp":"./theme-assets/hb-ce7213561-box-contents-photo.webp?v=1",
+"/assets/product-source/joint-detail.webp":"./theme-assets/hb-4c89a8f34-joint-detail.webp?v=1",
+"/assets/product-source/leg-assembly.webp":"./theme-assets/hb-558e3796d-leg-assembly.webp?v=1",
+"/assets/product-source/product-front.webp":"./theme-assets/hb-b7558ce31-product-front.webp?v=1",
+"/assets/product-source/product-profile.webp":"./theme-assets/hb-6ceed05cf-product-profile.webp?v=1",
+"/assets/reserve-detail-1107/showcase.js":"./theme-assets/hb-d8f6484fe-showcase.js?v=1",
+"/assets/reserve-gallery-20261110/dsc07450-thumb.webp":"./theme-assets/hb-844115dcf-dsc07450-thumb.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07450.webp":"./theme-assets/hb-ee4e6745e-dsc07450.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07622-thumb.webp":"./theme-assets/hb-143fb6745-dsc07622-thumb.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07622.webp":"./theme-assets/hb-d8f54e4cf-dsc07622.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07626-thumb.webp":"./theme-assets/hb-a2ef9ea00-dsc07626-thumb.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07626.webp":"./theme-assets/hb-31006db1e-dsc07626.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07627-thumb.webp":"./theme-assets/hb-a6209dde7-dsc07627-thumb.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07627.webp":"./theme-assets/hb-d80165076-dsc07627.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07628-thumb.webp":"./theme-assets/hb-dc5b00325-dsc07628-thumb.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07628.webp":"./theme-assets/hb-a9e3883cb-dsc07628.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07630-thumb.webp":"./theme-assets/hb-55b731d26-dsc07630-thumb.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07630.webp":"./theme-assets/hb-48d12e7ad-dsc07630.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07636-thumb.webp":"./theme-assets/hb-a023f51ce-dsc07636-thumb.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07636.webp":"./theme-assets/hb-a685c8ded-dsc07636.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07640-thumb.webp":"./theme-assets/hb-f1e67389a-dsc07640-thumb.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07640.webp":"./theme-assets/hb-a3d39788b-dsc07640.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07671-thumb.webp":"./theme-assets/hb-e1dfceef9-dsc07671-thumb.webp?v=1",
+"/assets/reserve-gallery-20261110/dsc07671.webp":"./theme-assets/hb-fc61708b8-dsc07671.webp?v=1",
+"/assets/reserve-intelligence/ai-chip-1108.webp":"./theme-assets/hb-e2731cc0a-ai-chip-1108.webp?v=1",
+"/assets/reserve-intelligence/controller-hands-unbranded.webp":"./theme-assets/hb-03e9072b7-controller-hands-unbranded.webp?v=1",
+"/assets/reserve-intelligence/familiar-avatars.svg":"./theme-assets/hb-d1eb14eb2-familiar-avatars.svg?v=1",
+"/assets/reserve-intelligence/familiar-faces-1108-refined.webp":"./theme-assets/hb-8c185d49b-familiar-faces-1108-refined.webp?v=1",
+"/assets/reserve-intelligence/handstand.mp4":"./theme-assets/hb-f0ba6ea92-handstand.mp4?v=1",
+"/assets/reserve-intelligence/handstand.webp":"./theme-assets/hb-bf6bcba72-handstand.webp?v=1",
+"/assets/reserve-intelligence/sirius-view-avatar.webp":"./theme-assets/hb-db02d8c26-sirius-view-avatar.webp?v=1",
+"/assets/reserve-intelligence/sirius-view.webp":"./theme-assets/hb-07b9db544-sirius-view.webp?v=1",
+"/assets/reserve-revision/feature-ai.webp":"./theme-assets/hb-9c3fc86c8-feature-ai.webp?v=1",
+"/assets/reserve-revision/feature-autonomy.webp":"./theme-assets/hb-bada17985-feature-autonomy.webp?v=1",
+"/assets/reserve-revision/feature-bionic.webp":"./theme-assets/hb-5c41ccc39-feature-bionic.webp?v=1",
+"/assets/reserve-revision/feature-memory.webp":"./theme-assets/hb-5657579e9-feature-memory.webp?v=1",
+"/assets/reserve-revision/feature-personality.webp":"./theme-assets/hb-e8bccb48e-feature-personality.webp?v=1",
+"/assets/reserve-revision/feature-senses.webp":"./theme-assets/hb-3033ac6cb-feature-senses.webp?v=1",
+"/assets/reserve-v7/companion-1107-poster.jpg":"./theme-assets/hb-87aa1a775-companion-1107-poster.jpg?v=1",
+"/assets/reserve-v7/companion-1107.mp4":"./theme-assets/hb-5d25b5671-companion-1107.mp4?v=1",
+"/assets/reserve-v7/deepseek-sirius.webp":"./theme-assets/hb-acb0b4b23-deepseek-sirius.webp?v=1",
+"/assets/reserve-v7/finale-bow-studio.webp":"./theme-assets/hb-4c9463919-finale-bow-studio.webp?v=1",
+"/assets/reserve-v7/finale-desktop.mp4":"./theme-assets/hb-8db23c52c-finale-desktop.mp4?v=1",
+"/assets/reserve-v7/finale-desktop.webp":"./theme-assets/hb-cf14c61e1-finale-desktop.webp?v=1",
+"/assets/reserve-v7/hero-desktop.mp4":"./theme-assets/hb-4518618dc-hero-desktop.mp4?v=1",
+"/assets/reserve-v7/hero-desktop.webp":"./theme-assets/hb-d92bf6b1e-hero-desktop.webp?v=1",
+"/assets/reserve-v7/joint-desktop.webp":"./theme-assets/hb-0c06b4ce7-joint-desktop.webp?v=1",
+"/assets/reserve-v7/kit-essentials-photo.webp":"./theme-assets/hb-kit-essentials-1112.webp?v=1",
+"/assets/reserve-v7/kit-starter-photo.webp":"./theme-assets/hb-kit-starter-1112.webp?v=1",
+"/assets/reserve-v7/motion-desktop.mp4":"./theme-assets/hb-653f45e6e-motion-desktop.mp4?v=1",
+"/assets/reserve-v7/motion-desktop.webp":"./theme-assets/hb-bc931741a-motion-desktop.webp?v=1",
+"/assets/reserve-v7/motion-mobile.mp4":"./theme-assets/hb-34c713f2b-motion-mobile.mp4?v=1",
+"/assets/reserve-v7/motion-mobile.webp":"./theme-assets/hb-a80044d71-motion-mobile.webp?v=1",
+"/assets/reserve-v7/personal-desktop.mp4":"./theme-assets/hb-76eebe5ff-personal-desktop.mp4?v=1",
+"/assets/reserve-v7/personal-desktop.webp":"./theme-assets/hb-9a3924922-personal-desktop.webp?v=1",
+"/assets/reserve-v7/personal-mobile.mp4":"./theme-assets/hb-1f88d7691-personal-mobile.mp4?v=1",
+"/assets/reserve-v7/personal-mobile.webp":"./theme-assets/hb-0a9771c6b-personal-mobile.webp?v=1",
+"/assets/reserve-v7/response-desktop.mp4":"./theme-assets/hb-db496c856-response-desktop.mp4?v=1",
+"/assets/reserve-v7/response-desktop.webp":"./theme-assets/hb-a4db61519-response-desktop.webp?v=1",
+"/assets/reserve-v7/response-mobile.mp4":"./theme-assets/hb-47380ac47-response-mobile.mp4?v=1",
+"/assets/reserve-v7/response-mobile.webp":"./theme-assets/hb-4d62e2280-response-mobile.webp?v=1",
+"/assets/style-system/sketch-path.webp":"./theme-assets/hb-088c4f687-sketch-path.webp?v=1",
+"/assets/style-system/studio-stone.webp":"./theme-assets/hb-5b0688552-studio-stone.webp?v=1",
+"/assets/touch-ui-20261104/album.webp":"./theme-assets/hb-b8bdfb711-album.webp?v=1",
+"/assets/touch-ui-20261104/apps.webp":"./theme-assets/hb-16112c115-apps.webp?v=1",
+"/assets/touch-ui-20261104/care.webp":"./theme-assets/hb-265b361e7-care.webp?v=1",
+"/assets/touch-ui-20261104/chat.webp":"./theme-assets/hb-794b87ca3-chat.webp?v=1",
+"/assets/touch-ui-20261104/controls.webp":"./theme-assets/hb-f9592ddb9-controls.webp?v=1",
+"/assets/touch-ui-20261104/eyes.webp":"./theme-assets/hb-478a368f0-eyes.webp?v=1",
+"/assets/touch-ui-20261104/remote.webp":"./theme-assets/hb-c3fe8ad5f-remote.webp?v=1",
+"/assets/touch-ui-20261104/settings.webp":"./theme-assets/hb-33a5b7d1a-settings.webp?v=1",
+"/assets/touch-ui-20261104/sirius-package-real.webp":"./theme-assets/hb-ab5f55cea-sirius-package-real.webp?v=1",
+"/assets/touch-ui-20261104/sirius-sitting-top.webp":"./theme-assets/hb-0fae9f9da-sirius-sitting-top.webp?v=1",
+"/assets/touch-ui-20261104/status.webp":"./theme-assets/hb-8529165a5-status.webp?v=1",
+"/assets/touch-ui-20261104/tricks.webp":"./theme-assets/hb-0e37afe49-tricks.webp?v=1",
+"/assets/touch-ui-20261104/vision.webp":"./theme-assets/hb-0040cd165-vision.webp?v=1",
+"/assets/v610/fpv.jpg":"./theme-assets/hb-dce339fb1-fpv.jpg?v=1",
+"/assets/v610/keepsake-photo.svg":"./theme-assets/hb-78c01f9bb-keepsake-photo.svg?v=1",
+"/behaviours/faces/face_alert_alertidle_idle__v0000.gif":"./theme-assets/hb-33f0be4bf-face_alert_alertidle_idle__v0000.gif?v=1",
+"/behaviours/faces/face_alert_angrybark22_brief__v0000.gif":"./theme-assets/hb-92fe64460-face_alert_angrybark22_brief__v0000.gif?v=1",
+"/behaviours/faces/face_calm_wink_brief__v0001.gif":"./theme-assets/hb-49e86c917-face_calm_wink_brief__v0001.gif?v=1",
+"/behaviours/faces/face_calm_wink_brief__v0002.gif":"./theme-assets/hb-daa9241f6-face_calm_wink_brief__v0002.gif?v=1",
+"/behaviours/faces/face_drowsy_idle7222222_idle__v0000.gif":"./theme-assets/hb-7bc78ff38-face_drowsy_idle7222222_idle__v0000.gif?v=1",
+"/behaviours/faces/face_drowsy_idle_idle__v0000.gif":"./theme-assets/hb-9a5ab4fcb-face_drowsy_idle_idle__v0000.gif?v=1",
+"/behaviours/faces/face_drowsy_idle_idle__v0003.gif":"./theme-assets/hb-c67ecf3f0-face_drowsy_idle_idle__v0003.gif?v=1",
+"/behaviours/faces/face_drowsy_sleepbreathe52_idle__v0000.gif":"./theme-assets/hb-8d1a90eb8-face_drowsy_sleepbreathe52_idle__v0000.gif?v=1",
+"/behaviours/faces/face_excited_cheerflash242_brief__v0000.gif":"./theme-assets/hb-2ae11b66e-face_excited_cheerflash242_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_cheerflash25_brief__v0000.gif":"./theme-assets/hb-68454db80-face_excited_cheerflash25_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_cheerflash28_brief__v0000.gif":"./theme-assets/hb-abe59a1c5-face_excited_cheerflash28_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_cheerflash29_brief__v0000.gif":"./theme-assets/hb-974e5d16b-face_excited_cheerflash29_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_cheerflash2_brief__v0000.gif":"./theme-assets/hb-20818bb47-face_excited_cheerflash2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_excitedgreet94_brief__v0000.gif":"./theme-assets/hb-2184aaac7-face_excited_excitedgreet94_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_excitedgreet96_brief__v0000.gif":"./theme-assets/hb-97fefbd9f-face_excited_excitedgreet96_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_excitedgreet97_brief__v0000.gif":"./theme-assets/hb-e6ed0183e-face_excited_excitedgreet97_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_excitedgreet9_brief__v0000.gif":"./theme-assets/hb-c74bd97ea-face_excited_excitedgreet9_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_idle1522_idle__v0000.gif":"./theme-assets/hb-2135c71cd-face_excited_idle1522_idle__v0000.gif?v=1",
+"/behaviours/faces/face_excited_idle166_idle__v0000.gif":"./theme-assets/hb-4c2839bcc-face_excited_idle166_idle__v0000.gif?v=1",
+"/behaviours/faces/face_excited_idle_idle__v0000.gif":"./theme-assets/hb-31049c163-face_excited_idle_idle__v0000.gif?v=1",
+"/behaviours/faces/face_excited_idle_idle__v0035.gif":"./theme-assets/hb-58642fa26-face_excited_idle_idle__v0035.gif?v=1",
+"/behaviours/faces/face_excited_idle_idle__v0039.gif":"./theme-assets/hb-43a66ddc2-face_excited_idle_idle__v0039.gif?v=1",
+"/behaviours/faces/face_excited_proudraisehead105_brief__v0000.gif":"./theme-assets/hb-5e27bab05-face_excited_proudraisehead105_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_proudraisehead10_brief__v0000.gif":"./theme-assets/hb-2bbfc37cf-face_excited_proudraisehead10_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_sparkleflash2_brief__v0000.gif":"./theme-assets/hb-588efd47c-face_excited_sparkleflash2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_stare2_brief__v0000.gif":"./theme-assets/hb-5b96ae218-face_excited_stare2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_excited_stargaze2_brief__v0000.gif":"./theme-assets/hb-6d0e6392a-face_excited_stargaze2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_focused_curiouslookaround256_brief__v0000.gif":"./theme-assets/hb-612570245-face_focused_curiouslookaround256_brief__v0000.gif?v=1",
+"/behaviours/faces/face_focused_curiouslookaround27_brief__v0002.gif":"./theme-assets/hb-ad2c90a64-face_focused_curiouslookaround27_brief__v0002.gif?v=1",
+"/behaviours/faces/face_focused_curiouslookaround2_brief__v0000.gif":"./theme-assets/hb-a223dafb0-face_focused_curiouslookaround2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_focused_curiousthink32_brief__v0000.gif":"./theme-assets/hb-3da32d712-face_focused_curiousthink32_brief__v0000.gif?v=1",
+"/behaviours/faces/face_focused_curiousthink3_brief__v0005.gif":"./theme-assets/hb-21af4ca9d-face_focused_curiousthink3_brief__v0005.gif?v=1",
+"/behaviours/faces/face_focused_focusedgaze2_brief__v0000.gif":"./theme-assets/hb-2b7407438-face_focused_focusedgaze2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_focused_focusedgaze2_brief__v0001.gif":"./theme-assets/hb-67b767aac-face_focused_focusedgaze2_brief__v0001.gif?v=1",
+"/behaviours/faces/face_focused_idle23_idle__v0000.gif":"./theme-assets/hb-451fda66e-face_focused_idle23_idle__v0000.gif?v=1",
+"/behaviours/faces/face_focused_idle5_idle__v0000.gif":"./theme-assets/hb-c3e4eecb6-face_focused_idle5_idle__v0000.gif?v=1",
+"/behaviours/faces/face_focused_staredown3_brief__v0001.gif":"./theme-assets/hb-8949e8f77-face_focused_staredown3_brief__v0001.gif?v=1",
+"/behaviours/faces/face_focused_veryshocked2_brief__v0000.gif":"./theme-assets/hb-7021890f7-face_focused_veryshocked2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_calmobserve22_brief__v0000.gif":"./theme-assets/hb-f1cb375af-face_generic_calmobserve22_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_calmobserve2_brief__v0000.gif":"./theme-assets/hb-773db45d8-face_generic_calmobserve2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_calmobserve2_brief__v0021.gif":"./theme-assets/hb-31e2b937a-face_generic_calmobserve2_brief__v0021.gif?v=1",
+"/behaviours/faces/face_generic_calmobserve4_brief__v0000.gif":"./theme-assets/hb-c1e9c174a-face_generic_calmobserve4_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_calmobserve4_brief__v0010.gif":"./theme-assets/hb-30a9184cb-face_generic_calmobserve4_brief__v0010.gif?v=1",
+"/behaviours/faces/face_generic_calmobserve4_brief__v0011.gif":"./theme-assets/hb-4bf442e78-face_generic_calmobserve4_brief__v0011.gif?v=1",
+"/behaviours/faces/face_generic_calmobserve6_brief__v0000.gif":"./theme-assets/hb-f263c6d90-face_generic_calmobserve6_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_contemptsideeye3_brief__v0000.gif":"./theme-assets/hb-75270fbdb-face_generic_contemptsideeye3_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_curiousobserve42_brief__v0000.gif":"./theme-assets/hb-3399df3a5-face_generic_curiousobserve42_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_fastblink2_brief__v0000.gif":"./theme-assets/hb-689631195-face_generic_fastblink2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_flirtywink2_brief__v0000.gif":"./theme-assets/hb-761fb3c5d-face_generic_flirtywink2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_gasp6_brief__v0000.gif":"./theme-assets/hb-ef99936d4-face_generic_gasp6_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_gethit42_brief__v0000.gif":"./theme-assets/hb-3efe65306-face_generic_gethit42_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_gethit49_brief__v0000.gif":"./theme-assets/hb-25ea0adda-face_generic_gethit49_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_idle32_idle__v0000.gif":"./theme-assets/hb-20742a2bb-face_generic_idle32_idle__v0000.gif?v=1",
+"/behaviours/faces/face_generic_idle_idle__v0000.gif":"./theme-assets/hb-3a765e3fe-face_generic_idle_idle__v0000.gif?v=1",
+"/behaviours/faces/face_generic_imitatefrog3_idle__v0001.gif":"./theme-assets/hb-a966f1af2-face_generic_imitatefrog3_idle__v0001.gif?v=1",
+"/behaviours/faces/face_generic_imitatefrog5_idle__v0001.gif":"./theme-assets/hb-e3c332901-face_generic_imitatefrog5_idle__v0001.gif?v=1",
+"/behaviours/faces/face_generic_lookright2_brief__v0000.gif":"./theme-assets/hb-378354c11-face_generic_lookright2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_naughtyblink2_brief__v0000.gif":"./theme-assets/hb-089a61285-face_generic_naughtyblink2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_shy9_brief__v0000.gif":"./theme-assets/hb-0e9bf9200-face_generic_shy9_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_sizeup62_brief__v0000.gif":"./theme-assets/hb-0a4c97672-face_generic_sizeup62_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_slightfrown4_brief__v0000.gif":"./theme-assets/hb-f5d364162-face_generic_slightfrown4_brief__v0000.gif?v=1",
+"/behaviours/faces/face_generic_slightfrown4_brief__v0002.gif":"./theme-assets/hb-4667d3ebc-face_generic_slightfrown4_brief__v0002.gif?v=1",
+"/behaviours/faces/face_generic_stareatfood2_brief__v0000.gif":"./theme-assets/hb-b7649cf58-face_generic_stareatfood2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_happy_happyidle10_idle__v0000.gif":"./theme-assets/hb-3b3f0a3ea-face_happy_happyidle10_idle__v0000.gif?v=1",
+"/behaviours/faces/face_happy_proudpout4_brief__v0001.gif":"./theme-assets/hb-804bc4bf3-face_happy_proudpout4_brief__v0001.gif?v=1",
+"/behaviours/faces/face_relaxed_comfortableblink35_brief__v0000.gif":"./theme-assets/hb-2946ee930-face_relaxed_comfortableblink35_brief__v0000.gif?v=1",
+"/behaviours/faces/face_relaxed_comfortableblink382_brief__v0000.gif":"./theme-assets/hb-60128921f-face_relaxed_comfortableblink382_brief__v0000.gif?v=1",
+"/behaviours/faces/face_relaxed_enjoystroke91022_brief__v0000.gif":"./theme-assets/hb-d981d7b31-face_relaxed_enjoystroke91022_brief__v0000.gif?v=1",
+"/behaviours/faces/face_relaxed_enjoystroke922_brief__v0000.gif":"./theme-assets/hb-7c8feba2f-face_relaxed_enjoystroke922_brief__v0000.gif?v=1",
+"/behaviours/faces/face_relaxed_enjoystroke972222_brief__v0000.gif":"./theme-assets/hb-0f9d04d75-face_relaxed_enjoystroke972222_brief__v0000.gif?v=1",
+"/behaviours/faces/face_relaxed_expression2_brief__v0000.gif":"./theme-assets/hb-f6c633400-face_relaxed_expression2_brief__v0000.gif?v=1",
+"/behaviours/faces/face_relaxed_yawnrelax33_brief__v0000.gif":"./theme-assets/hb-eb0539be1-face_relaxed_yawnrelax33_brief__v0000.gif?v=1",
+"/behaviours/faces/face_relaxed_yawnrelax3_brief__v0000.gif":"./theme-assets/hb-c874e5a85-face_relaxed_yawnrelax3_brief__v0000.gif?v=1",
+"/behaviours/faces/face_sad_cryidle0224_brief__v0000.gif":"./theme-assets/hb-d92a3415b-face_sad_cryidle0224_brief__v0000.gif?v=1",
+"/behaviours/faces/face_sad_disappointedsigh4_brief__v0000.gif":"./theme-assets/hb-5fb284f62-face_sad_disappointedsigh4_brief__v0000.gif?v=1",
+"/behaviours/faces/face_withdrawn_feardodge4_brief__v0000.gif":"./theme-assets/hb-0b7ca99f7-face_withdrawn_feardodge4_brief__v0000.gif?v=1",
+"/behaviours/faces/face_withdrawn_idle2_idle__v0000.gif":"./theme-assets/hb-a63a0a2be-face_withdrawn_idle2_idle__v0000.gif?v=1",
+"/behaviours/faces/face_withdrawn_idle42_idle__v0000.gif":"./theme-assets/hb-d2d10bb9a-face_withdrawn_idle42_idle__v0000.gif?v=1",
+"/behaviours/faces/face_withdrawn_startled4_brief__v0000.gif":"./theme-assets/hb-c3fdaf5b6-face_withdrawn_startled4_brief__v0000.gif?v=1",
+"/behaviours/faces/face_withdrawn_tremblegaze_brief__v0000.gif":"./theme-assets/hb-c99f2c5b1-face_withdrawn_tremblegaze_brief__v0000.gif?v=1",
+"/behaviours/fx/ui_dialog_ebubbleexclamationmark_brief.gif":"./theme-assets/hb-76e462d54-ui_dialog_ebubbleexclamationmark_brief.gif?v=1",
+"/behaviours/fx/ui_dialog_ebubblehellobubblev2_brief.gif":"./theme-assets/hb-384ed5497-ui_dialog_ebubblehellobubblev2_brief.gif?v=1",
+"/behaviours/fx/ui_dialog_ebubblemultimusicnotes_brief.gif":"./theme-assets/hb-b8d0d1b84-ui_dialog_ebubblemultimusicnotes_brief.gif?v=1",
+"/behaviours/fx/ui_dialog_ebubblequestionmark_brief.gif":"./theme-assets/hb-3b3af45f9-ui_dialog_ebubblequestionmark_brief.gif?v=1",
+"/behaviours/fx/ui_dialog_ebubblethinkingdots_brief.gif":"./theme-assets/hb-86faa42d7-ui_dialog_ebubblethinkingdots_brief.gif?v=1",
+"/behaviours/fx/ui_dialog_fxbubbleheartsemergingv2_brief.gif":"./theme-assets/hb-162bba204-ui_dialog_fxbubbleheartsemergingv2_brief.gif?v=1",
+"/behaviours/fx/ui_dialog_lightbulbidea_brief.gif":"./theme-assets/hb-fc852c180-ui_dialog_lightbulbidea_brief.gif?v=1",
+"/behaviours/motion.glb":"./theme-assets/hb-0b3ceb2e9-motion.glb?v=1",
+"/behaviours/sfx/voice_generic_2aigeicom__v0001.wav":"./theme-assets/hb-2af3693a9-voice_generic_2aigeicom__v0001.wav?v=1",
+"/behaviours/sfx/voice_generic_affectionatesoftmurmur__v0000.wav":"./theme-assets/hb-f481b6c56-voice_generic_affectionatesoftmurmur__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_curiousbark__v0001.wav":"./theme-assets/hb-7cebe4de7-voice_generic_curiousbark__v0001.wav?v=1",
+"/behaviours/sfx/voice_generic_excitedpant03__v0000.wav":"./theme-assets/hb-f40884c46-voice_generic_excitedpant03__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_liesleepstanddefaultstretchtrans__v0000.wav":"./theme-assets/hb-b94e1337d-voice_generic_liesleepstanddefaultstretchtrans__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_puzzledwhimper02__v0000.wav":"./theme-assets/hb-4ddb0b83a-voice_generic_puzzledwhimper02__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_shortalertbark722222222__v0000.wav":"./theme-assets/hb-4a6847677-voice_generic_shortalertbark722222222__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_softsigh02__v0000.wav":"./theme-assets/hb-139484b5f-voice_generic_softsigh02__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_softsigh03__v0000.wav":"./theme-assets/hb-7916d5fff-voice_generic_softsigh03__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_softsigh__v0000.wav":"./theme-assets/hb-e27c8a842-voice_generic_softsigh__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultawaitpettingbrief__v0000.wav":"./theme-assets/hb-b43ecda76-voice_generic_standdefaultawaitpettingbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultcelebrate001brief__v0000.wav":"./theme-assets/hb-9ee1c988a-voice_generic_standdefaultcelebrate001brief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultcurtaincallbrief__v0000.wav":"./theme-assets/hb-5460d018e-voice_generic_standdefaultcurtaincallbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultdance001brief__v0000.wav":"./theme-assets/hb-3271fb1d6-voice_generic_standdefaultdance001brief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultdance002brief__v0000.wav":"./theme-assets/hb-c51124df9-voice_generic_standdefaultdance002brief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultdozeoffbrief__v0000.wav":"./theme-assets/hb-10bcc9ccd-voice_generic_standdefaultdozeoffbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultfearbrief2__v0000.wav":"./theme-assets/hb-24b39d98a-voice_generic_standdefaultfearbrief2__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaulthellobrief__v0000.wav":"./theme-assets/hb-35c233678-voice_generic_standdefaulthellobrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultinvitebrief__v0000.wav":"./theme-assets/hb-41956cbc1-voice_generic_standdefaultinvitebrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultmeasurebrief__v0000.wav":"./theme-assets/hb-43fe0ad46-voice_generic_standdefaultmeasurebrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultnudge01brief__v0000.wav":"./theme-assets/hb-559eb8fa7-voice_generic_standdefaultnudge01brief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultownerdetectedbrief__v0000.wav":"./theme-assets/hb-41aebc699-voice_generic_standdefaultownerdetectedbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultrecognizeafriendbrief__v0000.wav":"./theme-assets/hb-69b5928f1-voice_generic_standdefaultrecognizeafriendbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultshakingbodybrief__v0000.wav":"./theme-assets/hb-c232a8553-voice_generic_standdefaultshakingbodybrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultshockedbrief__v0000.wav":"./theme-assets/hb-b197d36f5-voice_generic_standdefaultshockedbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultsneezebrief__v0000.wav":"./theme-assets/hb-f25685104-voice_generic_standdefaultsneezebrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultsniffingbrief__v0000.wav":"./theme-assets/hb-f84ad9830-voice_generic_standdefaultsniffingbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultsniffthegroundbrief__v0000.wav":"./theme-assets/hb-5ae5bfffd-voice_generic_standdefaultsniffthegroundbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultstompbrief__v0000.wav":"./theme-assets/hb-c9b09bb70-voice_generic_standdefaultstompbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultstretchbrief__v0000.wav":"./theme-assets/hb-017ec38c9-voice_generic_standdefaultstretchbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaulttsundereandrefusestolookbrief__v0000.wav":"./theme-assets/hb-073b00bd4-voice_generic_standdefaulttsundereandrefusestolookbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultwavecelebratebrief__v0000.wav":"./theme-assets/hb-95e465766-voice_generic_standdefaultwavecelebratebrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultwavehellobrief__v0000.wav":"./theme-assets/hb-7906dca73-voice_generic_standdefaultwavehellobrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standdefaultyawnbrief__v0000.wav":"./theme-assets/hb-e08941e89-voice_generic_standdefaultyawnbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standexcitedhappytailbrief__v0000.wav":"./theme-assets/hb-383328109-voice_generic_standexcitedhappytailbrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standexcitedhellobrief__v0000.wav":"./theme-assets/hb-9ebd16170-voice_generic_standexcitedhellobrief__v0000.wav?v=1",
+"/behaviours/sfx/voice_generic_standexcitedpouncebrief__v0000.wav":"./theme-assets/hb-78d651e90-voice_generic_standexcitedpouncebrief__v0000.wav?v=1",
+"/fonts/IBMPlexSans.woff2":"./theme-assets/hb-443628f52-IBMPlexSans.woff2?v=1",
+"/fonts/Manrope.woff2":"./theme-assets/hb-7f7af5853-Manrope.woff2?v=1",
+"/fonts/RobotoSerif.woff2":"./theme-assets/hb-b5ef4571b-RobotoSerif.woff2?v=1",
+"/fusion-commerce.css":"./theme-assets/hb-ba7a1bd0b-fusion-commerce.css?v=1",
+"/fusion-commerce.js":"./theme-assets/hb-f1d808c2e-fusion-commerce.js?v=1",
+"/fusion.css":"./theme-assets/hb-8e538b875-fusion.css?v=1",
+"/header-chrome.css":"./theme-assets/hb-9ecd4051c-header-chrome.css?v=1",
+"/icons/LICENSE-phosphor.txt":"./theme-assets/hb-87219d9d9-LICENSE-phosphor.txt?v=1",
+"/icons/LICENSE.txt":"./theme-assets/hb-8cacfe564-LICENSE.txt?v=1",
+"/icons/arrow-down-to-line.svg":"./theme-assets/hb-89f29ec3f-arrow-down-to-line.svg?v=1",
+"/icons/arrow-left.svg":"./theme-assets/hb-12b1caefd-arrow-left.svg?v=1",
+"/icons/arrow-right.svg":"./theme-assets/hb-0fb622a0c-arrow-right.svg?v=1",
+"/icons/audio-lines.svg":"./theme-assets/hb-77c8c881e-audio-lines.svg?v=1",
+"/icons/hand-heart.svg":"./theme-assets/hb-da0b9eb3b-hand-heart.svg?v=1",
+"/icons/hand-index.svg":"./theme-assets/hb-263ba3fe3-hand-index.svg?v=1",
+"/icons/hand-waving.svg":"./theme-assets/hb-f35af3dd3-hand-waving.svg?v=1",
+"/icons/hand.svg":"./theme-assets/hb-9545f25fc-hand.svg?v=1",
+"/icons/inside.svg":"./theme-assets/hb-d42f86f4e-inside.svg?v=1",
+"/icons/key-add.svg":"./theme-assets/hb-678dd6cc8-key-add.svg?v=1",
+"/icons/key-clear.svg":"./theme-assets/hb-1a0c55570-key-clear.svg?v=1",
+"/icons/key-play.svg":"./theme-assets/hb-55ac8419c-key-play.svg?v=1",
+"/icons/light-blink.svg":"./theme-assets/hb-ad97da1d2-light-blink.svg?v=1",
+"/icons/light-breathe.svg":"./theme-assets/hb-f787d63f3-light-breathe.svg?v=1",
+"/icons/light-steady.svg":"./theme-assets/hb-9f1dabc9e-light-steady.svg?v=1",
+"/icons/meet.svg":"./theme-assets/hb-801fb0357-meet.svg?v=1",
+"/icons/message-circle-more.svg":"./theme-assets/hb-14fa6baa9-message-circle-more.svg?v=1",
+"/icons/moon.svg":"./theme-assets/hb-334998a3f-moon.svg?v=1",
+"/icons/play.svg":"./theme-assets/hb-7632f476d-play.svg?v=1",
+"/icons/pose-reset.svg":"./theme-assets/hb-c50d522ab-pose-reset.svg?v=1",
+"/icons/power.svg":"./theme-assets/hb-f775aafed-power.svg?v=1",
+"/icons/robot-leg-bend.svg":"./theme-assets/hb-85e24c7db-robot-leg-bend.svg?v=1",
+"/icons/robot-low-stance.svg":"./theme-assets/hb-140685c89-robot-low-stance.svg?v=1",
+"/icons/rotate-cw.svg":"./theme-assets/hb-36237aa45-rotate-cw.svg?v=1",
+"/icons/sun.svg":"./theme-assets/hb-2cb44ecc1-sun.svg?v=1",
+"/icons/thumbs-up.svg":"./theme-assets/hb-06bf2cff9-thumbs-up.svg?v=1",
+"/icons/together.svg":"./theme-assets/hb-b71d8e666-together.svg?v=1",
+"/icons/view-above.svg":"./theme-assets/hb-e4534432e-view-above.svg?v=1",
+"/icons/view-detail.svg":"./theme-assets/hb-2ef964c67-view-detail.svg?v=1",
+"/icons/view-front.svg":"./theme-assets/hb-112b1b6c1-view-front.svg?v=1",
+"/icons/yours.svg":"./theme-assets/hb-3d06633f8-yours.svg?v=1",
+"/liquid-system.css":"./theme-assets/hb-0fa048f1e-liquid-system.css?v=1",
+"/models/battery-case.json":"./theme-assets/hb-6c1cda317-battery-case.json?v=1",
+"/models/sirius.glb":"./theme-assets/hb-bf327b266-sirius.glb?v=1",
+"/original/copy-v610.js":"./theme-assets/hb-010c5e72c-copy-v610.js?v=1",
+"/original/detail-chat.js":"./theme-assets/hb-cf9a3b753-detail-chat.js?v=1",
+"/spring-motion.js":"./theme-assets/hb-b665df3ac-spring-motion.js?v=1",
+"/spring-rails.css":"./theme-assets/hb-1c729bc69-spring-rails.css?v=1",
+"/store/catalog.js":"./theme-assets/hb-24fd40d15-catalog.js?v=1",
+"/store/commerce.css":"./theme-assets/hb-d0599e180-commerce.css?v=1",
+"/store/commerce.js":"./theme-assets/hb-23f800626-commerce.js?v=1",
+"/store/coverflow.js":"./theme-assets/hb-d1b1f7348-coverflow.js?v=1",
+"/store/faq-drawers.js":"./theme-assets/hb-2655453d4-faq-drawers.js?v=1",
+"/store/hero-cipher.js":"./theme-assets/hb-d5fca9c6c-hero-cipher.js?v=1",
+"/store/home-cinema.css":"./theme-assets/hb-3986c1382-home-cinema.css?v=1",
+"/store/home-cinema.js":"./theme-assets/hb-e2a4b339e-home-cinema.js?v=1",
+"/store/home-closing-1107.css":"./theme-assets/hb-83a855a59-home-closing-1107.css?v=1",
+"/store/home-closing-1107.js":"./theme-assets/hb-573cb4a02-home-closing-1107.js?v=1",
+"/store/home-editorial-1107.css":"./theme-assets/hb-9c1ed3bc0-home-editorial-1107.css?v=1",
+"/store/home-editorial-1107.js":"./theme-assets/hb-c81324f5c-home-editorial-1107.js?v=1",
+"/store/home-header-1107.css":"./theme-assets/hb-a8f9f33c1-home-header-1107.css?v=1",
+"/store/home-hero.css":"./theme-assets/hb-402c5683a-home-hero.css?v=1",
+"/store/home-orbit-1107.css":"./theme-assets/hb-6a3a1ea25-home-orbit-1107.css?v=1",
+"/store/home-orbit-1107.js":"./theme-assets/hb-41735e14e-home-orbit-1107.js?v=1",
+"/store/home-stack.css":"./theme-assets/hb-d92e83388-home-stack.css?v=1",
+"/store/home-stack.js":"./theme-assets/hb-c4b93d5fe-home-stack.js?v=1",
+"/store/home-studio.css":"./theme-assets/hb-33457ac56-home-studio.css?v=1",
+"/store/home-studio.js":"./theme-assets/hb-50385b194-home-studio.js?v=1",
+"/store/navigation-revision.css":"./theme-assets/hb-6509e8493-navigation-revision.css?v=1",
+"/store/reserve-capabilities.css":"./theme-assets/hb-f4523fef1-reserve-capabilities.css?v=1",
+"/store/reserve-controls-1108.css":"./theme-assets/hb-d34ec1271-reserve-controls-1108.css?v=1",
+"/store/reserve-controls-1108.js":"./theme-assets/hb-9c3722da2-reserve-controls-1108.js?v=1",
+"/store/reserve-copy.js":"./theme-assets/hb-fc782e0d6-reserve-copy.js?v=1",
+"/store/reserve-intelligence.css":"./theme-assets/hb-1d35571b2-reserve-intelligence.css?v=1",
+"/store/reserve-nav-1107.css":"./theme-assets/hb-3a8cd2a3d-reserve-nav-1107.css?v=1",
+"/store/reserve-nav-1107.js":"./theme-assets/hb-e40275264-reserve-nav-1107.js?v=1",
+"/store/reserve-polish-1107.css":"./theme-assets/hb-39a8410af-reserve-polish-1107.css?v=1",
+"/store/reserve-shop-1107.css":"./theme-assets/hb-5f2d1a230-reserve-shop-1107.css?v=1",
+"/store/reserve-shop-1107.js":"./theme-assets/hb-cf5eb1751-reserve-shop-1107.js?v=1",
+"/store/reserve-shop-tools.js":"./theme-assets/hb-15970b35c-reserve-shop-tools.js?v=1",
+"/store/reserve-story-1107.css":"./theme-assets/hb-8a5a0b4d4-reserve-story-1107.css?v=1",
+"/store/reserve-v7-commerce.css":"./theme-assets/hb-a97bc0462-reserve-v7-commerce.css?v=1",
+"/store/reserve-v7-commerce.js":"./theme-assets/hb-bc44a1a92-reserve-v7-commerce.js?v=1",
+"/store/reserve-v7-config.js":"./theme-assets/hb-e947cba40-reserve-v7-config.js?v=1",
+"/store/reserve-v7.css":"./theme-assets/hb-ff21fe301-reserve-v7.css?v=1",
+"/store/reserve-v7.js":"./theme-assets/hb-76ca77c23-reserve-v7.js?v=1",
+"/store/revision.css":"./theme-assets/hb-e99e5c1c6-revision.css?v=1",
+"/store/revision.js":"./theme-assets/hb-6fdada696-revision.js?v=1",
+"/store/round-commerce.css":"./theme-assets/hb-1143a03c0-round-commerce.css?v=1",
+"/store/scenario-accordion.css":"./theme-assets/hb-e0fc40459-scenario-accordion.css?v=1",
+"/store/scenario-accordion.js":"./theme-assets/hb-e02529737-scenario-accordion.js?v=1",
+"/store/scenario-drawer.js":"./theme-assets/hb-b5afe9e04-scenario-drawer.js?v=1",
+"/store/site-polish.css":"./theme-assets/hb-cef32d063-site-polish.css?v=1",
+"/store/tile-reveal.css":"./theme-assets/hb-8cd338b89-tile-reveal.css?v=1",
+"/store/tile-reveal.js":"./theme-assets/hb-b2910cc93-tile-reveal.js?v=1",
+"/style-system.css":"./theme-assets/hb-a603d2ffb-style-system.css?v=1",
+"/style-system.js":"./theme-assets/hb-e5674be9e-style-system.js?v=1"
+  };
+  function asset(value) {
+    if (typeof value !== 'string' || /^(?:blob|data):/.test(value)) return value;
+    const url = new URL(value, location.origin + '/');
+    try {
+      const path = decodeURIComponent(url.pathname);
+      return url.origin === location.origin && Object.hasOwn(assets,path) ? new URL(assets[path] + url.hash, location.href).href : value;
+    } catch { return value; }
+  }
+  function media(value) {
+    if (typeof value !== 'string') return value;
+    return asset(value);
+  }
+  function draftFetch(input, options) {
+    if (input instanceof Request) {
+      const mapped = asset(input.url);
+      return window.fetch(mapped !== input.url ? new Request(mapped, input) : input, options);
+    }
+    if (input instanceof URL) return window.fetch(asset(input.href), options);
+    return window.fetch(asset(input), options);
+  }
+  globalThis.HBSiriusDraft = { asset, media, fetch: draftFetch };
+})();
+</script>
+
+<script>
+/* Shared visual preferences. Runs in <head> before the first paint. */
+(() => {
+  const root = document.documentElement;
+  if(!document.querySelector('link[data-header-chrome]')){
+    const link=document.createElement('link');link.rel='stylesheet';link.href=globalThis.HBSiriusDraft.asset("/header-chrome.css");link.dataset.headerChrome='';document.head.append(link);
+  }
+  // Official Lucide 0.468.0 palette / arrow-up-right, under the existing MIT license.
+  const styleIcon='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>';
+  const appearanceSvg = dark => `<svg data-appearance-icon class="appearance-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${dark ? '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'}</svg>`;
+  const exploreIcon='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+  const STYLE_KEY = 'sirius:visual-style';
+  const APPEARANCE_KEY = 'sirius:appearance';
+  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* This visit still responds. */ } };
+  const isStyle = value => value === 'studio' || value === 'sketch';
+  const isAppearance = value => ['light', 'dark', 'auto'].includes(value);
+  const savedStyle = read(STYLE_KEY);
+  const savedAppearance = read(APPEARANCE_KEY);
+  root.dataset.style = isStyle(savedStyle) ? savedStyle : 'studio';
+  root.dataset.appearance = isAppearance(savedAppearance) ? savedAppearance : 'auto';
+  root.dataset.theme = savedAppearance === 'dark' ? 'dev' : 'companion';
+  let styleTimer;
+  const reduced = () => root.dataset.reduce === 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const emit = (name, detail) => window.dispatchEvent(new CustomEvent(name, { detail }));
+  const sync = () => {
+    const style = root.dataset.style;
+    const dark = root.dataset.theme === 'dev';
+    document.querySelectorAll('[data-style-current]').forEach(label => { label.textContent = style === 'sketch' ? 'Sketch' : 'Studio'; });
+    document.querySelectorAll('[data-style-switch]').forEach(button=>{button.title=`Style Switch · ${style==='sketch'?'Sketch':'Studio'}`;button.setAttribute('aria-description',`Current style: ${style==='sketch'?'Sketch':'Studio'}`);});
+    document.querySelectorAll('[data-style-choice]').forEach(button => button.setAttribute('aria-checked', String(button.dataset.styleChoice === style)));
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(dark));
+      button.setAttribute('aria-label', dark ? 'Switch to light appearance' : 'Switch to dark appearance');
+      if (button.dataset.chromeAppearance !== String(dark)) {
+        button.innerHTML = appearanceSvg(dark);
+        button.dataset.chromeAppearance = String(dark);
+      }
+    });
+    document.querySelectorAll('[data-auto-theme]').forEach(button => {
+      button.hidden = root.dataset.appearance === 'auto';
+      button.setAttribute('aria-label', 'Restore automatic chapter lighting');
+    });
+  };
+  const close = (group, restoreFocus = false) => {
+    const button = group.querySelector('[data-style-switch]');
+    const menu = group.querySelector('[data-style-menu]');
+    if (!button || !menu) return;
+    button.setAttribute('aria-expanded', 'false');
+    menu.hidden = true;
+    if (restoreFocus) button.focus();
+  };
+  const setStyle = value => {
+    if (!isStyle(value) || value === root.dataset.style) return;
+    clearTimeout(styleTimer);
+    if (!reduced()) root.classList.add('is-style-changing');
+    root.dataset.style = value;
+    write(STYLE_KEY, value);
+    sync();
+    emit('sirius:stylechange', { style: value });
+    styleTimer = setTimeout(() => root.classList.remove('is-style-changing'), reduced() ? 0 : 520);
+  };
+  const setAppearance = (value, origin) => {
+    if (!isAppearance(value)) return;
+    root.dataset.appearance = value;
+    write(APPEARANCE_KEY, value);
+    if (document.getElementById('stage')) emit('sirius:appearancerequest', { appearance: value, origin });
+    else {
+      root.dataset.theme = value === 'dark' ? 'dev' : 'companion';
+      emit('sirius:themechange', { theme: root.dataset.theme, appearance: value });
+    }
+    sync();
+  };
+  window.SiriusStyle = {
+    get value() { return root.dataset.style; },
+    set: setStyle,
+    toggle() { setStyle(root.dataset.style === 'sketch' ? 'studio' : 'sketch'); },
+  };
+  window.SiriusAppearance = {
+    get value() { return root.dataset.appearance; },
+    get theme() { return root.dataset.theme; },
+    set: setAppearance,
+    toggle(origin) { setAppearance(root.dataset.theme === 'dev' ? 'light' : 'dark', origin); },
+  };
+  window.addEventListener('sirius:themechange', sync);
+  const mount = () => {
+    document.querySelectorAll('.fusion-header').forEach(header=>{
+      const brand=header.querySelector('.brand');
+      if(brand&&!brand.querySelector('[data-brand-mark]')){
+        const mark=document.createElement('img');mark.src=globalThis.HBSiriusDraft.media(globalThis.HBSiriusDraft.asset("/assets/brand/logo-black.png"));mark.alt='';mark.width=64;mark.height=46;mark.className='header-brand-mark';mark.dataset.brandMark='';
+        brand.setAttribute('aria-label','HENGBOT home');brand.replaceChildren(mark);
+      }
+      const trigger=header.querySelector('[data-style-switch]');
+      if(trigger&&!trigger.querySelector('svg')){
+        trigger.innerHTML=styleIcon+'<span class="header-sr-only" data-style-current>Studio</span>';
+        trigger.setAttribute('aria-label','Style Switch');
+      }
+      if(!header.querySelector('.header-explore')){
+        const explore=document.createElement('a');explore.className='header-explore';
+        const product=location.pathname.endsWith("/?view=sirius");
+        explore.href=product?"/":"/?view=sirius#hero";
+        explore.setAttribute('aria-label',product?'Explore HENGBOT home':'Explore Sirius');
+        explore.innerHTML='<span>Explore</span>'+exploreIcon;header.querySelector('.site-nav')?.append(explore);
+      }
+      // One centered link group; the red purchase action always closes the toolbar.
+      const nav=header.querySelector('.site-nav');
+      const explore=header.querySelector('.header-explore');
+      if(nav&&explore)nav.append(explore);
+      header.querySelectorAll('[data-reduce-motion]').forEach(button=>button.remove());
+      let controls=header.querySelector('.header-controls');
+      if(!controls){controls=document.createElement('div');controls.className='header-controls';header.append(controls);}
+      const appearance = header.querySelector('.appearance-control');
+      const menuButton = header.querySelector('.mobile-menu');
+      const cta = header.querySelector('.header-cta');
+      const mobile = header.querySelector('#mobile-links');
+      if (cta) {
+        controls.append(cta);
+        const full = document.createElement('span');
+        full.className = 'header-cta-full';
+        full.append(...cta.childNodes);
+        const short = document.createElement('span');
+        short.className = 'header-cta-short';
+        short.textContent = 'Reserve';
+        short.setAttribute('aria-hidden', 'true');
+        cta.append(full, short);
+      }
+      if (menuButton && mobile) {
+        header.prepend(menuButton);
+        menuButton.type = 'button';
+        menuButton.setAttribute('aria-label', 'Menu');
+        menuButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+      }
+      if(mobile&&!mobile.querySelector('[data-mobile-explore]')&&explore){
+        const mobileExplore=explore.cloneNode(true);mobileExplore.className='mobile-explore';mobileExplore.dataset.mobileExplore='';
+        mobile.insertBefore(mobileExplore,mobile.querySelector(':scope > a[href*=reserve]'));
+      }
+      const preferences = document.createElement('div');
+      preferences.className = 'header-mobile-preferences';
+      preferences.setAttribute('role', 'group');
+      preferences.setAttribute('aria-label', 'Style and appearance');
+      mobile?.append(preferences);
+      const compact = matchMedia(document.body.dataset.page === 'home' ? '(max-width: 700px)' : '(max-width: 1000px)');
+      const placePreferences = () => {
+        const useMobile = Boolean(mobile && menuButton && compact.matches);
+        header.classList.toggle('is-compact', useMobile);
+        if (mobile && !useMobile) {
+          mobile.hidden = true;
+          menuButton?.setAttribute('aria-expanded', 'false');
+        }
+        const destination = useMobile ? preferences : controls;
+        for (const control of [trigger?.closest('.style-switch'), appearance]) {
+          if (control && control.parentElement !== destination && !control.closest('.v7-main-menu-panel:not([hidden])')) {
+            destination.append(control);
+          }
+        }
+      };
+      compact.addEventListener('change', placePreferences);
+      header.addEventListener('sirius:headerpreferences', placePreferences);
+      placePreferences();
+    });
+    document.querySelectorAll('.style-switch').forEach(group => {
+      const button = group.querySelector('[data-style-switch]');
+      const menu = group.querySelector('[data-style-menu]');
+      if (!button || !menu) return;
+      const options = [...menu.querySelectorAll('[data-style-choice]')];
+      const focusOption = option => {
+        options.forEach(item => { item.tabIndex = item === option ? 0 : -1; });
+        option?.focus();
+      };
+      options.forEach(option => { option.tabIndex = option.dataset.styleChoice === root.dataset.style ? 0 : -1; });
+      const open = (focusChoice = false) => {
+        document.querySelectorAll('.style-switch').forEach(other => { if (other !== group) close(other); });
+        menu.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+        const selected = options.find(option => option.dataset.styleChoice === root.dataset.style) || options[0];
+        options.forEach(option => { option.tabIndex = option === selected ? 0 : -1; });
+        if (focusChoice) focusOption(selected);
+      };
+      button.addEventListener('click', event => menu.hidden ? open(event.detail === 0) : close(group));
+      button.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); event.stopPropagation(); open(true); }
+      });
+      options.forEach(option => option.addEventListener('click', () => {
+        setStyle(option.dataset.styleChoice);
+        close(group, true);
+      }));
+      group.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !menu.hidden) { event.preventDefault(); event.stopPropagation(); close(group, true); }
+        if (menu.hidden || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const current = options.indexOf(document.activeElement);
+        const target = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : (current + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+        focusOption(options[target]);
+      });
+      group.addEventListener('focusout', event => { if (!group.contains(event.relatedTarget)) close(group); });
+    });
+    document.addEventListener('pointerdown', event => {
+      document.querySelectorAll('.style-switch').forEach(group => { if (!group.contains(event.target)) close(group); });
+    });
+    if (!document.getElementById('stage')) {
+      document.querySelectorAll('[data-theme-toggle]').forEach(button => button.addEventListener('click', () => window.SiriusAppearance.toggle(button)));
+      document.querySelectorAll('[data-auto-theme]').forEach(button => button.addEventListener('click', () => setAppearance('auto', button)));
+    }
+    sync();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
+  else mount();
+})();
+
+</script>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Shipping — HENGBOT</title><link href="./theme-assets/hb-ba7a1bd0b-fusion-commerce.css?v=1" rel="stylesheet"/><script defer="" src="./theme-assets/hb-f1d808c2e-fusion-commerce.js?v=1"></script><link href="./theme-assets/hb-a603d2ffb-style-system.css?v=1" rel="stylesheet"/>
+
+
+<link rel="stylesheet" href="./theme-assets/hb-support-menu.css?v=1">
+<script src="./theme-assets/hb-support-menu.js?v=1" defer></script>
+
+</head>
+<body class="service-page"
+>
+
+    <div id="shopify-section-preview" class="shopify-section "><header class="site-header fusion-header"><a aria-label="HENGBOT home" class="brand" href="./">HENGBOT</a><nav aria-label="Main navigation" class="site-nav"><a href="./sirius.html">Sirius</a>
+  <div class="hb-support-menu" data-hb-support-menu>
+    <button class="hb-support-trigger" type="button" aria-expanded="false" aria-controls="hb-support-panel">
+      <span data-en="Support" data-zh="支持">Support</span><span class="hb-support-chevron" aria-hidden="true"></span>
+    </button>
+    <div class="hb-support-panel" id="hb-support-panel" inert>
+        <div class="hb-support-content">
+    <div class="hb-support-group">
+      <p class="hb-support-label" data-en="Help" data-zh="帮助">Help</p>
+      <ul>
+        <li><a href="./#service" data-en="FAQ" data-zh="常见问题">FAQ</a></li>
+        <li><a href="./tracking.html" data-en="Tracking Order" data-zh="查询订单">Tracking Order</a></li>
+        <li><a href="./contact.html" data-en="Contact Us" data-zh="联系我们">Contact Us</a></li>
+        <li><a href="./support.html" data-en="Support Center" data-zh="帮助中心">Support Center</a></li>
+      </ul>
+    </div>
+    <div class="hb-support-group">
+      <p class="hb-support-label" data-en="Community" data-zh="社区">Community</p>
+      <ul>
+        <li><a href="https://hengbot.com/#shopify-section-template--20703490113756__video_with_text_zxDiRY" data-en="User Reviews" data-zh="用户评测">User Reviews</a></li>
+        <li><a href="./#global-title" data-en="Awards" data-zh="奖项">Awards</a></li>
+        <li><a href="./#home-newsroom" data-en="Newsroom" data-zh="新闻动态">Newsroom</a></li>
+        <li><a href="https://hengbot-dynamics.github.io/heng-docs/docs/tutorial-basics/python_api" data-en="Developer" data-zh="开发者">Developer</a></li>
+      </ul>
+    </div>
+    <div class="hb-support-group hb-support-policies">
+      <p class="hb-support-label" data-en="Policies" data-zh="政策">Policies</p>
+      <ul>
+        <li><a href="./shipping.html" data-en="Shipping" data-zh="配送政策">Shipping</a></li>
+        <li><a href="./returns.html" data-en="Returns &amp; Refunds" data-zh="退货与退款">Returns &amp; Refunds</a></li>
+        <li><a href="./warranty.html" data-en="Limited Warranty" data-zh="有限保修">Limited Warranty</a></li>
+        <li><a href="./reserve.html#reserve-faq" data-en="Early-access Voucher" data-zh="定金券">Early-access Voucher</a></li>
+        <li><a href="./privacy.html" data-en="Privacy" data-zh="隐私政策">Privacy</a></li>
+        <li><a href="./device-privacy.html" data-en="Device Privacy" data-zh="设备隐私">Device Privacy</a></li>
+        <li><a href="./terms.html" data-en="Terms of Service" data-zh="服务条款">Terms of Service</a></li>
+        <li><a href="./legal.html" data-en="Legal Notice" data-zh="法律声明">Legal Notice</a></li>
+      </ul>
+    </div>
+    <a class="hb-support-blog" href="https://hengbot.com/blogs/news/how-robot-dogs-walk">
+      
+        <img src="./theme-assets/hb-support-joint.webp?v=1" alt="" width="960" height="540" loading="lazy" decoding="async">
+      
+      <span class="hb-support-blog-caption">
+        <span class="hb-support-label" data-en="From the Blog" data-zh="博客精选">From the Blog</span>
+        <span class="hb-support-blog-title" data-en="How do robot dogs walk?" data-zh="机器狗是怎么走路的？">How do robot dogs walk?</span>
+        <span class="hb-support-blog-arrow" aria-hidden="true">↗</span>
+      </span>
+    </a>
+  </div>
+
+    </div>
+  </div>
+
+</nav><div class="style-switch"><button aria-label="Style Switch" aria-haspopup="menu" aria-controls="visual-style-menu" aria-expanded="false" class="quiet-control style-switch__trigger" data-style-switch="" type="button"><span>Style Switch</span><span class="style-switch__current" data-style-current="">Studio</span></button><div aria-label="Visual style" class="style-switch__menu" data-style-menu="" hidden="" id="visual-style-menu" role="menu"><button aria-checked="true" data-style-choice="studio" role="menuitemradio" type="button"><span>Studio</span><small>Soft light and red glass</small></button><button aria-checked="false" data-style-choice="sketch" role="menuitemradio" type="button"><span>Sketch</span><small>Ink, paper and playful lines</small></button></div></div><div class="experience-tools"><button class="quiet-control" data-auto-theme="" hidden="">Auto</button><button aria-pressed="false" class="quiet-control" data-sound=""><span data-sound-label="">Sound off</span></button><button aria-pressed="false" class="quiet-control" data-pause="">Pause</button><button aria-pressed="false" class="quiet-control" data-reduce-motion="">Less motion</button></div><div class="appearance-control"><button aria-label="Switch to dark appearance" aria-pressed="false" class="quiet-control appearance-toggle" data-theme-toggle="" type="button"><img alt="" aria-hidden="true" class="appearance-icon" data-appearance-icon="" height="19" src="./theme-assets/hb-2cb44ecc1-sun.svg?v=1" width="19"/></button></div><a class="btn header-cta" href="./reserve.html">Reserve Sirius</a><button aria-controls="mobile-links" aria-expanded="false" class="mobile-menu quiet-control">Menu</button><nav aria-label="Mobile navigation" hidden="" id="mobile-links"><a href="./sirius.html">Sirius</a>
+  <details class="hb-support-compact">
+    <summary>
+      <span data-en="Support" data-zh="支持">Support</span><span class="hb-support-chevron" aria-hidden="true"></span>
+    </summary>
+      <div class="hb-support-content">
+    <div class="hb-support-group">
+      <p class="hb-support-label" data-en="Help" data-zh="帮助">Help</p>
+      <ul>
+        <li><a href="./#service" data-en="FAQ" data-zh="常见问题">FAQ</a></li>
+        <li><a href="./tracking.html" data-en="Tracking Order" data-zh="查询订单">Tracking Order</a></li>
+        <li><a href="./contact.html" data-en="Contact Us" data-zh="联系我们">Contact Us</a></li>
+        <li><a href="./support.html" data-en="Support Center" data-zh="帮助中心">Support Center</a></li>
+      </ul>
+    </div>
+    <div class="hb-support-group">
+      <p class="hb-support-label" data-en="Community" data-zh="社区">Community</p>
+      <ul>
+        <li><a href="https://hengbot.com/#shopify-section-template--20703490113756__video_with_text_zxDiRY" data-en="User Reviews" data-zh="用户评测">User Reviews</a></li>
+        <li><a href="./#global-title" data-en="Awards" data-zh="奖项">Awards</a></li>
+        <li><a href="./#home-newsroom" data-en="Newsroom" data-zh="新闻动态">Newsroom</a></li>
+        <li><a href="https://hengbot-dynamics.github.io/heng-docs/docs/tutorial-basics/python_api" data-en="Developer" data-zh="开发者">Developer</a></li>
+      </ul>
+    </div>
+    <div class="hb-support-group hb-support-policies">
+      <p class="hb-support-label" data-en="Policies" data-zh="政策">Policies</p>
+      <ul>
+        <li><a href="./shipping.html" data-en="Shipping" data-zh="配送政策">Shipping</a></li>
+        <li><a href="./returns.html" data-en="Returns &amp; Refunds" data-zh="退货与退款">Returns &amp; Refunds</a></li>
+        <li><a href="./warranty.html" data-en="Limited Warranty" data-zh="有限保修">Limited Warranty</a></li>
+        <li><a href="./reserve.html#reserve-faq" data-en="Early-access Voucher" data-zh="定金券">Early-access Voucher</a></li>
+        <li><a href="./privacy.html" data-en="Privacy" data-zh="隐私政策">Privacy</a></li>
+        <li><a href="./device-privacy.html" data-en="Device Privacy" data-zh="设备隐私">Device Privacy</a></li>
+        <li><a href="./terms.html" data-en="Terms of Service" data-zh="服务条款">Terms of Service</a></li>
+        <li><a href="./legal.html" data-en="Legal Notice" data-zh="法律声明">Legal Notice</a></li>
+      </ul>
+    </div>
+    <a class="hb-support-blog" href="https://hengbot.com/blogs/news/how-robot-dogs-walk">
+      
+        <img src="./theme-assets/hb-support-joint.webp?v=1" alt="" width="960" height="540" loading="lazy" decoding="async">
+      
+      <span class="hb-support-blog-caption">
+        <span class="hb-support-label" data-en="From the Blog" data-zh="博客精选">From the Blog</span>
+        <span class="hb-support-blog-title" data-en="How do robot dogs walk?" data-zh="机器狗是怎么走路的？">How do robot dogs walk?</span>
+        <span class="hb-support-blog-arrow" aria-hidden="true">↗</span>
+      </span>
+    </a>
+  </div>
+
+  </details>
+
+<a href="./reserve.html">Reserve Sirius</a></nav></header><main class="service-main"><article class="legal-document"><h1>Shipping Policy</h1><p><strong>Operated by:</strong> Hengbot Innovation Ltd</p><p><strong>Last updated:</strong> October 23, 2026</p><p><strong>Current sales market:</strong> United States</p><h2>1. Where we ship</h2><p>At present, we ship physical products to <strong>eligible U.S. delivery addresses</strong> from our <strong>U.S. fulfillment warehouse</strong>. Most U.S. destinations are intended to be covered, but certain remote or carrier-ineligible addresses are excluded. Serviceability and shipping charges are determined at checkout before payment. We do not make a general promise of shipping to every U.S. ZIP code or to other countries.</p><h2>2. Shipping prices</h2><div class="legal-table"><table><tbody><tr><td>Qualifying order amount</td><td>Standard shipping</td></tr><tr><td>USD $1,000 or less</td><td>USD $60</td></tr><tr><td>Over USD $1,000</td><td>Free</td></tr></tbody></table></div><p><strong>Threshold calculation:</strong> The qualifying order value is calculated <strong>after promotional discounts or voucher deductions, including applicable sales tax but excluding shipping charges</strong>. For example, an order whose qualifying amount is exactly USD $1,000 incurs USD $60 standard shipping; an eligible amount greater than USD $1,000 qualifies for free standard shipping. The shipping rate and all applicable taxes are shown before payment. Remote addresses may be ineligible even if the amount is above USD $1,000.</p><h2>3. Delivery estimate</h2><p>For in-stock products dispatched from our U.S. warehouse, <strong>estimated carrier transit time is 2–7 days after dispatch</strong>. This estimate does not include any time required to accept, prepare, or pack an order. Actual delivery may vary depending on address, carrier service, weather, and other operational conditions. We will provide shipping or tracking information when available.</p><p><strong>The 2–7-day estimate does not begin when an early-access voucher is purchased, and it must not be read as a promise that unreleased products are ready to ship.</strong></p><h2>4. Preorders, inventory and delays</h2><p>Sirius launch offers, early-access vouchers, and actual product orders are different transactions. A voucher is not a shipped physical product. For future preorders, expected shipment timing should be prominently provided on the product page and at checkout. If we cannot meet a promised shipment deadline, we will notify affected customers and offer legally required options, including cancellation and refund where applicable.</p><h2>5. Taxes, customs and duties</h2><p>For eligible orders shipped domestically from our U.S. warehouse to U.S. addresses, customers will <strong>not be asked to pay an additional import customs duty upon delivery</strong>. Applicable <strong>sales tax</strong>, if any, is separate and will be shown at checkout. We do not describe the products as legally "duty-exempt" merely because they are delivered from a U.S. warehouse.</p><h2>6. Tracking, address issues and delivery problems</h2><p>Please ensure that your shipping information is accurate. If an address needs correction, contact <strong>support@hengbot.com</strong> immediately; changes may not be possible after dispatch. If tracking shows an exception, a package is lost, or a shipment arrives visibly damaged, notify us promptly with your order number and details. We will investigate with the carrier and provide a remedy in accordance with our policies and applicable law.</p><h2>7. Returns</h2><p>Before shipping a product back, contact support to receive written return authorization and battery-safe shipping instructions. <strong>The present return and repair intake address is our Shenzhen office, China</strong>, not the U.S. fulfillment warehouse. Do not send a return until support confirms that address and the approved route. See our <strong>Return &amp; Refund Policy</strong> for responsibility for international return shipping and any applicable remedy.</p></article></main><footer class="fusion-footer"><a class="brand" href="./">HENGBOT</a><div class="footer-navigation"><a href="./sirius.html">Meet Sirius</a><a href="./tracking.html">Tracking Order</a><a href="./support.html">Support</a><a href="mailto:support@hengbot.com">Get in touch</a></div><nav aria-label="Policies" class="policy-links"><a href="./returns.html">Returns &amp; refunds</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms of service</a><a href="./shipping.html">Shipping</a><a href="./contact.html">Contact</a><a href="./legal.html">Legal notice</a><a href="./warranty.html">Limited warranty</a><a href="./reserve.html#reserve-faq">Early-access voucher</a><a href="./device-privacy.html">Device privacy</a></nav><small>© 2026 HENGBOT</small></footer>
+
+</div>
+
+</body>
+</html>

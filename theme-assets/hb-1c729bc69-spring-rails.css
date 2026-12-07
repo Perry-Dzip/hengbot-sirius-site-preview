@@ -1,0 +1,9 @@
+.spring-scroll {
+  scroll-behavior: auto !important;
+  scroll-snap-type: none !important;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.spring-scroll.is-dragging { cursor: grabbing; user-select: none; }
+.spring-scroll > * { translate: var(--spring-edge, 0px) 0; }
+.spring-pressing { scale: var(--press-scale, 1) !important; }

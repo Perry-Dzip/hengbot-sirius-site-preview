@@ -1,0 +1,55 @@
+/* The feature overview sets the shared content edges for the reserve page. */
+body[data-page="reserve-v7"] {
+  --v7-content-max: 1600px;
+  --v7-content-width: min(var(--v7-content-max), calc(100% - 2 * var(--v7-margin)));
+  --v7-content-inset: max(var(--v7-margin), calc((100% - var(--v7-content-max)) / 2));
+}
+
+body[data-page="reserve-v7"] .v7-frame,
+body[data-page="reserve-v7"] .v7-control-window {
+  width: var(--v7-content-width);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+body[data-page="reserve-v7"] .v7-control-window {
+  scroll-padding-inline: 0;
+}
+
+.v7-control-track {
+  --v7-control-gap: clamp(14px, 1.6vw, 27px);
+  width: 100%;
+  gap: var(--v7-control-gap);
+  padding-inline: 0;
+}
+
+.v7-control-card {
+  flex: none;
+  min-width: 0;
+  width: calc((100% - 3 * var(--v7-control-gap)) / 4);
+}
+
+.v7-control-arrows:has(button:first-child:disabled + button:disabled) {
+  visibility: hidden;
+}
+
+@media (max-width: 1499px) {
+  .v7-control-card { width: calc((100% - 2 * var(--v7-control-gap)) / 3); }
+}
+
+@media (max-width: 1090px) {
+  .v7-control-card { width: calc((100% - var(--v7-control-gap)) / 2); }
+}
+
+@media (max-width: 700px) {
+  .v7-control-card { width: 100%; }
+}
+
+body[data-page="reserve-v7"] .v7-finale-glass,
+html[data-style] body[data-page="reserve-v7"] .fusion-footer.home-footer-1107 {
+  padding-inline: var(--v7-content-inset);
+}
+
+body[data-page="reserve-v7"] .v7-finale-invitation {
+  width: 100%;
+}

@@ -1,0 +1,404 @@
+/* Homepage only. User-approved translucent glass and red atmospheric lighting. */
+html[data-style] body[data-page=home] #service .home-service-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  border:0;
+  padding-bottom:0;
+}
+html[data-style] body[data-page=home] #service .home-service-grid .service-card {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:26px;
+  min-height:212px;
+  padding:27px 26px!important;
+  background:rgba(255,255,255,.30);
+  border:1px solid rgba(255,255,255,.58)!important;
+  border-radius:25px;
+  box-shadow:inset 0 1px 0 #ffffff40,0 15px 35px #242c3810;
+  -webkit-backdrop-filter:blur(20px) saturate(112%);
+  backdrop-filter:blur(20px) saturate(112%);
+  color:var(--design-ink);
+  transition:background .25s ease,transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease;
+}
+html[data-style] body[data-page=home] #service .home-service-grid .service-card:hover {
+  background:rgba(255,255,255,.48);
+  transform:translateY(-3px);
+  box-shadow:inset 0 1px 0 #ffffff70,0 18px 38px #242c3818;
+}
+html[data-style] body[data-page=home] #service .home-service-grid .service-card>.icon {
+  width:27px;
+  height:27px;
+  margin:0;
+  color:var(--design-ink);
+}
+html[data-style] body[data-page=home] #service .home-service-grid .service-card>span {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  align-items:flex-start;
+  width:100%;
+  gap:20px;
+}
+html[data-style] body[data-page=home] #service .home-service-grid .service-card strong {
+  font:400 17px/1.45 var(--design-body);
+  letter-spacing:-.01em;
+  color:var(--design-ink);
+  max-width:20ch;
+}
+html[data-style] body[data-page=home] #service .home-service-grid .service-card em {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:auto;
+  font:400 13px/1.5 var(--design-body);
+  color:var(--design-muted);
+}
+html[data-style] body[data-page=home] #service .home-service-grid .service-card em svg {
+  width:14px;
+  height:14px;
+  color:currentColor;
+  transition:transform .25s ease;
+}
+html[data-style] body[data-page=home] #service .home-service-grid .service-card:hover em svg{transform:translate(2px,-2px)}
+html[data-style][data-theme=dev] body[data-page=home] #service .home-service-grid .service-card {
+  background:rgba(255,255,255,.055);
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:inset 0 1px 0 #ffffff0d,0 15px 35px #00000020;
+}
+html[data-style][data-theme=dev] body[data-page=home] #service .home-service-grid .service-card:hover {background:rgba(255,255,255,.10)}
+
+/* The final section shares one surface as the scroll brings it into view. */
+body[data-page=home] .home-closing-sequence {
+  position:relative;
+  isolation:isolate;
+  overflow:clip;
+  background:var(--home-ground);
+  --closing-ink:var(--design-ink);
+  --closing-muted:var(--design-muted);
+}
+body[data-page=home] .home-closing-sequence.is-scrubbed {
+  background:color-mix(in srgb, var(--home-ground), #000 var(--closing-darkness, 0%));
+  --closing-glass-exposure:clamp(0%, calc((48% - var(--closing-darkness, 0%)) * 6), 100%);
+}
+html:not([data-theme=dev]) body[data-page=home] .home-closing-sequence.is-scrubbed:not(.is-dim) {
+  --closing-ink-strength:clamp(0%, calc((var(--closing-darkness, 0%) - 6%) * 4.5), 100%);
+  --closing-ink:color-mix(in srgb, var(--design-ink), #000 var(--closing-ink-strength));
+  --closing-muted:color-mix(in srgb, var(--design-muted), #000 var(--closing-ink-strength));
+}
+body[data-page=home] .home-closing-sequence.is-dim {
+  --closing-ink:#fff;
+  --closing-muted:#fff;
+}
+html[data-style] body[data-page=home] .home-closing-sequence #service {
+  background:transparent;
+  color:var(--closing-ink);
+  --design-ink:var(--closing-ink);
+  --design-muted:var(--closing-muted);
+}
+html[data-style]:not([data-theme=dev]) body[data-page=home] .home-closing-sequence.is-scrubbed #service .home-service-grid .service-card {
+  background:color-mix(in srgb, rgb(255 255 255 / .30) var(--closing-glass-exposure), transparent);
+  transition-property:transform,box-shadow;
+}
+html[data-style]:not([data-theme=dev]) body[data-page=home] .home-closing-sequence.is-scrubbed #service .home-service-grid .service-card:hover {
+  background:color-mix(in srgb, rgb(255 255 255 / .48) var(--closing-glass-exposure), transparent);
+}
+html[data-style] body[data-page=home] .home-closing-sequence.is-dim #service .home-service-grid .service-card {
+  border-color:rgb(255 255 255 / .15)!important;
+  box-shadow:inset 0 1px 0 #ffffff0d,0 15px 35px #0002;
+}
+body[data-page=home] .home-closing-transition {
+  position:relative;
+  isolation:isolate;
+  height:clamp(260px,40svh,380px);
+  pointer-events:none;
+  background:linear-gradient(var(--home-ground), #000);
+}
+body[data-page=home] .home-closing-sequence.is-scrubbed .home-closing-transition,
+body[data-page=home] .home-closing-sequence.is-scrubbed .home-signup-1107 {
+  background:transparent;
+}
+body[data-page=home] .home-closing-afterglow {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:var(--closing-afterglow,0);
+  background:radial-gradient(ellipse at 70% 70%,#8c0a21 0%,#71112550 22%,transparent 49%);
+  filter:blur(42px);
+  transform:rotate(-18deg);
+  animation:home-closing-breathe 12s ease-in-out infinite alternate paused;
+}
+body[data-page=home] .home-closing-sequence:not(.is-scrubbed) .home-closing-afterglow{opacity:0}
+body[data-page=home] .home-closing-sequence.is-live .home-closing-afterglow{animation-play-state:running}
+@keyframes home-closing-breathe{from{transform:translate(-4%,3%) rotate(-18deg) scale(.96)}to{transform:translate(5%,-2%) rotate(-14deg) scale(1.06)}}
+
+body[data-page=home] .home-signup-1107 {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:100svh;
+  display:grid;
+  align-content:center;
+  padding:110px clamp(24px,6vw,100px) 115px;
+  color:#f6f6f4;
+  background:#000;
+}
+body[data-page=home] .home-signup-atmosphere {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+}
+body[data-page=home] .home-signup-light {
+  position:absolute;
+  animation-play-state:paused!important;
+  pointer-events:none;
+}
+body[data-page=home] .home-signup-light--one {
+  width:120%;
+  height:95%;
+  left:-30%;
+  top:22%;
+  opacity:.8;
+  background:radial-gradient(ellipse at 47% 67%,#a40c277a 0%,#690e2838 35%,#350d1814 59%,transparent 75%);
+  filter:blur(36px);
+  animation:home-signup-flow 21s ease-in-out infinite alternate;
+}
+body[data-page=home] .home-signup-light--two {
+  width:130%;
+  height:55%;
+  left:22%;
+  top:31%;
+  opacity:.65;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,#cf163d5e 0%,#aa11222a 28%,transparent 68%);
+  filter:blur(52px);
+  transform:rotate(-16deg);
+  animation:home-signup-ribbon 27s ease-in-out infinite alternate;
+}
+body[data-page=home] .home-signup-light--three {
+  width:100%;
+  height:38%;
+  left:-24%;
+  top:40%;
+  opacity:.3;
+  background:radial-gradient(ellipse at center,#e5b8be28 0%,#c9a6af0a 34%,transparent 66%);
+  filter:blur(32px);
+  transform:rotate(-24deg);
+  animation:home-signup-sheen 19s ease-in-out infinite alternate;
+}
+body[data-page=home] .home-signup-1107.is-live .home-signup-light{animation-play-state:running!important}
+body[data-page=home] .home-signup-grain {
+  position:absolute;
+  inset:0;
+  opacity:.043;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.72'/%3E%3C/svg%3E");
+  background-size:160px;
+  mix-blend-mode:soft-light;
+}
+body[data-page=home] .home-signup-content {
+  position:relative;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:8vw;
+  align-items:center;
+  max-width:1500px;
+  width:100%;
+  margin:auto;
+}
+html[data-style] body[data-page=home] .home-signup-copy h2 {
+  margin:0;
+  max-width:12ch;
+  color:#f7f7f5;
+  font:300 clamp(50px,5.8vw,92px)/1.04 var(--design-body);
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+body[data-page=home] .home-signup-copy>p {
+  margin:30px 0 0;
+  max-width:28ch;
+  font:400 clamp(16px,1.4vw,21px)/1.55 var(--design-body);
+  color:#d5d3d5;
+}
+body[data-page=home] .home-signup-form {
+  display:block;
+  border:1px solid #ffffff15;
+  border-radius:30px;
+  background:#18171b78;
+  color:#fff;
+  padding:30px 33px 27px;
+  -webkit-backdrop-filter:blur(24px) saturate(105%);
+  backdrop-filter:blur(24px) saturate(105%);
+  box-shadow:inset 0 1px 0 #ffffff08,0 18px 70px #00000020;
+}
+body[data-page=home] .home-signup-input-row {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  width:100%;
+}
+body[data-page=home] .home-signup-input-row input {
+  width:100%;
+  min-width:0;
+  padding:18px 0;
+  border:0;
+  border-radius:0;
+  outline:0;
+  background:transparent;
+  color:#f8f8f5;
+  font:400 clamp(19px,1.7vw,27px)/1.3 var(--design-body);
+  box-shadow:none;
+}
+body[data-page=home] .home-signup-input-row input::placeholder{color:#f1eeef;opacity:1}
+body[data-page=home] .home-signup-input-row input:focus-visible{outline:1px solid #ffffff70;outline-offset:6px;border-radius:2px}
+body[data-page=home] .home-signup-input-row button {
+  display:grid;
+  place-items:center;
+  width:60px;
+  height:60px;
+  min-width:60px;
+  padding:0;
+  border:1px solid #ffffff0b;
+  border-radius:50%;
+  background:#ffffff0d;
+  color:#fff;
+  cursor:pointer;
+  transition:background .2s ease,transform .3s ease;
+}
+body[data-page=home] .home-signup-input-row button svg{width:22px;height:22px;transition:transform .3s ease}
+body[data-page=home] .home-signup-input-row button:hover{background:#ffffff1c}
+body[data-page=home] .home-signup-input-row button:hover svg{transform:translateX(3px)}
+body[data-page=home] .home-signup-input-row button:active{transform:scale(.94)}
+body[data-page=home] .home-signup-input-row button:focus-visible{outline:2px solid #fff;outline-offset:5px}
+body[data-page=home] .home-signup-privacy {
+  margin:43px 0 0;
+  max-width:44ch;
+  color:#b9b3b8;
+  font:400 14px/1.65 var(--design-body);
+}
+body[data-page=home] .home-signup-privacy a{color:#f0ebee;text-decoration:underline;text-underline-offset:4px}
+body[data-page=home] .home-signup-status {
+  margin:0;
+  min-height:0;
+  color:#f7d5dd;
+  font:400 14px/1.6 var(--design-body);
+}
+body[data-page=home] .home-signup-status:not(:empty){margin-top:19px}
+body[data-page=home] .home-signup-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+html[data-style] .fusion-footer.home-footer-1107 {
+  display:grid;
+  grid-template-columns:1.3fr .85fr 1fr;
+  gap:65px 7vw;
+  align-items:start;
+  padding:80px clamp(24px,6vw,100px) 44px;
+  margin:0;
+  border:0;
+  background:var(--closing-footer-bg,#08090b);
+  color:#eeeded;
+}
+body[data-page=home] .home-footer-1107{--closing-footer-bg:#000}
+html[data-style] .home-footer-1107>.brand {
+  margin:0;
+  color:#f3f3ef;
+  font:400 clamp(23px,2.5vw,37px)/1.2 var(--design-body);
+  letter-spacing:.20em;
+  justify-self:start;
+}
+html[data-style] .home-footer-1107 .footer-navigation,
+html[data-style] .home-footer-1107 .policy-links {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:18px;
+  margin:0;
+  padding:0;
+  border:0;
+  grid-row:1;
+}
+html[data-style] .home-footer-1107 .footer-navigation{grid-column:2}
+html[data-style] .home-footer-1107 .policy-links{grid-column:3}
+html[data-style] .home-footer-1107 .footer-navigation a,
+html[data-style] .home-footer-1107 .policy-links a {
+  display:inline-block;
+  margin:0;
+  padding:0;
+  min-height:0;
+  width:auto;
+  color:#b6b5ba;
+  text-decoration:none;
+  font:400 14px/1.4 var(--design-body);
+  transition:color .2s ease;
+}
+html[data-style] .home-footer-1107 .footer-navigation a{color:#e1dfe2;font-size:15px}
+html[data-style] .home-footer-1107 a:hover{color:#fff}
+html[data-style] .home-footer-1107 a:focus-visible{outline:1px solid #fff;outline-offset:6px}
+html[data-style] .home-footer-1107>small {
+  grid-column:1/-1;
+  grid-row:2;
+  margin:0;
+  padding:0;
+  color:#8e8b93;
+  font:400 12px/1.5 var(--design-body);
+}
+@keyframes home-signup-flow{0%{transform:translate(-6%,3%) scale(1)}100%{transform:translate(14%,-7%) scale(1.16)}}
+@keyframes home-signup-ribbon{0%{transform:translate(-9%,3%) rotate(-18deg) scale(.9);opacity:.45}100%{transform:translate(3%,-8%) rotate(-8deg) scale(1.17);opacity:.8}}
+@keyframes home-signup-sheen{0%{transform:translate(-5%,8%) rotate(-24deg);opacity:.18}100%{transform:translate(13%,-6%) rotate(-15deg);opacity:.4}}
+
+@media(max-width:1050px) {
+  html[data-style] body[data-page=home] #service .home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  body[data-page=home] .home-signup-content{gap:5vw}
+  body[data-page=home] .home-signup-form{padding:26px}
+  body[data-page=home] .home-signup-input-row{gap:12px}
+  body[data-page=home] .home-signup-input-row button{width:52px;height:52px;min-width:52px}
+}
+@media(max-width:700px) {
+  html[data-style] body[data-page=home] #service .home-service-grid{gap:14px}
+  html[data-style] body[data-page=home] #service .home-service-grid .service-card{min-height:195px;padding:22px 18px!important;gap:22px;border-radius:23px}
+  html[data-style] body[data-page=home] #service .home-service-grid .service-card strong{font-size:15px;line-height:1.45}
+  html[data-style] body[data-page=home] #service .home-service-grid .service-card>span{gap:18px}
+  html[data-style] body[data-page=home] #service .home-service-grid .service-card>.icon{width:25px;height:25px}
+  html[data-style] body[data-page=home] #service .home-service-grid .service-card em{font-size:12px}
+  body[data-page=home] .home-signup-1107{min-height:100svh;padding:85px 24px 85px}
+  body[data-page=home] .home-signup-content{grid-template-columns:1fr;gap:42px}
+  html[data-style] body[data-page=home] .home-signup-copy h2{font-size:53px;max-width:12ch;line-height:1.06}
+  body[data-page=home] .home-signup-copy>p{font-size:17px;margin-top:25px;max-width:25ch}
+  body[data-page=home] .home-signup-form{padding:24px 22px;border-radius:25px}
+  body[data-page=home] .home-signup-input-row input{font-size:20px;padding:15px 0}
+  body[data-page=home] .home-signup-input-row button{width:48px;height:48px;min-width:48px}
+  body[data-page=home] .home-signup-privacy{font-size:13px;margin-top:32px}
+  body[data-page=home] .home-signup-status{font-size:13px}
+  body[data-page=home] .home-signup-light--one{left:-50%;width:175%;top:30%}
+  body[data-page=home] .home-signup-light--two{width:170%;left:-5%;top:40%;height:45%;filter:blur(34px)}
+  body[data-page=home] .home-signup-light--three{width:150%;left:-20%;top:52%}
+  html[data-style] .fusion-footer.home-footer-1107{grid-template-columns:1fr 1.1fr;gap:46px 25px;padding:45px 24px 36px}
+  html[data-style] .home-footer-1107>.brand{grid-column:1/-1;font-size:27px;letter-spacing:.19em}
+  html[data-style] .home-footer-1107 .footer-navigation{grid-column:1;grid-row:2;gap:20px}
+  html[data-style] .home-footer-1107 .policy-links{grid-column:2;grid-row:2;gap:20px}
+  html[data-style] .home-footer-1107 .footer-navigation a{font-size:14px}
+  html[data-style] .home-footer-1107 .policy-links a{font-size:13px}
+  html[data-style] .home-footer-1107>small{grid-row:3;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce) {
+  body[data-page=home] .home-signup-1107 .home-signup-light,
+  body[data-page=home] .home-closing-afterglow{animation:none!important}
+  html[data-style] body[data-page=home] #service .home-service-grid .service-card,
+  body[data-page=home] .home-signup-input-row button,
+  body[data-page=home] .home-signup-input-row button svg,
+  html[data-style] body[data-page=home] #service .home-service-grid .service-card em svg{transition:none}
+  html[data-style] body[data-page=home] #service .home-service-grid .service-card:hover,
+  html[data-style] body[data-page=home] #service .home-service-grid .service-card:hover em svg,
+  body[data-page=home] .home-signup-input-row button:hover svg{transform:none}
+}
+html[data-reduce=true] body[data-page=home] .home-signup-light,
+html[data-reduce=true] body[data-page=home] .home-closing-afterglow{animation:none!important}
+/* The light field is already black at the footer seam, across every column. */
+body[data-page=home] .home-signup-atmosphere {
+  --signup-falloff:linear-gradient(180deg,transparent,#000 16%,#000 46%,#000d 59%,#0007 72%,#0001 91%,transparent);
+  -webkit-mask-image:var(--signup-falloff);
+  mask-image:var(--signup-falloff);
+}

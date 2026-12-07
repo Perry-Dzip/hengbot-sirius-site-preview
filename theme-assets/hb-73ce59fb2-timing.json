@@ -1,0 +1,216 @@
+{
+  "id": "expression/face_excited_idle_idle__v0023.gif",
+  "label": "Excited",
+  "available": true,
+  "sourceFile": "expression/face_excited_idle_idle__v0023.gif",
+  "src": null,
+  "sha256": "40bc684620b59ba0776234df29d7223a5cd224d94a2ae8c79a26557ad720799f",
+  "pages": [
+    {
+      "url": "./assets/character/v67/expression/face_excited_idle_idle__v0023/page-0.webp",
+      "width": 1920,
+      "height": 568,
+      "sha256": "781006b7ddca53d89e480a0a82359e0fd18152beda41231bcd701d47fe94b2bc"
+    }
+  ],
+  "frames": [
+    {
+      "page": 0,
+      "x": 0,
+      "y": 0,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 240,
+      "y": 0,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 480,
+      "y": 0,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 720,
+      "y": 0,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 960,
+      "y": 0,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 1200,
+      "y": 0,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 1440,
+      "y": 0,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 1680,
+      "y": 0,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 0,
+      "y": 284,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 240,
+      "y": 284,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 480,
+      "y": 284,
+      "width": 240,
+      "height": 284,
+      "durationMs": 50
+    },
+    {
+      "page": 0,
+      "x": 720,
+      "y": 284,
+      "width": 240,
+      "height": 284,
+      "durationMs": 40
+    },
+    {
+      "page": 0,
+      "x": 960,
+      "y": 284,
+      "width": 240,
+      "height": 284,
+      "durationMs": 40
+    }
+  ],
+  "width": 240,
+  "height": 284,
+  "durationMs": 630,
+  "loopCount": 0,
+  "loopPresent": true,
+  "timingUrl": "./assets/character/v67/expression/face_excited_idle_idle__v0023/timing.json",
+  "poster": "./assets/character/v67/expression/face_excited_idle_idle__v0023/poster.webp",
+  "frameCount": 13,
+  "uniqueFrameCount": 13,
+  "sourceDisposalMethods": [
+    2
+  ],
+  "sourceFrameExtents": [
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ],
+    [
+      0,
+      0,
+      240,
+      284
+    ]
+  ],
+  "alphaPreserved": true,
+  "encoding": "lossless RGBA WebP; sequential GIF compositing; no resized frames"
+}

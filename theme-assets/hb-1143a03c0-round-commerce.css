@@ -1,0 +1,122 @@
+/* Comments 31–46: retain the storefront architecture and both selected styles. */
+html[data-style] body[data-page=home] #main{padding-top:0}
+html[data-style] body[data-page=home] .immersive-hero{height:100svh;min-height:100svh}
+html[data-style] body[data-page=home] .immersive-sticky{position:relative;top:0;height:100%;min-height:100%;isolation:isolate}
+html[data-style] body[data-page=home] .hero-reveal{position:absolute;left:50%;top:50%;bottom:auto;display:grid;transform:translate(-50%,-50%);width:calc(100% - 112px);max-width:1540px;margin:0;padding:0;text-align:center;font-size:clamp(40px,4.5vw,82px);line-height:1.15;letter-spacing:-.035em;gap:0;pointer-events:auto}
+html[data-style] body[data-page=home] .hero-reveal>.hero-phrase{display:flex!important;grid-area:1/1;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 .23em;opacity:0!important;transform:translateY(20px)!important;filter:blur(4px)!important;margin:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;transition:opacity .75s ease,transform .85s cubic-bezier(.22,.75,.2,1),filter .75s ease!important}
+html[data-style] body[data-page=home] .hero-reveal>.hero-phrase.is-current{opacity:1!important;transform:translateY(0)!important;filter:none!important}
+html[data-style] body[data-page=home] .hero-phrase>span{display:inline-block;margin:0!important;max-width:100%;text-wrap:balance;line-height:inherit}
+html[data-style=sketch] body[data-page=home] .hero-reveal{color:var(--design-ink);text-shadow:0 1px 3px var(--design-bg),0 0 24px var(--design-bg)}
+html[data-style=sketch] body[data-page=home] .hero-bottom-cta{left:50%;bottom:44px;transform:translateX(-50%)}
+html[data-style=sketch] body[data-page=home] .sketch-hero-product{right:10%;bottom:10%;height:78%;width:68%}
+html[data-style] body[data-page=home] .funding-campaign-image{display:block;width:100%;margin:0;overflow:hidden;border-radius:var(--design-radius,14px)}
+.funding-campaign-image picture,.funding-campaign-image img{display:block;width:100%;height:auto}
+.funding-campaign-image img{object-fit:contain}
+html[data-style] body[data-page=home] .tile-reveal-copy h2{will-change:opacity,transform}
+
+html[data-style] body[data-page=reserve] .voucher-plan-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-style] body[data-page=reserve] .voucher-plan-option{flex:1}
+html[data-style] body[data-page=reserve] .voucher-totals{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px;gap:26px}
+html[data-style] body[data-page=reserve] .savings-section{background:color-mix(in srgb,var(--design-bg) 93%,var(--design-ink));color:var(--design-ink)}
+html[data-style] body[data-page=reserve] .voucher-total{background:var(--design-surface);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--design-ink) 4%,transparent),var(--design-shadow);transition:transform .45s cubic-bezier(.22,.75,.2,1),box-shadow .45s}
+html[data-style] body[data-page=reserve] .voucher-total[data-selected=true]{border-color:color-mix(in srgb,var(--design-ink) 28%,transparent)}
+html[data-style] body[data-page=reserve] .voucher-total .total-combined dd{color:var(--design-ink)}
+html[data-style] body[data-page=reserve] .kit-comparison{min-width:0;table-layout:fixed}
+html[data-style] body[data-page=reserve] .kit-comparison :is(th,td){padding:22px 25px;vertical-align:middle;overflow-wrap:anywhere}
+html[data-style] body[data-page=reserve] .kit-comparison th:first-child{width:42%}
+html[data-style] body[data-page=reserve] .kit-comparison [data-selected=true]{background:color-mix(in srgb,var(--design-ink) 4%,transparent)}
+html[data-style] body[data-page=reserve] .kit-comparison th[scope=row]{color:var(--design-muted)}
+html[data-style] body[data-page=reserve] .kit-comparison .kit-included{display:inline-flex;align-items:center;justify-content:center;min-width:23px;color:var(--design-ink)}
+html[data-style] body[data-page=reserve] .kit-comparison .kit-included .icon{width:19px;height:19px;color:var(--design-ink);stroke-width:1.7}
+html[data-style] body[data-page=reserve] .kit-comparison .kit-excluded{display:inline-block;min-width:23px;text-align:center;color:var(--design-muted);font-size:17px;opacity:.7}
+html[data-style] body[data-page=reserve] .kit-service-note{font-size:12px;color:var(--design-muted);line-height:1.8;margin-top:20px}
+html[data-style] body[data-page=reserve] .voucher-overview-contents{border-top:1px solid color-mix(in srgb,var(--design-ink) 8%,transparent)}
+html[data-style] body[data-page=reserve] .reserve-box-layout li{border-color:color-mix(in srgb,var(--design-ink) 7%,transparent)}
+html[data-style] body[data-page=reserve] .reserve-finale-card-layout{background:var(--design-bg);color:var(--design-ink)}
+html[data-style] body[data-page=reserve] .reserve-finale-card-layout .reserve-finale-copy{background:var(--design-surface-strong,var(--design-bg));color:var(--design-ink);border-color:var(--design-border);box-shadow:var(--design-shadow)}
+html[data-style] body[data-page=reserve] .reserve-finale-copy :is(h2,.finale-voucher,.finale-voucher span){color:var(--design-ink)}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .service-card{color:var(--design-ink);background:var(--design-surface);border-color:var(--design-border)}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .service-card :is(strong,svg){color:var(--design-ink)}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .service-card :is(small,em){color:var(--design-muted)}
+html[data-style] body[data-page=reserve] .reserve-final-trust{border-top-color:color-mix(in srgb,var(--design-ink) 10%,transparent)}
+html[data-style] body[data-page=reserve] .reserve-subnav,html[data-style] body[data-page=reserve] .reserve-buybar{transition:transform .3s cubic-bezier(.22,.75,.2,1),opacity .3s ease}
+html[data-style] body[data-page=reserve].reserve-tools-hidden .reserve-subnav{transform:translateY(-14px);opacity:0;pointer-events:none}
+html[data-style] body[data-page=reserve].reserve-tools-hidden .reserve-buybar{transform:translateY(calc(100% + 2px));opacity:0;pointer-events:none}
+html[data-style] body[data-page=reserve].reserve-tools-hidden :is(.reserve-subnav,.reserve-buybar):focus-within{transform:none;opacity:1;pointer-events:auto}
+
+html[data-style] body[data-page=reserve] #reserve-faq{padding-block:80px 105px}
+html[data-style] body[data-page=reserve] #reserve-faq>.reserve-heading{text-align:center;margin-bottom:30px}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-list{max-width:880px;margin:0 auto}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-list details{padding:0;border-color:var(--design-border)}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:66px;padding:18px 0;text-align:left;font-size:16px;line-height:1.55;list-style:none}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-list summary::-webkit-details-marker{display:none}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-list summary>span:not([aria-hidden=true]){position:static;flex:1;transform:none!important;color:inherit;font:inherit;text-align:left}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-list summary>span[aria-hidden=true]{position:static;flex:none;width:19px;text-align:center;line-height:1;transform-origin:center;color:var(--design-muted)}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-answer{padding:0;overflow:hidden}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-answer-inner{padding:0 34px 24px 0;color:var(--design-muted)}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-answer-inner p{margin:0 0 14px;line-height:1.85;font-size:14px}
+html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-answer-inner>:last-child{margin-bottom:0}
+html[data-style] body[data-page=home] .home-faq-title{text-align:center;margin:0 auto 28px}
+html[data-style] body[data-page=home] .service-faq-first{padding-block:80px 70px}
+html:not([data-theme=dev]) body[data-page=home] .faq-list,html:not([data-theme=dev]) body[data-page=home] .faq-list details{border:0!important}
+html[data-style] body[data-page=home] .service-faq-first .service-grid{margin-top:62px;padding-top:30px}
+@media(hover:hover) and (pointer:fine){
+ html[data-style] body[data-page=reserve] :is(.voucher-total,.reserve-feature,.reason-grid article){transition:transform .45s cubic-bezier(.22,.75,.2,1),box-shadow .45s;transform-origin:center}
+ html[data-style] body[data-page=reserve] :is(.voucher-total,.reserve-feature,.reason-grid article):hover{transform:scale(1.018)}
+ html[data-style] body[data-page=reserve] .voucher-plan-option span{transition:transform .3s,background .3s}
+ html[data-style] body[data-page=reserve] .voucher-plan-option:hover span{transform:scale(1.025)}
+}
+@media(max-width:760px){
+ html[data-style] body[data-page=home] .hero-reveal{width:calc(100% - 44px);font-size:clamp(30px,8vw,47px);line-height:1.18;gap:0}
+ html[data-style] body[data-page=home] .hero-reveal>.hero-phrase{gap:0 .21em}
+ html[data-style=sketch] body[data-page=home] .sketch-hero-product{height:66%;width:94%;right:0;bottom:15%}
+ html[data-style=sketch] body[data-page=home] .hero-bottom-cta{bottom:44px;left:50%;min-height:45px}
+ html[data-style] body[data-page=reserve] .voucher-totals{grid-template-columns:1fr;gap:18px}
+ html[data-style] body[data-page=reserve] .kit-comparison :is(th,td){padding:19px 12px;font-size:12px;line-height:1.65}
+ html[data-style] body[data-page=reserve] .kit-comparison thead th{font-size:17px}
+ html[data-style] body[data-page=reserve] .kit-comparison thead th:first-child{font-size:11px}
+ html[data-style] body[data-page=reserve] .kit-comparison th:first-child{width:40%}
+ html[data-style] body[data-page=reserve] .kit-comparison td strong{font-size:18px}
+ html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-list summary{min-height:61px;padding:16px 0;font-size:14px;gap:19px}
+ html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-answer-inner{padding:0 24px 21px 0}
+ html[data-style] body:is([data-page=reserve],[data-page=home]) .faq-answer-inner p{font-size:12px}
+ html[data-style] body[data-page=home] .service-faq-first{padding-block:60px 50px}
+ html[data-style] body[data-page=home] .service-faq-first .service-grid{margin-top:44px;padding-top:23px}
+ html[data-style] body[data-page=reserve] #reserve-faq{padding-block:60px 80px}
+}
+@media(prefers-reduced-motion:reduce){html[data-style] body[data-page=home] .hero-reveal>.hero-phrase{transition:none!important}html[data-style] body:is([data-page=reserve],[data-page=home]) :is(.voucher-total,.reserve-feature,.reason-grid article,.voucher-plan-option span,.reserve-subnav,.reserve-buybar){transition:none!important;transform:none!important}}
+html[data-reduce=true] body[data-page=home] .hero-reveal>.hero-phrase{transition:none!important}
+html[data-reduce=true] body[data-page=reserve] :is(.voucher-total,.reserve-feature,.reason-grid article,.voucher-plan-option span){transition:none!important;transform:none!important}
+html[data-style] body[data-page=home] .hero-reveal{font-size:clamp(46px,6vw,100px)}
+@media(max-width:760px){html[data-style] body[data-page=home] .hero-reveal{font-size:clamp(30px,8vw,47px)}}
+
+/* Match the product FAQ's bounded reading column and quiet, theme-aware rules. */
+html[data-style] body[data-page=reserve] #reserve-faq{width:calc(100% - 2 * clamp(90px,10vw,160px));max-width:1160px;margin-inline:auto;padding-block:100px 110px;--faq-rule:color-mix(in srgb,var(--design-ink) 12%,transparent)}
+html[data-style][data-theme=dev] body[data-page=reserve] #reserve-faq{--faq-rule:color-mix(in srgb,var(--design-ink) 16%,transparent)}
+html[data-style] body[data-page=reserve] #reserve-faq>.reserve-heading{margin:0 auto 44px;text-align:center}
+html[data-style] body[data-page=reserve] #reserve-faq>.reserve-heading h2{font-size:clamp(36px,4.5vw,56px);line-height:1.1;max-width:none;margin:0;text-align:center}
+html[data-style] body[data-page=reserve] #reserve-faq .faq-list{width:100%;max-width:890px;margin:0 auto;border:0}
+html[data-style] body[data-page=reserve] #reserve-faq .faq-list details{padding:0;border:0;border-bottom:1px solid var(--faq-rule);border-radius:0;background:transparent}
+html[data-style] body[data-page=reserve] #reserve-faq .faq-list summary{padding:25px 8px;min-height:0;font-size:clamp(17px,1.8vw,23px);line-height:1.45;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:25px;text-align:left}
+html[data-style] body[data-page=reserve] #reserve-faq .faq-list summary>span:not([aria-hidden=true]){font:inherit;color:inherit;flex:1;text-align:left;transform:none!important}
+html[data-style] body[data-page=reserve] #reserve-faq .faq-list summary>span[aria-hidden=true]{font-size:25px;width:20px;flex:none;color:var(--design-muted);text-align:center;transition:transform .34s ease}
+html[data-style] body[data-page=reserve] #reserve-faq .faq-answer{padding:0;overflow:hidden}
+html[data-style] body[data-page=reserve] #reserve-faq .faq-answer-inner{padding:0 8px 28px;text-align:left;font-size:15px;line-height:1.85;color:var(--design-muted)}
+html[data-style] body[data-page=reserve] #reserve-faq .faq-answer-inner p{margin:0 0 15px;font-size:15px;line-height:1.85;max-width:none}
+html[data-style] body[data-page=reserve] #reserve-faq .faq-answer-inner>:last-child{margin-bottom:0}
+/* Existing award and event marks share one optical height. */
+html[data-style] body[data-page=home] .global-proof .proof-grid{align-items:stretch;gap:clamp(20px,4vw,70px)}
+html[data-style] body[data-page=home] .global-proof .proof-grid>a{display:grid;grid-template-rows:88px auto;justify-items:center;align-content:center;gap:24px;min-height:198px;padding:32px;text-align:center}
+html[data-style] body[data-page=home] .global-proof .proof-grid .proof-red-dot{width:88px;height:88px;object-fit:contain}
+html[data-style] body[data-page=home] .global-proof .proof-grid .event-name{display:flex;align-items:center;height:88px;line-height:1;font-size:88px}
+@media(max-width:760px){
+ html[data-style] body[data-page=reserve] #reserve-faq{width:calc(100% - 52px);padding-block:70px 85px}
+ html[data-style] body[data-page=reserve] #reserve-faq>.reserve-heading{margin-bottom:30px}
+ html[data-style] body[data-page=reserve] #reserve-faq>.reserve-heading h2{font-size:34px}
+ html[data-style] body[data-page=reserve] #reserve-faq .faq-list summary{font-size:17px;padding:22px 0;gap:19px}
+ html[data-style] body[data-page=reserve] #reserve-faq .faq-answer-inner{padding:0 0 24px}
+ html[data-style] body[data-page=reserve] #reserve-faq .faq-answer-inner p{font-size:13px}
+ html[data-style] body[data-page=home] .global-proof .proof-grid>a{grid-template-rows:58px auto;gap:18px;padding:22px 16px;min-height:150px}
+ html[data-style] body[data-page=home] .global-proof .proof-grid .proof-red-dot{width:58px;height:58px}
+ html[data-style] body[data-page=home] .global-proof .proof-grid .event-name{height:58px;font-size:52px}
+}

@@ -1,0 +1,135 @@
+/* Reserve V7 only: annotation fixes. Content, pricing and purchase state are unchanged. */
+body[data-page="reserve-v7"] #v7-discover .v7-card-progress {
+  display:none;
+}
+body[data-page="reserve-v7"] #v7-discover .v7-section-heading {
+  text-align:center;
+}
+body[data-page="reserve-v7"] #v7-discover .v7-section-heading h2,
+body[data-page="reserve-v7"] #v7-discover .v7-section-heading p {
+  margin-inline:auto;
+}
+body[data-page="reserve-v7"] #v7-discover .v7-section-heading p {
+  max-width:52ch;
+}
+body[data-page="reserve-v7"] #v7-discover .v7-card-window {
+  padding-bottom:clamp(24px,4svh,42px);
+}
+
+/* Matched media frames and columns give both stories the same starting line. */
+body[data-page="reserve-v7"] #v7-world .v7-life-pair {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(26px,4.5vw,72px);
+  align-items:stretch;
+}
+body[data-page="reserve-v7"] #v7-world .v7-life-pair article {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding-top:0;
+}
+body[data-page="reserve-v7"] #v7-world .v7-life-pair article>div {
+  flex:none;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+}
+body[data-page="reserve-v7"] #v7-world .v7-life-pair article>a {
+  align-self:flex-start;
+  margin-top:auto;
+  padding-top:24px;
+}
+body[data-page="reserve-v7"] #v7-world .v7-screen-composition {
+  padding:clamp(23px,3vw,35px);
+}
+body[data-page="reserve-v7"] #v7-world .v7-screen-composition img {
+  max-height:100%;
+}
+body[data-page="reserve-v7"] #v7-world>.v7-render-note {
+  display:none;
+}
+
+/* Let real commerce content shrink within the grid rather than widening the page. */
+body[data-page="reserve-v7"] #v7-commerce .v7-commerce-grid {
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+}
+body[data-page="reserve-v7"] #v7-commerce .v7-commerce-grid>*,
+body[data-page="reserve-v7"] #v7-commerce .v7-cost-kit>*,
+body[data-page="reserve-v7"] #v7-commerce .v7-costs dt,
+body[data-page="reserve-v7"] #v7-commerce .v7-how li {
+  min-width:0;
+}
+body[data-page="reserve-v7"] #v7-commerce .v7-cost-kit {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(126px,auto);
+  align-items:center;
+  gap:12px;
+}
+body[data-page="reserve-v7"] #v7-commerce .v7-cost-kit>span {
+  line-height:1.45;
+}
+body[data-page="reserve-v7"] #v7-commerce .v7-costs dl>div {
+  gap:18px;
+}
+body[data-page="reserve-v7"] #v7-commerce .v7-credit-equation>div {
+  min-width:0;
+}
+body[data-page="reserve-v7"] #v7-commerce .v7-credit-equation strong {
+  white-space:nowrap;
+}
+body[data-page="reserve-v7"] #v7-commerce .v7-commerce-primary {
+  max-width:100%;
+}
+body[data-page="reserve-v7"] #v7-commerce .v7-commerce-primary svg {
+  flex:none;
+}
+
+@media(max-width:1000px) {
+  body[data-page="reserve-v7"] #v7-commerce .v7-commerce-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:700px) {
+  body[data-page="reserve-v7"] #v7-world .v7-life-pair {
+    grid-template-columns:minmax(0,1fr);
+    gap:48px;
+  }
+  body[data-page="reserve-v7"] #v7-discover .v7-card-window {
+    padding-bottom:0;
+  }
+  body[data-page="reserve-v7"] #v7-commerce .v7-commerce-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+  body[data-page="reserve-v7"] #v7-commerce .v7-cost-kit {
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+  }
+  body[data-page="reserve-v7"] #v7-commerce .v7-how ol {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+@media(max-width:420px) {
+  body[data-page="reserve-v7"] #v7-commerce .v7-credit-equation {
+    gap:clamp(10px,3vw,13px);
+  }
+  body[data-page="reserve-v7"] #v7-commerce .v7-credit-equation>div {
+    flex:1 1 0;
+  }
+  body[data-page="reserve-v7"] #v7-commerce .v7-credit-equation strong {
+    font-size:clamp(52px,16vw,67px);
+  }
+  body[data-page="reserve-v7"] #v7-commerce .v7-credit-arrow {
+    flex:none;
+    font-size:30px;
+  }
+  body[data-page="reserve-v7"] #v7-commerce .v7-costs {
+    padding:22px;
+  }
+  body[data-page="reserve-v7"] #v7-kits .v7-kit-title {
+    flex-wrap:wrap;
+    gap:8px 16px;
+  }
+  body[data-page="reserve-v7"] #v7-commerce .v7-faq-item h4 button {
+    gap:14px;
+  }
+}

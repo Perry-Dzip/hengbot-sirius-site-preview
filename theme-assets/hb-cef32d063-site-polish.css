@@ -1,0 +1,47 @@
+body{--red:var(--hb-accent);--ink:var(--hb-ink);--muted:var(--hb-muted);--line:var(--hb-line);--paper:var(--hb-bg);--soft:var(--hb-soft)}
+.store-language{border:1px solid var(--hb-line);background:var(--hb-panel);color:var(--hb-ink);border-radius:999px;min-width:42px;min-height:42px;font-size:11px;cursor:pointer}
+.site-header{box-shadow:inset 0 -1px #9b9ea91a;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.scenario-drawer,dialog,.reserve-sticky{backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px)}
+.hb-theme-switch{left:22px}.hero-film .hb-theme-switch{z-index:30}
+html[data-theme=advanced] :is(.page-shell,.reserve-page,.scenario-drawer,.scenario-drawer-inner,.trust-strip,.joy-section,.proof-section,.faq-section,.service-section,.deposit-section,.specification,.chapter,.setup-steps,.faq,.future,.closing,dialog,.dialog-card,.reserve-intro,.reserve-details,.reserve-how,.reserve-sticky,.reserve-compare,.reserve-service){background-color:var(--hb-bg);color:var(--hb-ink);border-color:var(--hb-line)}
+html[data-theme=advanced] :is(.package-card,.plan-card,.reserve-card,.choice-card,.reserve-summary,.policy-card,.faq-list details,.spec-drawer,.spec-drawer-panel,.selection-item,.reserve-steps article,.setup-steps article,.voice-preview,.local-tabs,.sequence-editor,.engineering-tabs,.stage-controls){background:var(--hb-panel);color:var(--hb-ink);border-color:var(--hb-line);box-shadow:var(--hb-glass)}
+html[data-theme=advanced] :is(.scenario-drawer a,.scenario-drawer button,.store-language,.menu-button,.icon-button,.footer a,.text-link,.faq summary,.specification summary,dialog button,.deposit-tabs button,.reserve-sticky a){color:var(--hb-ink)}
+html[data-theme=advanced] :is(.primary,.button-primary,.deposit-button,.reserve-primary,[data-buy-voucher]){background:var(--hb-accent);color:#fff;border-color:transparent}
+html[data-theme=advanced] :is(.reserve-copy p,.reserve-note,.reserve-subtitle,.plan-note,.package-description,.service-section p,.faq p,.chapter p,.specification td,.specification th,dialog p){color:var(--hb-muted)}
+html[data-theme=advanced] :is(th,td,details,article){border-color:var(--hb-line)}
+html[data-theme=advanced] .scenario-drawer img{filter:none}
+html[data-theme=advanced] .hero-cinema,html[data-theme=advanced] .hero-film{background:#050608}
+html[data-theme=advanced] :is(.hero-reveal,.hero-film-caption){color:#fff}
+html[data-theme=advanced] .reserve-sticky{box-shadow:0 -1px #c1d5f322,0 -10px 35px #0003}
+html[data-theme=advanced] .reserve-sticky button,html[data-theme=advanced] .reserve-sticky .primary{color:#fff}
+html[data-theme=advanced] body:has(.play-hero){background:var(--hb-bg)}
+html:not([data-theme=advanced]) body:has(.play-hero){background:#fff;color:#17191d;--bg:#fff;--panel:#f4f5f7;--ink:#17191d;--muted:#646a73;--line:#21293424;--accent:#ae000d}
+@media(max-width:700px){.hb-theme-switch{left:auto}.header-actions{gap:6px}.store-language{min-width:36px;min-height:36px}.site-header .brand{flex-shrink:0}}
+html[data-theme=advanced] body[data-page=reserve] :is(.reserve-overview,.reserve-product-copy,.reserve-plan-grid,.reserve-plan-card,.reserve-section,.reserve-plan-detail,.reserve-plan-choice,.reserve-summary,.reserve-included,.reserve-payment,.reserve-value,.reserve-options,.reserve-faq,.reserve-policy,.reserve-footer,.deposit-checkout){background:var(--hb-bg)!important;color:var(--hb-ink)!important;border-color:var(--hb-line)!important}
+html[data-theme=advanced] body[data-page=reserve] :is(.reserve-plan-card,.reserve-plan-choice,.reserve-summary,.reserve-included){background:var(--hb-panel)!important}
+html[data-theme=advanced] body[data-page=reserve] :is(p,small,li,td,th){color:var(--hb-muted)}
+html[data-theme=advanced] body[data-page=reserve] :is(button,a){color:var(--hb-ink)}
+html[data-theme=advanced] body[data-page=reserve] [data-buy-voucher]{background:var(--hb-accent)!important;color:#fff!important}
+html:has(body #app .hero){--black:var(--hb-bg);--paper:var(--hb-ink);--muted:var(--hb-muted);--yellow:var(--hb-accent);--cyan:var(--hb-cyan);--purple:#9162b4;--line:var(--hb-line);background:var(--hb-bg);color:var(--hb-ink)}
+html:not([data-theme=advanced]):has(body #app .hero){color-scheme:light}
+body:has(#app .hero) .primary{background:var(--hb-accent);color:#fff;border-color:var(--hb-accent)}
+body:has(#app .hero) :is(.site-header,.chapter-nav,.sequence-editor,.memory-layout,.setup-steps article){background:var(--hb-panel);color:var(--hb-ink);border-color:var(--hb-line)}
+body:has(#app .hero) :is(.hero,.chapter,.stage-host){background-color:var(--hb-bg);color:var(--hb-ink)}
+html[data-theme=advanced] body[data-page=reserve] :is(.voucher-plan-picker,.voucher-preview,.voucher-preview-product,.voucher-overview-contents,.voucher-kit-summary,.voucher-plan-option,.reserve-buybar,.reserve-subnav,.voucher-total,.voucher-checkout-summary,.modal-body,.modal-top,.modal-actions,.service-card,.reserve-spec-table,.reserve-finale){background:var(--hb-panel)!important;color:var(--hb-ink)!important;border-color:var(--hb-line)!important}
+html[data-theme=advanced] body[data-page=reserve] .voucher-plan-option:has(input:checked){background:#ff426322!important;border-color:var(--hb-accent)!important}
+html[data-theme=advanced] body[data-page=reserve] :is(.voucher-preview-prices strong,.voucher-total strong,.voucher-plan-option span,.reserve-buybar strong){color:var(--hb-ink)!important}
+html[data-theme=advanced] body[data-page=reserve] :is(.savings-section,.voucher-totals,.reserve-box,.reservation-faq,.reserve-specifications,.reserve-bento-section){background:var(--hb-bg)!important}
+html[data-theme=advanced] .modal{background:var(--hb-bg);color:var(--hb-ink)}
+@media(min-width:701px){body[data-page=reserve]>.hb-theme-switch{bottom:88px}}
+html[data-theme=advanced] .voucher-preview-product img{mix-blend-mode:normal!important;background:#e7e8ea;border-radius:10px}
+body:has(#app .hero) .site-header{background:var(--hb-panel);border-color:var(--hb-line)}
+body:has(#app .hero) #language{background:var(--hb-panel);color:var(--hb-ink);border:1px solid var(--hb-line);border-radius:999px}
+html:not([data-theme=advanced]) body:has(#app .hero) .brand img{filter:none}
+body:has(#app .hero) .hero-copy>p:not(.eyebrow),body:has(#app .hero) .stage-label{color:var(--hb-muted)}
+body:has(#app .hero) .chapter-nav{padding:14px 10px;border:1px solid var(--hb-line);border-radius:14px;background:var(--hb-panel);backdrop-filter:blur(22px)}
+body:has(#app .hero) .chapter-nav a{color:var(--hb-muted)}body:has(#app .hero) .chapter-nav [aria-current=location]{color:var(--hb-accent)}
+body:has(#app .hero) :is(.ai,.sequence,.personality,.technology,.start){background:var(--hb-bg)}
+body:has(#app .hero) :is(.memory-copy,.vision-result,.voice-preview,.fixed-question,.personality-answer,.sequence-editor,.sequence-footer,.sequence-step){background:var(--hb-panel);color:var(--hb-ink);border-color:var(--hb-line)}
+body:has(#app .hero) .glass{background:var(--hb-panel);color:var(--hb-ink);border-color:var(--hb-line)}
+body:has(#app .hero) .glass[aria-pressed=true]{border-color:var(--hb-accent);color:var(--hb-accent)}
+@media(max-width:760px){body:has(#app .hero) .chapter-nav{padding:6px 3%;border-radius:0}body:has(#app .hero) .hb-theme-switch{top:116px}}

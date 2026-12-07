@@ -1,0 +1,49 @@
+.hb-sirius-cover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hb-sirius-cover > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hb-cover-focus, center);
+}
+
+.backdrop .hb-sirius-cover {
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+body:has(#hero.is-active) .backdrop .hb-sirius-cover {
+  opacity: 1;
+}
+
+.hb-sirius-gesture-media {
+  position: relative;
+  display: block;
+}
+
+.gesture-card .hb-sirius-gesture-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.hb-sirius-gesture-video[data-playing] {
+  visibility: visible;
+}
+
+@media (max-width: 859px) {
+  .hb-sirius-cover > img { object-position: var(--hb-cover-mobile-focus, var(--hb-cover-focus, center)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop .hb-sirius-cover { transition: none; }
+}

@@ -1,0 +1,35 @@
+/* The home page keeps one neutral palette around the original media. */
+html[data-style] body[data-page=home] {
+  --home-ground: #f7f8fa;
+  --home-glass: rgb(255 255 255 / .78);
+  --home-glass-hover: #fff;
+  --home-line: rgb(32 40 50 / .16);
+  --home-glass-shadow: inset 0 1px rgb(255 255 255 / .94), 0 10px 28px rgb(25 36 50 / .08);
+  --design-bg: var(--home-ground);
+  --design-surface: var(--home-glass);
+  --design-border: var(--home-line);
+}
+
+html[data-style][data-theme=dev] body[data-page=home] {
+  color-scheme: dark;
+  --home-ground: #111215;
+  --home-glass: rgb(38 40 45 / .76);
+  --home-glass-hover: #303238;
+  --home-line: rgb(255 255 255 / .17);
+  --home-glass-shadow: inset 0 1px rgb(255 255 255 / .08), 0 10px 28px rgb(0 0 0 / .22);
+}
+
+body[data-page=home] :is(.hb-highlight-card, .hb-action-stage) {
+  box-shadow: var(--home-glass-shadow);
+}
+
+body[data-page=home] .proof-grid > :is(a, div) {
+  background: var(--home-glass);
+  border: 1px solid var(--home-line);
+  box-shadow: var(--home-glass-shadow);
+  backdrop-filter: blur(20px) saturate(115%);
+}
+
+html[data-theme=dev] body[data-page=home] .home-press-link .home-review-media img {
+  filter: grayscale(1) invert(1) brightness(1.55);
+}

@@ -1,0 +1,91 @@
+/* The first screen is a product selection view; the voucher remains the purchase. */
+body[data-page="reserve-v7"] #overview.v7-shop{
+ --shop-ground:#fff;--shop-ink:#242527;--shop-muted:#595c62;--ticket-paper:#fff;--ticket-credit:#a60827;
+ height:auto;min-height:0;padding:clamp(104px,17svh,122px) 0 90px;background:var(--shop-ground);color:var(--shop-ink);
+}
+.reserve-shop-grid{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(390px,1fr);gap:clamp(28px,3.2vw,58px);align-items:start;margin:auto}
+.reserve-gallery{min-width:0}
+.reserve-gallery-stage{position:relative;aspect-ratio:1.5;overflow:hidden;border-radius:22px;background:#dfe1df;transform:none!important;isolation:isolate}
+.reserve-gallery-slide{position:absolute;inset:0;margin:0;background:#e1e1df;animation:reserve-gallery-enter .5s ease both}
+.reserve-gallery-slide[hidden]{display:none}
+.reserve-gallery-slide img,.reserve-gallery-slide video{display:block;width:100%;height:100%;object-fit:contain}
+.reserve-gallery-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:40px;height:40px;border:1px solid #ffffff50;border-radius:50%;background:#ebedee50;backdrop-filter:blur(18px);color:#2b2d30;display:grid;place-items:center;transition:background .25s,scale .25s}
+.reserve-gallery-arrow:hover{background:#f5f6f5a8;scale:1.06}
+.reserve-gallery-arrow svg{width:19px;height:19px}.reserve-gallery-arrow.is-prev{left:16px}.reserve-gallery-arrow.is-next{right:16px}
+.reserve-gallery-thumbs{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(80px,14%,144px);gap:12px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scroll-snap-type:x proximity;padding:5px 4px 9px;margin-top:11px}
+.reserve-gallery-thumbs button{position:relative;min-width:0;padding:0;border:0;border-radius:10px;background:transparent;opacity:.65;transition:opacity .25s;scroll-snap-align:start}
+.reserve-gallery-thumbs button:hover{opacity:1}
+.reserve-gallery-thumbs img{width:100%;aspect-ratio:1.5;object-fit:cover;display:block;border-radius:9px;border:1px solid transparent}
+.reserve-gallery-thumbs .is-current{opacity:1}.reserve-gallery-thumbs .is-current img{outline:1px solid var(--v7-red);outline-offset:3px}
+.reserve-gallery-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reserve-shop-copy{padding:7px 0 0;min-width:0}
+.reserve-shop-copy h1{font-weight:350;font-size:clamp(36px,4.2vw,66px);line-height:1.04;letter-spacing:-.045em;margin:0 0 22px;text-wrap:balance}
+.reserve-shop-ticket{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);border-radius:16px;background:var(--ticket-paper);box-shadow:0 8px 28px #1518200a}
+.reserve-shop-ticket.is-direct{grid-template-columns:1fr}
+.reserve-shop-ticket-price,.reserve-shop-ticket-credit{display:grid;align-content:start;gap:6px;padding:18px clamp(14px,2vw,27px)}
+.reserve-shop-ticket strong{font-size:clamp(32px,4vw,55px);font-weight:450;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.reserve-shop-ticket span{font-size:13px;line-height:1.4;color:var(--shop-muted)}
+.reserve-shop-ticket-credit{position:relative;border-inline-start:1px dashed color-mix(in srgb,var(--shop-ink) 26%,transparent)}
+.reserve-shop-ticket-credit[hidden]{display:none}
+.reserve-shop-ticket-credit strong{color:var(--ticket-credit)}
+.reserve-shop-ticket-credit::before,.reserve-shop-ticket-credit::after{content:"";position:absolute;width:14px;height:14px;inset-inline-start:-7px;border-radius:50%;background:var(--shop-ground)}
+.reserve-shop-ticket-credit::before{top:-7px}.reserve-shop-ticket-credit::after{bottom:-7px}
+.reserve-shop-options{margin-top:24px}
+.reserve-shop-options>p{font-size:13px;line-height:1.5;color:var(--shop-muted);margin:0 0 11px}
+.reserve-shop-kit{display:flex;align-items:center;width:100%;gap:14px;text-align:left;background:#ffffff78;border:1px solid transparent;padding:13px 15px 13px 10px;border-radius:16px;margin:0 0 11px;color:inherit;transition:border-color .3s,background .3s,box-shadow .3s}
+.reserve-shop-kit:hover{background:#ffffffb2}.reserve-shop-kit.is-selected{border-color:var(--v7-red);background:#ffffffb8}
+.reserve-shop-kit>img{width:65px;height:48px;object-fit:cover;border-radius:8px;flex:none}
+.reserve-shop-kit>span:nth-child(2){flex:1;min-width:0}.reserve-shop-kit strong{font-size:17px;font-weight:400;line-height:1.35;display:block}.reserve-shop-kit small{display:block;font-size:12px;line-height:1.45;color:#73757a;margin-top:5px}.reserve-shop-kit-price{font-size:17px;line-height:1.3;white-space:nowrap;display:flex;align-items:baseline;gap:8px;flex:none;font-variant-numeric:tabular-nums}
+.reserve-shop-kit-price del{font-size:.76em;color:var(--shop-muted);text-decoration-thickness:1px}
+.reserve-shop-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.reserve-shop-actions>button{flex:1 1 175px}
+.v7-shop .reserve-shop-buy,.reserve-shop-cart{min-height:50px;margin:0;padding:10px 18px;justify-content:center;gap:9px;font-size:14px;text-align:center}
+.reserve-shop-cart{border:1px solid color-mix(in srgb,var(--shop-ink) 25%,transparent);border-radius:999px;background:transparent;color:inherit}
+.reserve-shop-cart:hover{background:color-mix(in srgb,var(--shop-ink) 7%,transparent)}
+.reserve-shop-quantity:not([hidden]){display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;justify-items:center;border:1px solid color-mix(in srgb,var(--shop-ink) 15%,transparent);border-radius:999px;margin-top:18px;padding:3px}
+.reserve-shop-quantity button{width:42px;height:42px;border:0;border-radius:50%;color:inherit;background:color-mix(in srgb,var(--shop-ink) 5%,transparent);font-size:22px}
+.reserve-shop-quantity button:disabled{opacity:.38;cursor:default}
+@media(max-width:760px){
+ .reserve-shop-actions{justify-content:center}
+ .reserve-shop-actions>button{flex:0 1 min(100%,280px)}
+}
+.v7-shop .reserve-shop-buy svg{width:18px;height:18px;flex:none}
+.v7-cost-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px;border:1px solid #ffffff23;border-radius:999px;background:#171b21;max-width:100%}
+.v7-cost-switch button{border:0;border-radius:999px;padding:7px 12px;min-height:36px;background:transparent;color:#c5cbd3;white-space:nowrap;font-size:13px;line-height:1.25}
+.v7-cost-switch button:hover{color:#fff;background:#ffffff14}
+.v7-cost-switch button[aria-pressed=true]{background:#f2f3f3;color:#21252b}
+@media(max-width:400px){
+ .v7-cost-switch{width:100%}
+}
+/* One calm mechanical viewport, without captions on top of the model. */
+body[data-page="reserve-v7"] #v7-design.reserve-detail-section{background:#080b0f;color:#f0f2f5;padding-block:clamp(68px,10svh,112px)}
+.reserve-detail-section .v7-section-heading{display:block;text-align:center;margin-bottom:36px}.reserve-detail-section .v7-section-heading h2{max-width:none;margin-inline:auto;font-size:clamp(34px,4.5vw,66px)}
+.reserve-detail-stage{height:min(62vw,640px);min-height:360px;max-height:calc(100svh - 220px);position:relative;overflow:hidden;isolation:isolate;border-radius:22px;background:#0a0e13}
+.reserve-detail-stage canvas{width:100%;height:100%;display:block;position:absolute;inset:0}.reserve-detail-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s;z-index:2;pointer-events:none}.reserve-detail-stage[data-reserve-detail-ready="true"] .reserve-detail-poster{opacity:0}
+.reserve-detail-presets{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:25px auto 0}.reserve-detail-presets button{font:inherit;font-size:14px;line-height:1.4;min-width:104px;padding:12px 24px;border:1px solid #ffffff1c;background:#ffffff08;color:#bec4cf;border-radius:50px;transition:background .3s,color .3s,border-color .3s}.reserve-detail-presets button:hover{background:#ffffff16;color:white}.reserve-detail-presets button.is-active{background:#e8ebef;color:#1b1e23;border-color:#e8ebef}
+html[data-theme="dev"] body[data-page="reserve-v7"] #overview.v7-shop{--shop-ground:#15181c;--shop-ink:#f1f2f3;--shop-muted:#b9c0c8;--ticket-paper:#252a31;--ticket-credit:#ff8a9b}
+html[data-theme="dev"] .reserve-shop-kit{background:#ffffff07}html[data-theme="dev"] .reserve-shop-kit:hover,html[data-theme="dev"] .reserve-shop-kit.is-selected{background:#ffffff10}html[data-theme="dev"] .reserve-shop-kit small{color:#aab0b8}
+@keyframes reserve-gallery-enter{from{opacity:.25;scale:1.015}to{opacity:1;scale:1}}
+@media(min-width:1500px){.reserve-shop-copy{padding-top:20px}}
+@media(max-width:1050px){.reserve-shop-grid{grid-template-columns:minmax(0,1.1fr) minmax(300px,1fr);gap:30px}.reserve-shop-kit{gap:10px;padding:12px 10px}.reserve-shop-kit small{font-size:11px}.reserve-shop-kit-price{font-size:16px}.reserve-gallery-stage{aspect-ratio:1.25}}
+@media(max-width:760px){body[data-page="reserve-v7"] #overview.v7-shop{padding-top:105px;padding-bottom:65px}.reserve-shop-grid{grid-template-columns:minmax(0,1fr);gap:32px}.reserve-gallery-stage{aspect-ratio:1.18;border-radius:15px}.reserve-gallery-thumbs{gap:9px}.reserve-shop-copy{padding:0}.reserve-shop-copy h1{max-width:16ch}.reserve-shop-kit{padding:13px;gap:13px}.reserve-shop-kit small{font-size:12px}.reserve-shop-kit-price{font-size:17px}.reserve-detail-stage{height:70svh;min-height:390px;max-height:620px;border-radius:16px}.reserve-detail-section .v7-section-heading{margin-bottom:28px}.reserve-detail-presets{gap:7px}.reserve-detail-presets button{min-width:0;padding:11px 17px;font-size:13px}}
+@media(max-width:380px){.reserve-shop-kit{gap:10px;padding:12px 9px}.reserve-shop-kit>img{width:48px;height:40px}.reserve-shop-kit strong{font-size:16px}.reserve-shop-kit small{font-size:11px}.reserve-shop-kit-price{font-size:15px;gap:5px}.reserve-gallery-arrow{width:34px;height:34px}.reserve-gallery-arrow.is-prev{left:10px}.reserve-gallery-arrow.is-next{right:10px}.reserve-detail-presets button{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.reserve-gallery-slide{animation:none}.reserve-gallery-thumbs button,.reserve-gallery-arrow{transition:none}}
+/* Keep heading, moving detail and choices within one calm desktop view. */
+body[data-page="reserve-v7"] #v7-design.reserve-detail-section{padding-block:clamp(36px,5svh,72px)}
+.reserve-detail-section .v7-section-heading{padding-block:0;margin-bottom:26px}
+.reserve-detail-stage{width:100%;height:55svh;max-height:640px;min-height:300px}
+@media(max-width:760px){.reserve-detail-stage{height:56svh;min-height:340px;max-height:560px}}
+.reserve-gallery-thumbs img{height:auto}
+
+.reserve-gallery-stage::after{content:none}
+
+/* Empty photo blocks remain visible for selection in the theme editor. */
+.reserve-gallery-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #ececef;
+  color: #767982;
+}

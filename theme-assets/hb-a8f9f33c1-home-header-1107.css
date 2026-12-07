@@ -1,0 +1,216 @@
+/* Homepage only: keep the real navigation visible on tablet / compact desktop.
+   The shared header mounts the existing links and preference controls. */
+html[data-style] body[data-page="home"] .fusion-header .style-switch__trigger > span {
+  display: none !important;
+}
+
+/* Retain the film's control node because the original player depends on it. */
+body[data-page="home"] .hero-film-toggle {
+  display: none !important;
+}
+
+@media (min-width: 701px) {
+  html[data-style] body[data-page="home"] .fusion-header .site-nav {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, calc(4vw - 12px), 44px) !important;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    width: max-content;
+    max-width: none;
+    margin: 0 !important;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    flex-direction: row;
+    flex-wrap: nowrap;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .mobile-menu,
+  html[data-style] body[data-page="home"] .fusion-header #mobile-links {
+    display: none !important;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  html[data-style] body[data-page="home"] .fusion-header {
+    height: 76px;
+    padding: 14px clamp(20px, 3vw, 30px);
+    gap: 12px;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .header-brand-mark {
+    width: 48px;
+    height: 35px;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .site-nav {
+    font: 400 clamp(11px, 1.27vw, 12px)/1.3 var(--design-body, "IBM Plex Sans", sans-serif);
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .site-nav a {
+    flex: none;
+    min-height: 40px;
+    padding: 12px 0;
+    white-space: nowrap;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .header-explore {
+    gap: 4px;
+    font: inherit;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .header-explore svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .header-controls {
+    gap: clamp(4px, .8vw, 8px);
+    margin-left: auto;
+    flex: none;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .style-switch__trigger,
+  html[data-style] body[data-page="home"] .fusion-header .appearance-control [data-theme-toggle] {
+    width: 36px;
+    height: 40px;
+    min-height: 40px;
+    padding: 8px;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .header-cta {
+    display: inline-flex;
+    min-height: 40px;
+    padding: 10px clamp(13px, 1.7vw, 17px);
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .style-switch__menu {
+    top: calc(100% + 12px);
+    right: 0;
+    left: auto;
+    position: absolute;
+  }
+}
+
+/* The existing Menu remains the navigation on a phone. */
+@media (max-width: 700px) {
+  html[data-style] body[data-page="home"] .fusion-header {
+    height: 70px;
+    padding: 13px 16px;
+    gap: 10px;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .site-nav {
+    display: none !important;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .mobile-menu {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 5px;
+    font-size: 11px;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .header-controls {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .style-switch__trigger,
+  html[data-style] body[data-page="home"] .fusion-header .appearance-control [data-theme-toggle] {
+    width: 36px;
+    height: 40px;
+    min-height: 40px;
+    padding: 8px;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .header-cta {
+    display: inline-flex;
+    min-height: 40px;
+    padding: 10px 14px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header #mobile-links:not([hidden]) {
+    top: calc(100% + 7px);
+    max-height: calc(100dvh - 93px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 380px) {
+  html[data-style] body[data-page="home"] .fusion-header {
+    padding-inline: 12px;
+    gap: 6px;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .header-controls {
+    gap: 3px;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .style-switch__trigger,
+  html[data-style] body[data-page="home"] .fusion-header .appearance-control [data-theme-toggle] {
+    width: 32px;
+    padding: 6px;
+  }
+
+  html[data-style] body[data-page="home"] .fusion-header .header-cta {
+    padding-inline: 11px;
+    font-size: 10px;
+  }
+}
+
+html[data-style] body[data-page="home"]:not(:has(#stage)) .fusion-header {
+  --header-ink: #242527;
+  --home-header-fill: rgb(250 250 251 / .94);
+  --home-header-border: rgb(20 22 26 / .12);
+  --home-header-mark: 0;
+  background: var(--home-header-fill) !important;
+  border-bottom-color: var(--home-header-border) !important;
+  color: var(--header-ink) !important;
+  transition: background-color .32s ease, border-color .32s ease, color .32s ease;
+}
+
+html[data-style] body[data-page="home"][data-home-header-tone="dark"]:not(:has(#stage)) .fusion-header {
+  --header-ink: #f4f1ee;
+  --home-header-fill: rgb(8 9 11 / .92);
+  --home-header-border: rgb(255 255 255 / .12);
+  --home-header-mark: 1;
+}
+
+html[data-style] body[data-page="home"] .fusion-header .header-brand-mark,
+html[data-style] body[data-page="home"] .fusion-header .appearance-control img {
+  filter: brightness(0) invert(var(--home-header-mark));
+  transition: filter .32s ease;
+}
+
+html[data-style] body[data-page="home"] .fusion-header
+:is(.site-nav > a, .hb-support-trigger, .mobile-menu, .appearance-control [data-theme-toggle]) {
+  transition: color .32s ease, background-color .32s ease;
+}
+
+/* Keep every primary navigation label on the same type scale. */
+html[data-style] body[data-page="home"] .fusion-header
+:is(.site-nav > a, .site-nav .hb-support-trigger) {
+  font: 400 15px/1.3 var(--design-body, "IBM Plex Sans", sans-serif);
+  font-size: 15px !important;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+html[data-reduce=true] body[data-page="home"] .fusion-header,
+html[data-reduce=true] body[data-page="home"] .fusion-header * {
+  transition-duration: 0s !important;
+}
