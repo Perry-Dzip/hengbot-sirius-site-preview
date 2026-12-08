@@ -13,6 +13,10 @@ html[data-style] body:has(#stage)[data-active-scene=light] .fusion-header .heade
 html[data-style] body .fusion-header .site-nav{position:absolute;left:50%;transform:translateX(-50%);margin:0!important;gap:clamp(20px,2vw,30px);color:var(--header-ink)}
 html[data-style] body .fusion-header .site-nav a{color:var(--header-ink);white-space:nowrap}
 html[data-style] body .fusion-header .site-nav a:hover{color:var(--design-accent)}
+/* Compact menus share the primary labels alongside a separate purchase link. */
+html[data-style] body :is(.fusion-header .site-nav,.v7-main-menu-links)>a,
+html[data-style] body :is(.fusion-header,.v7-main-menu-links) :is(.hb-support-trigger,.hb-cocreate-trigger,.hb-support-compact>summary),
+html[data-style] body .fusion-header #mobile-links>a:is([href$="?view=sirius"],[href$="/sirius.html"],[data-detail-link="deposit"],.mobile-explore){text-transform:uppercase}
 html[data-style] body .fusion-header .header-controls{display:flex;align-items:center;justify-content:flex-end;gap:18px;margin-left:auto;flex-shrink:0}
 html[data-style] body .fusion-header .header-controls>.header-cta{margin:0;order:4}
 html[data-style] body .fusion-header .header-controls>.style-switch{order:1}
@@ -31,7 +35,11 @@ html[data-style] body .fusion-header .header-explore svg{width:14px;height:14px;
 html[data-style] body .fusion-header .header-explore:hover{color:var(--design-accent)}
 html[data-style] body .fusion-header .header-explore:hover svg{transform:translate(2px,-2px)}
 .header-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
-@media(min-width:1001px){html[data-style] body .fusion-header .mobile-menu{display:none!important}}
+@media(min-width:1001px){
+ html[data-style] body .fusion-header .mobile-menu{display:none!important}
+ html[data-style] body[data-page=research] .fusion-header{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:16px}
+ html[data-style] body[data-page=research] .fusion-header .site-nav{position:static;transform:none}
+}
 @media(max-width:1000px){
  html[data-style] body .fusion-header{gap:7px}
  html[data-style] body .fusion-header .site-nav{display:none!important}

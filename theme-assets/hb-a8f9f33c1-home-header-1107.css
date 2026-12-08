@@ -201,13 +201,12 @@ html[data-style] body[data-page="home"] .fusion-header
   transition: color .32s ease, background-color .32s ease;
 }
 
-/* Keep every primary navigation label on the same type scale. */
+/* Keep homepage navigation on the same type scale. */
 html[data-style] body[data-page="home"] .fusion-header
 :is(.site-nav > a, .site-nav .hb-support-trigger, .site-nav .hb-cocreate-trigger) {
   font: 400 15px/1.3 var(--design-body, "IBM Plex Sans", sans-serif);
   font-size: 15px !important;
   letter-spacing: .035em;
-  text-transform: uppercase;
 }
 
 html[data-reduce=true] body[data-page="home"] .fusion-header,

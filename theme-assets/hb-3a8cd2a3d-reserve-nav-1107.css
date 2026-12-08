@@ -137,6 +137,44 @@ body[data-page="reserve-v7"] .v7-main-menu-panel .style-switch__menu button:is(:
 }
 body[data-page="reserve-v7"] .v7-main-menu-links a:focus-visible { outline: none; }
 body[data-page="reserve-v7"] .v7-main-menu-links svg { width: 15px; height: 15px; }
+
+body[data-page="reserve-v7"] .v7-main-menu-links details {
+  border-color: var(--v7-nav-edge);
+}
+body[data-page="reserve-v7"] .v7-main-menu-links .hb-cocreate-menu--compact {
+  --cocreate-ink: var(--v7-nav-ink);
+  --design-rule: var(--v7-nav-edge);
+}
+body[data-page="reserve-v7"] .v7-main-menu-links details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  list-style: none;
+  cursor: pointer;
+}
+body[data-page="reserve-v7"] .v7-main-menu-links details > summary:is(:hover, :focus-visible) {
+  background: var(--v7-nav-red-glass);
+}
+body[data-page="reserve-v7"] .v7-main-menu-links .hb-cocreate-card {
+  display: grid;
+  align-content: start;
+  gap: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--v7-nav-edge);
+  border-radius: 9px;
+  font-size: 13px;
+}
+body[data-page="reserve-v7"] .v7-main-menu-links :is(summary, .hb-cocreate-card):focus-visible {
+  outline: 2px solid var(--v7-nav-red);
+  outline-offset: 2px;
+}
+
 body[data-page="reserve-v7"] .v7-main-menu-preferences {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 40px;

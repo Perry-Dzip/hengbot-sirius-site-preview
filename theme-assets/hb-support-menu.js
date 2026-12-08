@@ -44,7 +44,7 @@ document.querySelectorAll('[data-hb-support-menu]').forEach(menu => {
     if (event.key === 'ArrowDown' && event.target === trigger) {
       event.preventDefault();
       setOpen(true);
-      panel.querySelector('a')?.focus();
+      panel.querySelector('a')?.focus({preventScroll: true});
     }
   });
   panel.addEventListener('click', event => {

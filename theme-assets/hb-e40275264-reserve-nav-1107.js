@@ -38,9 +38,16 @@ import { mountReserveShopTools } from "./hb-15970b35c-reserve-shop-tools.js";
     const realLinks = document.createElement('nav');
     function cloneMainMenuLinks() {
       const links = sourceNav.cloneNode(true);
-      const support = header.querySelector('#mobile-links .hb-support-compact').cloneNode(true);
-      support.open = false;
-      links.querySelector('[data-hb-support-menu]').replaceWith(support);
+      const compactMenus = header.querySelector('#mobile-links');
+      for (const [desktopSelector, compactSelector] of [
+        ['[data-hb-support-menu]', '.hb-support-compact'],
+        ['[data-hb-cocreate-menu]', '.hb-cocreate-menu--compact'],
+      ]) {
+        const disclosure = compactMenus.querySelector(compactSelector).cloneNode(true);
+        disclosure.open = false;
+        disclosure.setAttribute('name', 'v7-main-menu-disclosure');
+        links.querySelector(desktopSelector).replaceWith(disclosure);
+      }
       return [...links.childNodes];
     }
     realLinks.className = 'v7-main-menu-links';

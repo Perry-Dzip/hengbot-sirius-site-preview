@@ -9,9 +9,20 @@ for (const menu of document.querySelectorAll('[data-hb-cocreate-menu]')) {
   let closeTimer;
   let openedByHover = false;
 
+  function alignPanel() {
+    const bar = header.getBoundingClientRect();
+    const anchor = menu.getBoundingClientRect();
+    panel.style.setProperty('--cocreate-panel-left', `${bar.left - anchor.left}px`);
+    panel.style.setProperty('--cocreate-panel-top', `${bar.bottom - anchor.top}px`);
+    menu.style.setProperty('--cocreate-hover-gap', `${Math.max(0, bar.bottom - anchor.bottom) + 2}px`);
+    panel.style.setProperty('--cocreate-panel-width', `${bar.width}px`);
+    panel.style.setProperty('--cocreate-panel-space', `${Math.max(0, window.innerHeight - bar.bottom)}px`);
+  }
+
   function setOpen(open, byHover = false) {
     clearTimeout(closeTimer);
     if (panel.inert === !open) return;
+    if (open) alignPanel();
     openedByHover = open && byHover;
     menu.classList.toggle('is-open', open);
     trigger.setAttribute('aria-expanded', String(open));
@@ -68,9 +79,15 @@ for (const menu of document.querySelectorAll('[data-hb-cocreate-menu]')) {
     setOpen(false);
     if (restoreFocus) trigger.focus({preventScroll: true});
   });
-  new ResizeObserver(() => {
+  const layout = new ResizeObserver(() => {
     if (!menu.getClientRects().length) setOpen(false);
-  }).observe(menu);
+    else if (!panel.inert) alignPanel();
+  });
+  layout.observe(menu);
+  layout.observe(header);
+  window.addEventListener('resize', () => {
+    if (!panel.inert) alignPanel();
+  });
   new MutationObserver(() => {
     if (header.inert) setOpen(false);
   }).observe(header, {attributes: true, attributeFilter: ['inert']});
