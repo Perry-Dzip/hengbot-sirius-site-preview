@@ -1,11 +1,88 @@
-const cocreateMenus = [...document.querySelectorAll('.hb-cocreate-menu')];
+function announceNavOpen(menu) {
+  document.dispatchEvent(new CustomEvent('hb:nav-open', {detail: menu}));
+}
 
-for (const menu of cocreateMenus) {
-  menu.addEventListener('toggle', () => {
-    if (!menu.open) return;
-    for (const other of cocreateMenus) {
-      if (other !== menu) other.open = false;
+for (const menu of document.querySelectorAll('[data-hb-cocreate-menu]')) {
+  const trigger = menu.querySelector('.hb-cocreate-trigger');
+  const panel = menu.querySelector('.hb-cocreate-panel');
+  const header = menu.closest('.fusion-header');
+  let closeTimer;
+  let openedByHover = false;
+
+  function setOpen(open, byHover = false) {
+    clearTimeout(closeTimer);
+    if (panel.inert === !open) return;
+    openedByHover = open && byHover;
+    menu.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+    if (open) announceNavOpen(menu);
+  }
+
+  trigger.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') setOpen(true, true);
+  });
+  menu.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+  menu.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse' || !openedByHover || panel.contains(document.activeElement)) return;
+    closeTimer = setTimeout(() => setOpen(false), 160);
+  });
+  trigger.addEventListener('click', event => {
+    if (openedByHover && event.detail > 0) {
+      clearTimeout(closeTimer);
+      openedByHover = false;
+      return;
     }
+    setOpen(panel.inert);
+  });
+  menu.addEventListener('focusout', event => {
+    if (!menu.contains(event.relatedTarget) && !menu.matches(':hover')) setOpen(false);
+  });
+  trigger.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    setOpen(true);
+    openedByHover = false;
+    const cards = panel.querySelectorAll('a');
+    const target = event.key === 'ArrowDown' ? cards[0] : cards[cards.length - 1];
+    requestAnimationFrame(() => {
+      if (!panel.inert && document.activeElement === trigger) target?.focus({preventScroll: true});
+    });
+  });
+  panel.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || panel.inert || event.defaultPrevented) return;
+    const focusWasInside = menu.contains(document.activeElement);
+    setOpen(false);
+    if (focusWasInside) {
+      event.preventDefault();
+      trigger.focus({preventScroll: true});
+    }
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!menu.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('hb:nav-open', event => {
+    if (event.detail === menu || panel.inert) return;
+    const restoreFocus = panel.contains(document.activeElement);
+    setOpen(false);
+    if (restoreFocus) trigger.focus({preventScroll: true});
+  });
+  new ResizeObserver(() => {
+    if (!menu.getClientRects().length) setOpen(false);
+  }).observe(menu);
+  new MutationObserver(() => {
+    if (header.inert) setOpen(false);
+  }).observe(header, {attributes: true, attributeFilter: ['inert']});
+}
+
+for (const menu of document.querySelectorAll('.hb-cocreate-menu--compact')) {
+  const nav = menu.closest('#mobile-links');
+
+  menu.addEventListener('toggle', () => {
+    if (menu.open) announceNavOpen(menu);
   });
   menu.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !menu.open) return;
@@ -14,13 +91,34 @@ for (const menu of cocreateMenus) {
     menu.open = false;
     menu.querySelector('summary').focus();
   });
+  document.addEventListener('hb:nav-open', event => {
+    if (event.detail !== menu) menu.open = false;
+  });
+  if (nav) {
+    new MutationObserver(() => {
+      if (nav.hidden) menu.open = false;
+    }).observe(nav, {attributes: true, attributeFilter: ['hidden']});
+  }
 }
 
-document.addEventListener('click', event => {
-  for (const menu of cocreateMenus) {
-    if (menu.open && !menu.contains(event.target)) menu.open = false;
+const researchNavCopy = {
+  menu: ['CO-CREATE', '共创'],
+  owner: ['Sirius feedback', 'Sirius 反馈'],
+  species: ['New companions', '新伙伴'],
+};
+
+function syncResearchNavigationLanguage() {
+  const isChinese = document.documentElement.lang.startsWith('zh');
+  for (const item of document.querySelectorAll('[data-hb-research-copy]')) {
+    item.textContent = researchNavCopy[item.dataset.hbResearchCopy][Number(isChinese)];
   }
-}, { passive: true });
+}
+
+syncResearchNavigationLanguage();
+new MutationObserver(syncResearchNavigationLanguage).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['lang'],
+});
 
 if (document.body.dataset.page === 'research') {
   const button = document.querySelector('.mobile-menu');
@@ -38,22 +136,5 @@ if (document.body.dataset.page === 'research') {
       toggleNavigation(false);
       button.focus();
     }
-  });
-
-  const translated = {
-    menu: ['Co-create', '共创'],
-    owner: ['Sirius feedback', 'Sirius 反馈'],
-    species: ['New companions', '新伙伴'],
-  };
-  const syncResearchLanguage = () => {
-    const isChinese = document.documentElement.lang.startsWith('zh');
-    for (const item of document.querySelectorAll('[data-hb-research-copy]')) {
-      item.textContent = translated[item.dataset.hbResearchCopy][Number(isChinese)];
-    }
-  };
-  syncResearchLanguage();
-  new MutationObserver(syncResearchLanguage).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['lang'],
   });
 }

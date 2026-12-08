@@ -197,13 +197,13 @@ html[data-style] body[data-page="home"] .fusion-header .appearance-control img {
 }
 
 html[data-style] body[data-page="home"] .fusion-header
-:is(.site-nav > a, .hb-support-trigger, .mobile-menu, .appearance-control [data-theme-toggle]) {
+:is(.site-nav > a, .hb-support-trigger, .hb-cocreate-trigger, .mobile-menu, .appearance-control [data-theme-toggle]) {
   transition: color .32s ease, background-color .32s ease;
 }
 
 /* Keep every primary navigation label on the same type scale. */
 html[data-style] body[data-page="home"] .fusion-header
-:is(.site-nav > a, .site-nav .hb-support-trigger) {
+:is(.site-nav > a, .site-nav .hb-support-trigger, .site-nav .hb-cocreate-trigger) {
   font: 400 15px/1.3 var(--design-body, "IBM Plex Sans", sans-serif);
   font-size: 15px !important;
   letter-spacing: .035em;

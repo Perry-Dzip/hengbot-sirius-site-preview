@@ -6,10 +6,12 @@ document.querySelectorAll('[data-hb-support-menu]').forEach(menu => {
 
   function setOpen(open) {
     clearTimeout(closeTimer);
+    const wasOpen = !panel.inert;
     menu.classList.toggle('is-open', open);
     trigger.setAttribute('aria-expanded', String(open));
     panel.inert = !open;
     if (!open) hoverOpened = false;
+    if (open && !wasOpen) document.dispatchEvent(new CustomEvent('hb:nav-open', {detail: menu}));
   }
 
   trigger.addEventListener('pointerenter', event => {
@@ -51,6 +53,12 @@ document.querySelectorAll('[data-hb-support-menu]').forEach(menu => {
   document.addEventListener('pointerdown', event => {
     if (!menu.contains(event.target)) setOpen(false);
   });
+  document.addEventListener('hb:nav-open', event => {
+    if (event.detail === menu || panel.inert) return;
+    const restoreFocus = panel.contains(document.activeElement);
+    setOpen(false);
+    if (restoreFocus) trigger.focus({preventScroll: true});
+  });
 
   // A breakpoint change or the reservation chapter bar can hide this header.
   new ResizeObserver(() => {
@@ -61,3 +69,12 @@ document.querySelectorAll('[data-hb-support-menu]').forEach(menu => {
     if (header.inert) setOpen(false);
   }).observe(header, { attributes: true, attributeFilter: ['inert'] });
 });
+
+for (const menu of document.querySelectorAll('.hb-support-compact')) {
+  menu.addEventListener('toggle', () => {
+    if (menu.open) document.dispatchEvent(new CustomEvent('hb:nav-open', {detail: menu}));
+  });
+  document.addEventListener('hb:nav-open', event => {
+    if (event.detail !== menu) menu.open = false;
+  });
+}
