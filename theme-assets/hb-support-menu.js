@@ -1,80 +1,191 @@
-document.querySelectorAll('[data-hb-support-menu]').forEach(menu => {
-  const trigger = menu.querySelector('.hb-support-trigger');
-  const panel = menu.querySelector('.hb-support-panel');
-  let closeTimer;
-  let hoverOpened = false;
+(() => {
+  const desktopMenus = '[data-hb-support-menu], [data-hb-cocreate-menu]';
+  const compactMenus = '.hb-support-compact, .hb-cocreate-menu--compact';
 
-  function setOpen(open) {
-    clearTimeout(closeTimer);
-    const wasOpen = !panel.inert;
-    menu.classList.toggle('is-open', open);
-    trigger.setAttribute('aria-expanded', String(open));
-    panel.inert = !open;
-    if (!open) hoverOpened = false;
-    if (open && !wasOpen) document.dispatchEvent(new CustomEvent('hb:nav-open', {detail: menu}));
+  for (const header of document.querySelectorAll('.fusion-header')) {
+    const menus = Array.from(header.querySelectorAll(desktopMenus), menu => ({
+      menu,
+      trigger: menu.querySelector('button'),
+      panel: menu.querySelector('.hb-support-panel, .hb-cocreate-panel'),
+    }));
+    const compact = Array.from(header.querySelectorAll(compactMenus));
+    const mobileNav = header.querySelector('#mobile-links');
+    let active;
+    let mode;
+    let previousY;
+    let closeTimer;
+    let switchTimer;
+    let switchCandidate;
+
+    function alignPanel(entry) {
+      const bar = header.getBoundingClientRect();
+      const anchor = entry.menu.getBoundingClientRect();
+      entry.menu.style.setProperty('--nav-panel-left', `${bar.left - anchor.left}px`);
+      entry.menu.style.setProperty('--nav-panel-top', `${bar.bottom - anchor.top}px`);
+      entry.menu.style.setProperty('--nav-panel-width', `${bar.width}px`);
+      entry.menu.style.setProperty('--nav-panel-space', `${Math.max(0, window.innerHeight - bar.bottom)}px`);
+    }
+
+    function cancelClose() {
+      clearTimeout(closeTimer);
+      closeTimer = undefined;
+    }
+
+    function cancelSwitch() {
+      clearTimeout(switchTimer);
+      switchCandidate = undefined;
+    }
+
+    function close(restoreFocus = false) {
+      cancelClose();
+      cancelSwitch();
+      if (!active) return;
+      const { menu, trigger, panel } = active;
+      active = undefined;
+      mode = undefined;
+      menu.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      panel.inert = true;
+      if (restoreFocus) trigger.focus({preventScroll: true});
+    }
+
+    function open(entry, source) {
+      if (header.inert || !entry.menu.getClientRects().length) return;
+      if (entry !== active) {
+        close(active?.panel.contains(document.activeElement));
+        for (const disclosure of compact) disclosure.open = false;
+        active = entry;
+        alignPanel(entry);
+        entry.menu.classList.add('is-open');
+        entry.trigger.setAttribute('aria-expanded', 'true');
+        entry.panel.inert = false;
+      }
+      mode = source;
+    }
+
+    function leave() {
+      cancelSwitch();
+      if (mode === 'hover' && !closeTimer && !active.panel.contains(document.activeElement)) {
+        closeTimer = setTimeout(() => close(), 175);
+      }
+    }
+
+    // The bar and open panel share one hover region even when they occupy separate boxes.
+    function inHoverRegion(event) {
+      if (header.contains(event.target)) return true;
+      const bar = header.getBoundingClientRect();
+      const panel = active.panel.getBoundingClientRect();
+      return event.clientX >= bar.left && event.clientX <= bar.right &&
+        event.clientY >= bar.top && event.clientY <= Math.max(bar.bottom, panel.bottom);
+    }
+
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || event.buttons) return;
+      const movingDown = previousY !== undefined && event.clientY > previousY;
+      previousY = event.clientY;
+      const overTrigger = menus.find(({trigger}) => trigger.contains(event.target));
+      if (!active) {
+        if (overTrigger) open(overTrigger, 'hover');
+        return;
+      }
+      if (!inHoverRegion(event)) {
+        leave();
+        return;
+      }
+      cancelClose();
+      if (!overTrigger || overTrigger === active || active.panel.contains(document.activeElement)) {
+        cancelSwitch();
+        return;
+      }
+      const trigger = overTrigger.trigger.getBoundingClientRect();
+      // Downward travel through a neighboring button's lower half belongs to the open panel.
+      if (movingDown && event.clientY >= trigger.top + trigger.height / 2) {
+        cancelSwitch();
+        return;
+      }
+      if (switchCandidate !== overTrigger) {
+        cancelSwitch();
+        switchCandidate = overTrigger;
+        switchTimer = setTimeout(() => open(overTrigger, 'hover'), movingDown ? 430 : 235);
+      }
+    });
+    document.addEventListener('pointerout', event => {
+      if (event.pointerType === 'mouse' && !event.relatedTarget) {
+        previousY = undefined;
+        leave();
+      }
+    });
+
+    for (const entry of menus) {
+      entry.trigger.addEventListener('click', event => {
+        cancelClose();
+        cancelSwitch();
+        if (entry === active && mode === 'hover' && event.detail > 0) mode = 'click';
+        else if (entry === active) close();
+        else open(entry, event.detail > 0 ? 'click' : 'keyboard');
+      });
+      entry.trigger.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        cancelClose();
+        cancelSwitch();
+        open(entry, 'keyboard');
+        const links = entry.panel.querySelectorAll('a[href]');
+        const link = event.key === 'ArrowDown' ? links[0] : links[links.length - 1];
+        link?.focus();
+      });
+      entry.panel.addEventListener('click', event => {
+        if (!event.target.closest('a[href]')) return;
+        // Keep the link active through native navigation, including hash links.
+        setTimeout(() => { if (active === entry) close(); }, 0);
+      });
+    }
+
+    document.addEventListener('pointerdown', event => {
+      cancelClose();
+      cancelSwitch();
+      if (active && !active.menu.contains(event.target)) close();
+    });
+    document.addEventListener('focusin', event => {
+      if (active && !active.menu.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !active || event.defaultPrevented) return;
+      const restoreFocus = active.menu.contains(document.activeElement);
+      if (restoreFocus) event.preventDefault();
+      close(restoreFocus);
+    });
+
+    function updateLayout() {
+      if (!active) return;
+      if (header.inert || !active.menu.getClientRects().length) close();
+      else alignPanel(active);
+    }
+
+    const layout = new ResizeObserver(updateLayout);
+    layout.observe(header);
+    for (const {menu} of menus) layout.observe(menu);
+    window.addEventListener('resize', updateLayout);
+    new MutationObserver(updateLayout).observe(header, {attributes: true, attributeFilter: ['inert']});
+
+    for (const disclosure of compact) {
+      disclosure.addEventListener('toggle', () => {
+        if (!disclosure.open || mobileNav.hidden) return;
+        close();
+        for (const other of compact) if (other !== disclosure) other.open = false;
+      });
+      disclosure.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !disclosure.open) return;
+        event.preventDefault();
+        event.stopPropagation();
+        disclosure.open = false;
+        disclosure.querySelector('summary').focus();
+      });
+    }
+    if (mobileNav) {
+      new MutationObserver(() => {
+        if (mobileNav.hidden) for (const disclosure of compact) disclosure.open = false;
+      }).observe(mobileNav, {attributes: true, attributeFilter: ['hidden']});
+    }
   }
-
-  trigger.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse') return;
-    hoverOpened = panel.inert || hoverOpened;
-    setOpen(true);
-  });
-  panel.addEventListener('pointerenter', () => clearTimeout(closeTimer));
-  menu.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse' || panel.contains(document.activeElement)) return;
-    closeTimer = setTimeout(() => setOpen(false), 85);
-  });
-  trigger.addEventListener('click', () => {
-    if (hoverOpened) {
-      hoverOpened = false;
-      return;
-    }
-    setOpen(panel.inert);
-  });
-  menu.addEventListener('focusout', event => {
-    if (!menu.contains(event.relatedTarget) && !menu.matches(':hover')) setOpen(false);
-  });
-  menu.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !panel.inert) {
-      event.preventDefault();
-      event.stopPropagation();
-      setOpen(false);
-      trigger.focus({ preventScroll: true });
-    }
-    if (event.key === 'ArrowDown' && event.target === trigger) {
-      event.preventDefault();
-      setOpen(true);
-      panel.querySelector('a')?.focus({preventScroll: true});
-    }
-  });
-  panel.addEventListener('click', event => {
-    if (event.target.closest('a')) setOpen(false);
-  });
-  document.addEventListener('pointerdown', event => {
-    if (!menu.contains(event.target)) setOpen(false);
-  });
-  document.addEventListener('hb:nav-open', event => {
-    if (event.detail === menu || panel.inert) return;
-    const restoreFocus = panel.contains(document.activeElement);
-    setOpen(false);
-    if (restoreFocus) trigger.focus({preventScroll: true});
-  });
-
-  // A breakpoint change or the reservation chapter bar can hide this header.
-  new ResizeObserver(() => {
-    if (!menu.getClientRects().length) setOpen(false);
-  }).observe(menu);
-  const header = menu.closest('.fusion-header');
-  new MutationObserver(() => {
-    if (header.inert) setOpen(false);
-  }).observe(header, { attributes: true, attributeFilter: ['inert'] });
-});
-
-for (const menu of document.querySelectorAll('.hb-support-compact')) {
-  menu.addEventListener('toggle', () => {
-    if (menu.open) document.dispatchEvent(new CustomEvent('hb:nav-open', {detail: menu}));
-  });
-  document.addEventListener('hb:nav-open', event => {
-    if (event.detail !== menu) menu.open = false;
-  });
-}
+})();

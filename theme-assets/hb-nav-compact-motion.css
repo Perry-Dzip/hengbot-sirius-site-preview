@@ -1,0 +1,39 @@
+/* The mobile header and Reserve chapter menu reuse these native disclosures. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    html:not([data-reduce="true"]) :is(details.hb-support-compact, details.hb-cocreate-menu--compact)::details-content {
+      --compact-nav-duration: var(--nav-drop-close, 320ms);
+      --compact-nav-ease: var(--nav-drop-ease, cubic-bezier(.22, .78, .28, 1));
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      overflow-clip-margin: 4px;
+      transition:
+        block-size var(--compact-nav-duration) var(--compact-nav-ease),
+        opacity var(--compact-nav-duration) var(--compact-nav-ease),
+        content-visibility var(--compact-nav-duration) allow-discrete;
+    }
+
+    html:not([data-reduce="true"]) :is(details.hb-support-compact, details.hb-cocreate-menu--compact)[open]::details-content {
+      --compact-nav-duration: var(--nav-drop-open, 650ms);
+      block-size: auto;
+      opacity: 1;
+    }
+
+    :is(details.hb-support-compact, details.hb-cocreate-menu--compact):not([open]) > :not(summary) {
+      interactivity: inert;
+      pointer-events: none;
+    }
+  }
+}
+
+html[data-reduce="true"] :is(.hb-support-compact, .hb-cocreate-menu--compact) > summary .hb-support-chevron {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.hb-support-compact, .hb-cocreate-menu--compact) > summary .hb-support-chevron {
+    transition: none;
+  }
+}
