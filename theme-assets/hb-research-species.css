@@ -1,0 +1,203 @@
+.hb-research--species {
+  color-scheme: dark;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --ink: #141313;
+  --panel: #1d1b1b;
+  --paper: #f8f4f0;
+  --muted: #c7bdb7;
+  --line: #463e3b;
+  --red: #ce0c36;
+  --red-bright: #ff5775;
+  --movement: cubic-bezier(.22,1,.36,1);
+}
+
+.hb-research--species *, .hb-research--species *::before, .hb-research--species *::after { box-sizing: border-box; }
+html:has(.hb-research--species) { scroll-behavior: smooth; }
+.hb-research--species { margin: 0; background: var(--ink); color: var(--paper); line-height: 1.5; }
+body[data-hb-research-modal] { position: fixed; inset: var(--scroll-offset) 0 auto; width: 100%; }
+.hb-research--species h1, .hb-research--species h2, .hb-research--species h3, .hb-research--species p, .hb-research--species figure { margin: 0; }
+.hb-research--species img { display: block; width: 100%; height: auto; }
+.hb-research--species a, .hb-research--species button { color: inherit; }
+.hb-research--species button, .hb-research--species input, .hb-research--species textarea { font: inherit; }
+.hb-research--species button { cursor: pointer; }
+.hb-research--species button:disabled { cursor: wait; opacity: .55; }
+.hb-research--species [hidden] { display: none !important; }
+.hb-research--species :focus-visible { outline: 2px solid #ffacbd; outline-offset: 3px; }
+.hb-research--species .shell { width: min(1280px, calc(100% - 76px)); margin-inline: auto; }
+.hb-research--species .skip-link { position: fixed; z-index: 5; top: 12px; left: 12px; transform: translateY(-150%); padding: 10px; background: var(--paper); color: var(--ink); }
+.hb-research--species .skip-link:focus { transform: none; }
+.hb-research--species .dialog-tools { display: flex; align-items: center; gap: clamp(11px, 2.4vw, 30px); }
+.hb-research--species .dialog-tools { flex-shrink: 0; gap: 8px; }
+
+.hb-research--species .worldview {
+  min-height: clamp(320px, 58vw, 710px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: end center;
+  background: radial-gradient(ellipse at 47% 39%, #483827 0%, #241e1b 43%, #131212 86%);
+  background-size: cover;
+  background-position: center 53%;
+  border-bottom: 1px solid #413735;
+}
+.hb-research--species .worldview.has-hero {
+  background-image: linear-gradient(0deg, #0e0c0ce0 0%, #0e0c0c15 43%, #0e0c0c00 70%), var(--hb-research-hero);
+}
+.hb-research--species .worldview h1 {
+  padding: 30px 16px clamp(30px, 5vw, 72px);
+  font: 760 clamp(3.4rem, 8.5vw, 8rem)/.98 system-ui, sans-serif;
+  letter-spacing: -.075em;
+  color: #fff8ef;
+  text-align: center;
+  text-shadow: 0 3px 25px #140d09;
+}
+
+.hb-research--species .gallery { padding: clamp(28px, 4vw, 62px) 0 0; }
+.hb-research--species .concepts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; scroll-margin-top: 15px; }
+.hb-research--species .concept { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; }
+.hb-research--species .concept-open { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
+.hb-research--species .concept-open:focus-visible { outline-offset: -4px; }
+.hb-research--species .concept-media { display: block; overflow: hidden; background: #302927; }
+.hb-research--species .concept-media img { aspect-ratio: 3 / 2; object-fit: contain; transition: transform 420ms var(--movement); }
+.hb-research--species .concept-open:hover img { transform: scale(1.035); }
+.hb-research--species .concept-name { display: block; padding: 12px 13px 3px; font-weight: 720; }
+.hb-research--species .concept-actions { display: flex; align-items: center; gap: 2px; padding: 0 5px 3px; }
+.hb-research--species .icon-button {
+  color: #ddd6d0;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 9px;
+}
+.hb-research--species .icon-button:hover { background: #fff1; color: white; }
+.hb-research--species .icon-button svg { width: 20px; height: 20px; flex: none; }
+.hb-research--species .icon-button .count { font-size: .73rem; line-height: 1; }
+.hb-research--species .icon-button[aria-pressed="true"] { color: var(--red-bright); }
+.hb-research--species .icon-button[aria-pressed="true"] .heart { fill: currentColor; }
+.hb-research--species .suggestion { display: grid; justify-items: center; gap: 14px; text-align: center; margin-block: clamp(38px, 8vw, 95px) 0; padding: 28px 0 clamp(44px, 9vw, 110px); border-top: 1px solid var(--line); }
+.hb-research--species .suggestion h2 { font-size: clamp(1.8rem, 4.4vw, 3.5rem); letter-spacing: -.055em; }
+.hb-research--species .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; width: fit-content; border: 1px solid transparent; border-radius: 7px; padding: 8px 17px; font-size: .9rem; font-weight: 700; text-decoration: none; }
+.hb-research--species .button.primary { color: white; background: var(--red); }
+.hb-research--species .button.primary:hover:not(:disabled) { background: #b70b31; }
+.hb-research--species .button.outline { color: var(--paper); background: transparent; border-color: #796d66; }
+.hb-research--species .button.outline:hover { background: #fff1; }
+
+.hb-research--species .dialog {
+  width: min(1010px, calc(100% - 42px));
+  max-width: none;
+  max-height: min(90vh, 850px);
+  border: 1px solid #6c5d56;
+  border-radius: 16px;
+  padding: 0;
+  background: var(--panel);
+  color: var(--paper);
+  overflow: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+}
+.hb-research--species .dialog::backdrop { background: #0a0808c9; animation: hb-research-backdrop-in 360ms var(--movement) both; }
+.hb-research--species .dialog[data-closing]::backdrop { animation: hb-research-backdrop-in 280ms var(--movement) reverse both; }
+@keyframes hb-research-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.hb-research--species .dialog-inner { padding: 17px; }
+.hb-research--species .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.hb-research--species .dialog-head h2 { font-size: clamp(1.22rem, 3vw, 2rem); line-height: 1.16; }
+.hb-research--species .dialog-close { border: 1px solid var(--line); }
+.hb-research--species .detail-body { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.hb-research--species .detail-figure { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: #262120; }
+.hb-research--species .detail-figure > img { aspect-ratio: 3 / 2; object-fit: contain; max-height: 58vh; }
+.hb-research--species .image-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; }
+.hb-research--species .image-controls > span { padding-right: 3px; color: var(--muted); font-size: .76rem; white-space: nowrap; }
+.hb-research--species .segmented { display: inline-flex; gap: 3px; padding: 3px; background: #171515; border: 1px solid var(--line); border-radius: 6px; }
+.hb-research--species .segmented button { min-height: 35px; padding: 5px 10px; background: transparent; color: var(--muted); border: 0; border-radius: 4px; font-size: .81rem; }
+.hb-research--species .segmented button[aria-pressed="true"] { color: var(--paper); background: #483a38; }
+.hb-research--species .detail-content { min-width: 0; }
+.hb-research--species .detail-content > p { color: var(--muted); font-size: .95rem; }
+.hb-research--species .detail-actions { display: flex; gap: 1px; margin-block: 6px 11px; }
+.hb-research--species #comment-form, .hb-research--species .suggest-form { display: grid; justify-items: start; gap: 8px; }
+.hb-research--species #comment-form label, .hb-research--species .suggest-form label { font-weight: 680; }
+.hb-research--species textarea, .hb-research--species .suggest-form input[type="text"] {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  background: #151414;
+  color: var(--paper);
+  border: 1px solid #72645b;
+  border-radius: 7px;
+  padding: 9px 10px;
+}
+.hb-research--species textarea { resize: vertical; }
+.hb-research--species textarea::placeholder, .hb-research--species input::placeholder { color: #a99b91; }
+.hb-research--species .status { min-height: 1.2em; color: var(--muted); font-size: .82rem; }
+.hb-research--species .status[data-error] { color: #ff9bae; }
+.hb-research--species #own-comments { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); }
+.hb-research--species #own-comments h3 { font-size: .88rem; }
+.hb-research--species #own-comments-list, .hb-research--species .attachments { display: grid; gap: 6px; padding: 0; list-style: none; margin: 8px 0 0; }
+.hb-research--species #own-comments-list li { border: 1px solid var(--line); border-radius: 6px; padding: 8px; color: var(--muted); font-size: .86rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.hb-research--species .suggest-dialog { width: min(530px, calc(100% - 34px)); }
+.hb-research--species .suggest-form { gap: 13px; }
+.hb-research--species .suggest-form label { width: 100%; }
+.hb-research--species .suggest-form label > input, .hb-research--species .suggest-form label > textarea { margin-top: 5px; font-weight: 400; }
+.hb-research--species .suggest-form small, .hb-research--species .attachment-hint { color: var(--muted); font-size: .78rem; font-weight: 400; }
+.hb-research--species .attachment-picker { width: 100%; }
+.hb-research--species .attachment-picker > span { font-weight: 680; }
+.hb-research--species .attachment-picker .button { display: flex; margin-block: 6px; }
+.hb-research--species .attachments { width: 100%; margin-block: 0; }
+.hb-research--species .attachments li { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .82rem; border-bottom: 1px solid var(--line); min-width: 0; }
+.hb-research--species .attachments li > span { overflow-wrap: anywhere; }
+.hb-research--species .attachments button { padding: 6px; border: 0; background: transparent; text-decoration: underline; flex-shrink: 0; }
+
+.hb-research--species .toast {
+  position: fixed;
+  z-index: 10;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  background: #2a211f;
+  border: 1px solid #897268;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: var(--paper);
+  box-shadow: 0 10px 32px #0008;
+}
+.hb-research--species .toast p { font-size: .88rem; }
+.hb-research--species .toast-action { flex-shrink: 0; background: transparent; color: #ff849a; border: 0; padding: 6px; text-decoration: underline; font: inherit; }
+
+@media (max-width: 1020px) {
+  .hb-research--species .shell { width: calc(100% - 46px); }
+  .hb-research--species .concepts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+}
+@media (max-width: 690px) {
+  .hb-research--species .shell { width: calc(100% - 26px); }
+  .hb-research--species .worldview { min-height: clamp(277px, 75vw, 440px); }
+  .hb-research--species .worldview h1 { font-size: clamp(3rem, 12vw, 5rem); }
+  .hb-research--species .detail { width: min(530px, calc(100% - 20px)); max-height: 91dvh; }
+  .hb-research--species .detail-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .hb-research--species .dialog-inner { padding: 12px; }
+  .hb-research--species .detail-figure > img { max-height: 32vh; }
+}
+@media (max-width: 560px) {
+  .hb-research--species .concepts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .hb-research--species .concept-name { padding: 8px 9px 1px; font-size: .94rem; }
+  .hb-research--species .concept-actions { padding-left: 2px; gap: 0; }
+  .hb-research--species .concept-actions .icon-button { padding-inline: 5px; min-width: 40px; }
+}
+@media (max-width: 420px) {
+  .hb-research--species .image-controls { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.hb-research--species) { scroll-behavior: auto; }
+  .hb-research--species *, .hb-research--species *::before, .hb-research--species *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  .hb-research--species .dialog::backdrop { animation: none !important; }
+}

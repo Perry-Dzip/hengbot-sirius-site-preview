@@ -1,0 +1,247 @@
+.hb-cocreate-menu {
+  position: relative;
+  flex: none;
+  font: inherit;
+}
+
+.hb-cocreate-menu > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  list-style: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hb-cocreate-menu > summary::-webkit-details-marker { display: none; }
+
+.hb-cocreate-menu[open] > summary .hb-support-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.hb-cocreate-menu > summary:is(:hover, :focus-visible),
+.hb-cocreate-menu[open] > summary { color: var(--design-accent); }
+
+.hb-cocreate-popover {
+  position: absolute;
+  z-index: 3;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: max-content;
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--design-rule);
+  border-radius: calc(var(--design-radius) - 6px);
+  background: var(--design-surface-strong);
+  color: var(--design-ink);
+  box-shadow: var(--design-shadow);
+  backdrop-filter: blur(24px) saturate(145%);
+  animation: hb-cocreate-enter 230ms var(--ease-soft) both;
+}
+
+@keyframes hb-cocreate-enter {
+  from { opacity: 0; margin-top: -4px; }
+  to { opacity: 1; margin-top: 0; }
+}
+
+html[data-style] body .fusion-header :is(.site-nav, #mobile-links) .hb-cocreate-popover a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font: 500 14px/1.3 var(--design-body);
+  color: var(--design-ink);
+  text-decoration: none;
+}
+
+html[data-style] body .fusion-header :is(.site-nav, #mobile-links) .hb-cocreate-popover a:is(:hover, [aria-current]) {
+  background: var(--accent-soft);
+  color: var(--design-accent);
+}
+
+.hb-cocreate-menu--compact { border-block: 1px solid var(--design-rule); }
+
+.hb-cocreate-menu--compact > summary {
+  justify-content: space-between;
+  padding: 8px 12px;
+  min-height: 44px;
+}
+
+.hb-cocreate-menu--compact .hb-cocreate-popover {
+  position: static;
+  transform: none;
+  padding: 0 8px 6px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.hb-cocreate-teaser {
+  min-block-size: clamp(360px, 49vw, 675px);
+  background: #131313;
+}
+
+.hb-cocreate-teaser__link {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  align-items: end;
+  min-block-size: inherit;
+  padding: clamp(28px, 6vw, 88px) var(--gutter);
+  overflow: hidden;
+  color: #faf8f5;
+  text-decoration: none;
+}
+
+.hb-cocreate-teaser__link img,
+.hb-cocreate-teaser__link::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.hb-cocreate-teaser__link img { object-fit: cover; object-position: 55% center; }
+
+.hb-cocreate-teaser__link::after {
+  content: "";
+  background: linear-gradient(0deg, #111216e8, #11121635 43%, transparent 75%);
+}
+
+.hb-cocreate-teaser__copy { display: grid; gap: clamp(14px, 2vw, 22px); }
+
+.hb-cocreate-teaser__copy h2 {
+  margin: 0;
+  text-wrap: balance;
+  font: 400 clamp(52px, 8vw, 122px)/.98 var(--design-display);
+  letter-spacing: -.055em;
+  color: inherit;
+}
+
+.hb-cocreate-teaser__action {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  border: 1px solid #ffffff6b;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: 500 15px/1 var(--design-body);
+  backdrop-filter: blur(18px);
+  background: #17181c71;
+  transition: background-color 200ms ease;
+}
+
+.hb-cocreate-teaser__link:is(:focus-visible,:hover) .hb-cocreate-teaser__action { background: #36373bd9; }
+.hb-cocreate-teaser__link:focus-visible { outline-offset: -5px; }
+
+.hb-cocreate-product {
+  width: min(1100px, calc(100% - 2 * var(--gutter)));
+  margin: clamp(45px, 6vw, 96px) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+  padding: clamp(24px, 4vw, 54px);
+  color: var(--design-ink);
+  background: var(--design-surface);
+  border: 1px solid var(--design-rule);
+  border-radius: var(--design-radius);
+  box-shadow: var(--design-shadow);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+
+.hb-cocreate-product h2 {
+  margin: 0;
+  font-size: clamp(29px,4.2vw,62px);
+  line-height: 1;
+}
+
+body[data-page="research"] { margin: 0; }
+
+html[data-style] body[data-page="research"] .fusion-header {
+  position: sticky;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: clamp(58px, 6vw, 78px);
+  padding-block: 0;
+  background: color-mix(in srgb, var(--design-bg) 87%, transparent);
+  box-shadow: 0 1px var(--design-rule);
+  backdrop-filter: blur(22px) saturate(135%);
+}
+
+html[data-style] body[data-page="research"] .header-controls > .hb-research-locale {
+  order: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid var(--design-rule);
+  border-radius: 999px;
+  background: var(--design-surface);
+}
+
+body[data-page="research"] .header-controls > .hb-research-locale button {
+  min-height: 30px;
+  min-width: 32px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 500 12px/1 var(--design-body);
+  cursor: pointer;
+}
+
+body[data-page="research"] .header-controls > .hb-research-locale button[aria-pressed="true"] {
+  background: var(--design-ink);
+  color: var(--design-bg);
+}
+
+@media (max-width: 700px) {
+  .hb-cocreate-teaser__link img { object-position: 57% center; }
+  body[data-page="research"] .header-controls > .hb-research-locale button { min-height: 36px; }
+}
+
+@media (max-width: 420px) {
+  html[data-style] body[data-page="research"] .fusion-header.is-compact { grid-template-columns: 1fr auto 1.55fr; }
+  html[data-style] body[data-page="research"] .fusion-header.is-compact .header-cta { padding-inline: 8px; }
+  html[data-style] body[data-page="research"] .fusion-header .header-controls { gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-cocreate-popover { animation: none; }
+  .hb-cocreate-teaser__action { transition: none; }
+}
+
+body[data-page="research"] .appearance-control:has(.hb-research-auto) {
+  display: inline-flex;
+  align-items: center;
+}
+
+body[data-page="research"] .hb-research-auto {
+  padding-inline: 5px;
+  color: inherit;
+  font: 500 12px/1 var(--design-body);
+}
+
+body[data-page="research"] > .skip {
+  position: fixed;
+  z-index: 60;
+  inset: 8px auto auto 8px;
+  padding: 8px 12px;
+  color: var(--design-ink);
+  background: var(--design-bg);
+  border-radius: 8px;
+  transform: translateY(calc(-100% - 12px));
+}
+
+body[data-page="research"] > .skip:focus { transform: none; }

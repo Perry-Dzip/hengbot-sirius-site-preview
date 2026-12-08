@@ -6,7 +6,7 @@
 (() => {
   const url = new URL(location.href);
   const view = url.searchParams.get("view");
-  const pages = {"sirius":"sirius.html","contact":"contact.html","device-privacy":"device-privacy.html","legal":"legal.html","privacy":"privacy.html","returns":"returns.html","shipping":"shipping.html","terms":"terms.html","warranty":"warranty.html","home":"index.html","reserve":"reserve.html","support":"support.html","tracking":"tracking.html"};
+  const pages = {"sirius":"sirius.html","contact":"contact.html","device-privacy":"device-privacy.html","legal":"legal.html","new-companions":"new-companions.html","owner-feedback":"owner-feedback.html","privacy":"privacy.html","returns":"returns.html","shipping":"shipping.html","terms":"terms.html","warranty":"warranty.html","home":"index.html","reserve":"reserve.html","support":"support.html","tracking":"tracking.html"};
   if (!Object.hasOwn(pages, view)) return;
   url.searchParams.delete("view");
   const target = new URL(pages[view], url);
@@ -775,6 +775,8 @@ installSpringPress();
 
 <link rel="stylesheet" href="./theme-assets/hb-support-menu.css?v=1">
 <script src="./theme-assets/hb-support-menu.js?v=1" defer></script>
+<link rel="stylesheet" href="./theme-assets/hb-cocreate-shell.css?v=1">
+<script src="./theme-assets/hb-cocreate-shell.js?v=1" defer></script>
 
 </head>
 <body data-page="home" data-home-header-tone="dark"
@@ -833,7 +835,22 @@ installSpringPress();
     </div>
   </div>
 
-</nav><div class="experience-tools"><button class="quiet-control" data-auto-theme="" hidden="">Auto</button><button aria-pressed="false" class="quiet-control" data-sound=""><span data-sound-label="">Sound off</span></button><button aria-pressed="false" class="quiet-control" data-pause="">Pause</button><button aria-pressed="false" class="quiet-control" data-reduce-motion="">Less motion</button></div><div class="appearance-control"><button aria-label="Switch to dark appearance" aria-pressed="false" class="quiet-control appearance-toggle" data-theme-toggle="" type="button"><img alt="" aria-hidden="true" class="appearance-icon" data-appearance-icon="" height="19" src="./theme-assets/hb-2cb44ecc1-sun.svg?v=1" width="19"/></button></div><a class="btn header-cta" href="./reserve.html">Reserve Sirius</a><button aria-controls="mobile-links" aria-expanded="false" class="mobile-menu quiet-control">Menu</button><nav aria-label="Mobile navigation" hidden="" id="mobile-links"><a href="./sirius.html">Sirius</a><a data-detail-link="deposit" href="./reserve.html">Deposit</a>
+<details class="hb-cocreate-menu">
+  <summary>
+    <span data-hb-research-copy="menu">Co-create</span>
+    <span class="hb-support-chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="hb-cocreate-popover">
+    <a href="./owner-feedback.html" data-hb-research-copy="owner">Sirius feedback</a>
+<a href="./new-companions.html" data-hb-research-copy="species">New companions</a>
+
+  </div>
+</details>
+</nav><div class="experience-tools"><button class="quiet-control" data-auto-theme="" hidden="">Auto</button><button aria-pressed="false" class="quiet-control" data-sound=""><span data-sound-label="">Sound off</span></button><button aria-pressed="false" class="quiet-control" data-pause="">Pause</button><button aria-pressed="false" class="quiet-control" data-reduce-motion="">Less motion</button></div><div class="appearance-control"><button aria-label="Switch to dark appearance" aria-pressed="false" class="quiet-control appearance-toggle" data-theme-toggle="" type="button"><img alt="" aria-hidden="true" class="appearance-icon" data-appearance-icon="" height="19" src="./theme-assets/hb-2cb44ecc1-sun.svg?v=1" width="19"/></button><button class="quiet-control hb-research-auto" data-auto-theme type="button" hidden>Auto</button></div><div class="header-controls"><div class="hb-research-locale research-locale locale-switch" role="group" aria-label="Page language">
+  <button type="button" data-locale="zh" lang="zh-CN" aria-pressed="false">中文</button>
+  <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
+</div>
+</div><a class="btn header-cta" href="./reserve.html">Reserve Sirius</a><button aria-controls="mobile-links" aria-expanded="false" class="mobile-menu quiet-control">Menu</button><nav aria-label="Mobile navigation" hidden="" id="mobile-links"><a href="./sirius.html">Sirius</a><a data-detail-link="deposit" href="./reserve.html">Deposit</a>
   <details class="hb-support-compact">
     <summary>
       <span data-en="Support" data-zh="支持">Support</span><span class="hb-support-chevron" aria-hidden="true"></span>
@@ -884,6 +901,17 @@ installSpringPress();
 
   </details>
 
+<details class="hb-cocreate-menu hb-cocreate-menu--compact">
+  <summary>
+    <span data-hb-research-copy="menu">Co-create</span>
+    <span class="hb-support-chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="hb-cocreate-popover">
+    <a href="./owner-feedback.html" data-hb-research-copy="owner">Sirius feedback</a>
+<a href="./new-companions.html" data-hb-research-copy="species">New companions</a>
+
+  </div>
+</details>
 <a class="mobile-explore" data-mobile-explore aria-label="Explore Sirius" href="./sirius.html#hero"><span>Explore</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M17 7 7 17"/></svg></a><a href="./reserve.html">Reserve Sirius</a></nav></header>
 
     <main id="main"><div id="shopify-section-prologue" class="shopify-section "><link rel="stylesheet" href="./theme-assets/hb-home-prologue.css?v=1">
@@ -970,9 +998,9 @@ installSpringPress();
         
 <article class="hb-highlight-card hb-highlight-card--moves" data-highlight-card >
   <div class="hb-highlight-media" aria-hidden="true">
-    <img src="./theme-assets/hb-highlight-moves.webp?v=1" alt="" width="960" height="540" loading="lazy" decoding="async">
+    <img src="./theme-assets/hb-highlight-moves-1207.webp?v=1" alt="" width="1280" height="720" loading="lazy" decoding="async">
     
-      <video data-highlight-src="./theme-assets/hb-highlight-moves.mp4?v=1" preload="none" muted playsinline loop disablepictureinpicture></video>
+      <video data-highlight-src="./theme-assets/hb-highlight-moves-1207.mp4?v=1" preload="none" muted playsinline loop disablepictureinpicture></video>
     
   </div>
   <div class="hb-highlight-copy">
@@ -1315,6 +1343,20 @@ Then make your move.</h2><div class="actions tile-reveal-actions"><a class="btn 
 
 
 </div>
+<div id="shopify-section-companions" class="shopify-section "><section class="hb-cocreate-teaser" id="co-create" aria-labelledby="hb-cocreate-title">
+  <a class="hb-cocreate-teaser__link" href="./new-companions.html">
+    <img src="./theme-assets/hb-cocreate-teaser-01.jpg?v=1" width="2000" height="740" alt="" loading="lazy" decoding="async">
+    <div class="hb-cocreate-teaser__copy">
+      <h2 id="hb-cocreate-title">Who’s Next?</h2>
+      <span class="hb-cocreate-teaser__action">Explore
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </span>
+    </div>
+  </a>
+</section>
+
+
+</div>
 <div id="shopify-section-funding" class="shopify-section "><section aria-labelledby="funding-title" class="funding-proof wrap"><div class="funding-copy"><h2 id="funding-title">From idea to reality.</h2><div class="funding-numbers"><div><strong>$912,768</strong><span>Raised on Kickstarter</span></div><div><strong>1,150</strong><span>Backers</span></div></div><a class="source-link" href="https://hengbot.com/" rel="noopener" target="_blank">Campaign figures reported by HENGBOT ↗</a></div><figure class="funding-campaign-image">
 <picture>
   
@@ -1448,42 +1490,57 @@ Then make your move.</h2><div class="actions tile-reveal-actions"><a class="btn 
 <div id="shopify-section-news" class="shopify-section "><section id="home-newsroom" class="home-editorial home-newsroom-1107" aria-labelledby="home-newsroom-title">
   <header class="home-editorial-heading"><h2 id="home-newsroom-title">Newsroom</h2></header>
   <div class="home-newsroom-grid">
-    
-      
+
+
+
+
         <article class="home-newsroom-card" >
           <a href="https://hengbot.com/blogs/news/how-robot-dogs-walk" class="home-newsroom-link">
             <figure>
-            
+
               <img src="./theme-assets/hb-a56da9858-blog-001-cover.webp?v=1" alt="Official Sirius story cover" width="1400" height="933" loading="lazy" decoding="async">
-            
+
             </figure>
             <time>November 3, 2026</time>
             <h3>How Do Robot Dogs Move? Walking, Balance &amp; Natural Motion</h3>
           </a>
         </article>
-      
-    
-      
+
+
+
+
+
         <article class="home-newsroom-card" >
           <a href="https://hengbot.com/blogs/news/how-robot-dogs-work" class="home-newsroom-link">
             <figure>
-            
+
               <img src="./theme-assets/hb-blog-002-cover-1126.webp?v=1" alt="A collage of quadruped robots, including Sirius" width="1280" height="600" loading="lazy" decoding="async">
-            
+
             </figure>
             <time>November 25, 2026</time>
             <h3>How Do Robot Dogs Work? Quadruped Robots Explained</h3>
           </a>
         </article>
-      
-    
-      
-        <article class="home-newsroom-card home-newsroom-card--placeholder" >
-          <div class="home-editorial-placeholder home-newsroom-media" role="img" aria-label="Future story image placeholder"><span>Story image</span></div>
-          <p class="home-newsroom-soon">Coming soon</p><h3>More stories to come.</h3>
+
+
+
+
+
+
+
+        <article class="home-newsroom-card" >
+          <a href="./new-companions.html" class="home-newsroom-link">
+            <figure>
+
+              <img src="./theme-assets/hb-cocreate-teaser-01.jpg?v=1" alt="" width="2000" height="740" loading="lazy" decoding="async">
+
+            </figure>
+
+            <h3>New companions</h3>
+          </a>
         </article>
-      
-    
+
+
   </div>
   <a class="home-editorial-all" href="https://hengbot.com/blogs/news">View all stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
 </section>
@@ -1562,7 +1619,9 @@ Then make your move.</h2><div class="actions tile-reveal-actions"><a class="btn 
 
 
 </div></main>
-    <footer class="fusion-footer home-footer-1107"><a class="brand" href="./">HENGBOT</a><div class="footer-navigation" role="navigation" aria-label="Explore HENGBOT"><a href="./sirius.html">Meet Sirius</a><a href="./tracking.html">Tracking Order</a><a href="./support.html">Support</a><a href="mailto:support@hengbot.com">Get in touch</a></div><nav aria-label="Policies" class="policy-links"><a href="./returns.html">Returns &amp; refunds</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms of service</a><a href="./shipping.html">Shipping</a><a href="./contact.html">Contact</a><a href="./legal.html">Legal notice</a><a href="./warranty.html">Limited warranty</a><a href="./reserve.html#reserve-faq">Early-access voucher</a><a href="./device-privacy.html">Device privacy</a></nav><small>© 2026 HENGBOT</small></footer><dialog aria-labelledby="policy-dialog-title" class="modal" id="policy-dialog"><div class="modal-top"><p class="eyebrow">HENGBOT · SIRIUS</p><button aria-label="Close dialog" class="icon-button" data-close=""><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="modal-body"><h2 id="policy-dialog-title">Support</h2><div id="policy-content"></div></div></dialog><dialog aria-labelledby="selection-dialog-title" class="modal selection-modal" id="selection-dialog"><div class="modal-top"><p class="eyebrow">HENGBOT · SIRIUS</p><button aria-label="Close dialog" class="icon-button" data-close=""><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="modal-body"><h2 id="selection-dialog-title">Your selection</h2><div id="selection-content"></div><div class="modal-actions"><a class="btn secondary" href="./sirius.html#top">Keep exploring<svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a class="btn" data-purchase-link="" href="./reserve.html">Deposit details<svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></a></div><p class="fine">Saved in this browser only. Not an order or a stock reservation.</p><button class="text-button" id="clear-selection">Clear this selection</button><div hidden="" id="clear-confirm"><p>Clear the selection saved in this browser?</p><button class="btn secondary" id="confirm-clear">Clear selection</button><button class="text-button" id="cancel-clear">Keep it</button></div></div></dialog><dialog aria-labelledby="film-dialog-title" class="modal film-modal" id="film-dialog"><div class="modal-top"><p class="eyebrow">HENGBOT · SIRIUS</p><button aria-label="Close dialog" class="icon-button" data-close=""><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="modal-body"><h2 id="film-dialog-title">Sirius in motion</h2><video controls="" id="source-film" muted="" playsinline="" preload="none"></video><p class="fine" id="film-source"></p></div></dialog><div aria-live="polite" hidden="" id="toast" role="status"></div><noscript><p class="no-script">Product information remains readable. Interactive previews and local drafts require JavaScript. Contact support@hengbot.com.</p></noscript>
+    <footer class="fusion-footer home-footer-1107"><a class="brand" href="./">HENGBOT</a><div class="footer-navigation" role="navigation" aria-label="Explore HENGBOT"><a href="./sirius.html">Meet Sirius</a><a href="./tracking.html">Tracking Order</a><a href="./support.html">Support</a><a href="mailto:support@hengbot.com">Get in touch</a><a href="./owner-feedback.html" data-hb-research-copy="owner">Sirius feedback</a>
+<a href="./new-companions.html" data-hb-research-copy="species">New companions</a>
+</div><nav aria-label="Policies" class="policy-links"><a href="./returns.html">Returns &amp; refunds</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms of service</a><a href="./shipping.html">Shipping</a><a href="./contact.html">Contact</a><a href="./legal.html">Legal notice</a><a href="./warranty.html">Limited warranty</a><a href="./reserve.html#reserve-faq">Early-access voucher</a><a href="./device-privacy.html">Device privacy</a></nav><small>© 2026 HENGBOT</small></footer><dialog aria-labelledby="policy-dialog-title" class="modal" id="policy-dialog"><div class="modal-top"><p class="eyebrow">HENGBOT · SIRIUS</p><button aria-label="Close dialog" class="icon-button" data-close=""><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="modal-body"><h2 id="policy-dialog-title">Support</h2><div id="policy-content"></div></div></dialog><dialog aria-labelledby="selection-dialog-title" class="modal selection-modal" id="selection-dialog"><div class="modal-top"><p class="eyebrow">HENGBOT · SIRIUS</p><button aria-label="Close dialog" class="icon-button" data-close=""><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="modal-body"><h2 id="selection-dialog-title">Your selection</h2><div id="selection-content"></div><div class="modal-actions"><a class="btn secondary" href="./sirius.html#top">Keep exploring<svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a class="btn" data-purchase-link="" href="./reserve.html">Deposit details<svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></a></div><p class="fine">Saved in this browser only. Not an order or a stock reservation.</p><button class="text-button" id="clear-selection">Clear this selection</button><div hidden="" id="clear-confirm"><p>Clear the selection saved in this browser?</p><button class="btn secondary" id="confirm-clear">Clear selection</button><button class="text-button" id="cancel-clear">Keep it</button></div></div></dialog><dialog aria-labelledby="film-dialog-title" class="modal film-modal" id="film-dialog"><div class="modal-top"><p class="eyebrow">HENGBOT · SIRIUS</p><button aria-label="Close dialog" class="icon-button" data-close=""><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="modal-body"><h2 id="film-dialog-title">Sirius in motion</h2><video controls="" id="source-film" muted="" playsinline="" preload="none"></video><p class="fine" id="film-source"></p></div></dialog><div aria-live="polite" hidden="" id="toast" role="status"></div><noscript><p class="no-script">Product information remains readable. Interactive previews and local drafts require JavaScript. Contact support@hengbot.com.</p></noscript>
 
 
   
