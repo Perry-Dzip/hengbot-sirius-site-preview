@@ -45,9 +45,7 @@ for (const menu of document.querySelectorAll('[data-hb-cocreate-menu]')) {
     openedByHover = false;
     const cards = panel.querySelectorAll('a');
     const target = event.key === 'ArrowDown' ? cards[0] : cards[cards.length - 1];
-    requestAnimationFrame(() => {
-      if (!panel.inert && document.activeElement === trigger) target?.focus({preventScroll: true});
-    });
+    target?.focus({preventScroll: true});
   });
   panel.addEventListener('click', event => {
     if (event.target.closest('a')) setOpen(false);
