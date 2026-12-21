@@ -1,7 +1,6 @@
 /* The V7 page has one owner for header / chapter bar / purchase shortcut visibility.
    Preference controls are moved intact, preserving the shared style/theme behavior. */
 import { createSpring } from "./hb-b665df3ac-spring-motion.js";
-import { mountReserveShopTools } from "./hb-15970b35c-reserve-shop-tools.js";
 
 (() => {
   function mount() {
@@ -15,7 +14,7 @@ import { mountReserveShopTools } from "./hb-15970b35c-reserve-shop-tools.js";
       ['overview', 'Overview', '概览'], ['v7-companion', 'Character', '个性'],
       ['v7-discover', 'Play', '玩法'], ['v7-design', 'Design', '设计'],
       ['v7-kits', 'Kits', '套装'],
-      ['v7-commerce', 'Voucher', '定金券'],
+      ['v7-commerce', 'FAQ', '问答'],
     ];
     const bar = document.createElement('nav');
     bar.id = 'v7-chapter-nav';
@@ -59,10 +58,9 @@ import { mountReserveShopTools } from "./hb-15970b35c-reserve-shop-tools.js";
     const preferences = document.createElement('div');
     preferences.className = 'v7-main-menu-preferences';
     preferences.setAttribute('role', 'group');
-    preferences.setAttribute('aria-label', 'Style and appearance');
+    preferences.setAttribute('aria-label', 'Appearance');
     panel.append(preferences);
     bar.after(panel);
-    mountReserveShopTools(header.querySelector('.header-controls'), header.querySelector('#mobile-links'), panel);
     const panelSpring = createSpring(amount => {
       const visible = Math.max(0, Math.min(1, amount));
       panel.style.opacity = String(visible);
@@ -71,7 +69,7 @@ import { mountReserveShopTools } from "./hb-15970b35c-reserve-shop-tools.js";
     }, { stiffness: 400, epsilon: .004, velocityEpsilon: .03 });
     panelSpring.set(0);
 
-    const controls = ['.style-switch', '.appearance-control'].map(selector => header.querySelector(selector)).filter(Boolean);
+    const appearance = header.querySelector('.appearance-control');
     let menuOpen = false;
     let idleTimer = 0;
     let frame = 0;
@@ -81,10 +79,6 @@ import { mountReserveShopTools } from "./hb-15970b35c-reserve-shop-tools.js";
     const hasModal = () => Boolean(document.querySelector('dialog[open]'));
     const isChinese = () => document.documentElement.lang.toLowerCase().startsWith('zh');
 
-    function closeStyleMenus() {
-      document.querySelectorAll('[data-style-menu]').forEach(menu => { menu.hidden = true; });
-      document.querySelectorAll('[data-style-switch]').forEach(button => button.setAttribute('aria-expanded', 'false'));
-    }
     function closeHeaderMenu() {
       const mobileMenu = header.querySelector('#mobile-links');
       if (mobileMenu) mobileMenu.hidden = true;
@@ -96,7 +90,6 @@ import { mountReserveShopTools } from "./hb-15970b35c-reserve-shop-tools.js";
     }
     function closeMainMenu(restoreFocus = false, immediately = false) {
       if (panel.hidden || (!menuOpen && !immediately)) return;
-      closeStyleMenus();
       menuOpen = false;
       menuButton.setAttribute('aria-expanded', 'false');
       syncMenuLabel();
@@ -173,7 +166,6 @@ import { mountReserveShopTools } from "./hb-15970b35c-reserve-shop-tools.js";
     }
     function onScroll() {
       scrolling = !isTop();
-      if (!isTop()) closeStyleMenus();
       renderChrome();
       queueActive();
       waitForIdle();
@@ -187,7 +179,7 @@ import { mountReserveShopTools } from "./hb-15970b35c-reserve-shop-tools.js";
       const zh = isChinese();
       bar.setAttribute('aria-label', zh ? '页面目录' : 'On this page');
       panel.setAttribute('aria-label', zh ? '主导航' : 'Main navigation');
-      preferences.setAttribute('aria-label', zh ? '风格与明暗' : 'Style and appearance');
+      preferences.setAttribute('aria-label', zh ? '明暗模式' : 'Appearance');
       syncMenuLabel();
       home.textContent = zh ? '首页' : 'Home';
       links.forEach((link, index) => { link.textContent = sections[index][zh ? 2 : 1]; });
@@ -195,16 +187,15 @@ import { mountReserveShopTools } from "./hb-15970b35c-reserve-shop-tools.js";
 
     menuButton.addEventListener('click', () => {
       if (menuOpen) { closeMainMenu(true); return; }
-      closeStyleMenus();
       realLinks.replaceChildren(home, ...cloneMainMenuLinks());
-      preferences.append(...controls);
+      if (appearance) preferences.append(appearance);
       panel.hidden = false;
       panel.inert = false;
       menuOpen = true;
       menuButton.setAttribute('aria-expanded', 'true');
       syncMenuLabel();
       panelSpring.to(1);
-      panel.querySelector('[data-reserve-tool]').focus({ preventScroll: true });
+      home.focus({ preventScroll: true });
     });
     realLinks.addEventListener('click', event => {
       if (event.target instanceof Element && event.target.closest('a')) closeMainMenu();

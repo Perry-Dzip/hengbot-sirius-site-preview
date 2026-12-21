@@ -1,0 +1,212 @@
+(() => {
+  const view = document.documentElement.dataset.hbView;
+  const article = document.querySelector('[data-article-id]')?.dataset.articleId;
+  const sources = ['home','sirius','support','blog-001','blog-002','blog-003','blog-004','direct','other'];
+  const url = new URL(location.href);
+  const source = sources.includes(url.searchParams.get('from')) ? url.searchParams.get('from') : 'direct';
+  const currentSource = article || (sources.includes(view) ? view : 'other');
+  const picker = document.querySelector('[data-preorder]');
+  const options = () => [...document.querySelectorAll('[name="sirius-kit"]')];
+  const selected = () => options().find(el => el.checked);
+  const emit = (event, entry, option) => {
+    if (window.Shopify?.designMode) return;
+    (window.dataLayer ||= []).push({
+      event, source:entry, kit:option?.dataset.kit || 'both', variant_id:option?.value || '',
+      currency:'USD', reference_price:option ? Number(option.dataset.price) : null,
+      orderable:false, test_inbox:Boolean(document.querySelector('[data-notify]'))
+    });
+  };
+  // Carry only known page identifiers across pages. Never copy visitor input into analytics.
+  if (view === 'shipping' || document.querySelector('[data-estimate]')) {
+    connectEstimator();
+    document.addEventListener('shopify:section:load',connectEstimator);
+  }
+  if (!picker) {
+    document.querySelectorAll('a[href*="pre-order.html"]').forEach(a => {
+      const target = new URL(a.href);
+      if (target.origin !== location.origin) return;
+      target.searchParams.set('from',currentSource);
+      a.href = target.href;
+    });
+    if (article) document.addEventListener('click', event => {
+      const link = event.target.closest('a[href*="pre-order.html"]');
+      if (!link) return;
+      const id = new URL(link.href).searchParams.get('variant');
+      emit('article_to_kit',article,link.dataset.kit ? {value:id, dataset:link.dataset} : null);
+    });
+    return;
+  }
+
+  function renderSelection(changed) {
+    const current = new URL(location.href);
+    const option = changed || options().find(input => input.value === current.searchParams.get('variant'))
+      || options().find(input => input.dataset.kit === current.searchParams.get('plan')) || options()[0];
+    if (!option) return;
+    option.checked = true;
+    const name = document.querySelector('[data-kit-name]');
+    if (name) name.textContent = document.getElementById('name-'+option.dataset.kit).textContent;
+    const signup = document.querySelector('[data-notify-link]');
+    if (signup) {
+      const target = new URL(signup.href);
+      target.searchParams.set('kit', option.dataset.kit);
+      target.searchParams.set('from', source);
+      signup.href = target.href;
+    }
+    if (changed || current.searchParams.has('plan') || current.searchParams.has('variant')) {
+      current.searchParams.set('variant',option.value);
+      current.searchParams.delete('plan');
+      history.replaceState(history.state,'',current);
+    }
+    if (changed) emit('kit_select',source,option);
+  }
+  renderSelection();
+  emit('kit_view',source,selected());
+  document.addEventListener('change', e => {
+    if (e.target.matches('[name="sirius-kit"]')) renderSelection(e.target);
+  });
+  addEventListener('popstate', () => renderSelection());
+  document.addEventListener('shopify:section:load',()=>renderSelection());
+  document.addEventListener('shopify:block:select',e=>{
+    const row=e.target.closest('.hb-questions details');
+    if (row) row.open=true;
+  });
+  // Keep native details usable without scripts. Reserve one answer's height so
+  // the page end stays put. Additional answers can still grow the column.
+  const slides = new WeakMap();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function sizeQuestions() {
+    const list = document.querySelector('.hb-questions');
+    if (!list) return;
+    const headings = list.querySelectorAll('summary');
+    const closed = [...headings].reduce((sum, el) => sum + el.getBoundingClientRect().height +
+      parseFloat(getComputedStyle(el.parentElement).borderTopWidth), 0);
+    const measure = document.createElement('div');
+    measure.style.cssText = 'position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none';
+    measure.setAttribute('aria-hidden', 'true');
+    list.querySelectorAll('details > .hb-answer').forEach(el => measure.append(el.cloneNode(true)));
+    list.append(measure);
+    const space = Math.max(0, ...Array.from(measure.children, el => el.getBoundingClientRect().height));
+    measure.remove();
+    list.style.minBlockSize = Math.ceil(closed + space + 1) + 'px';
+  }
+  function showAnswer(row, opening) {
+    const answer = row.querySelector('.hb-answer');
+    if (!answer) return;
+    const from = row.open ? answer.getBoundingClientRect().height : 0;
+    const prior = slides.get(row);
+    if (prior) {
+      prior.onfinish = null;
+      prior.cancel();
+      slides.delete(row);
+    }
+    row.removeAttribute('data-closing');
+    if (reduce.matches || !answer.animate || document.documentElement.dataset.reduce === 'true') {
+      row.open = opening;
+      return;
+    }
+    row.open = true;
+    row.toggleAttribute('data-closing', !opening);
+    const to = opening ? answer.getBoundingClientRect().height : 0;
+    const slide = answer.animate([{height: from + 'px'}, {height: to + 'px'}], {
+      duration: opening ? 360 : 290, easing: 'cubic-bezier(.22,.7,.23,1)'
+    });
+    slides.set(row, slide);
+    slide.onfinish = () => {
+      row.open = opening;
+      row.removeAttribute('data-closing');
+      slides.delete(row);
+    };
+  }
+  document.addEventListener('click', event => {
+    const summary = event.target.closest('.hb-questions summary');
+    if (!summary || event.defaultPrevented) return;
+    event.preventDefault();
+    const row = summary.parentElement;
+    showAnswer(row, !row.open || row.hasAttribute('data-closing'));
+  });
+  sizeQuestions();
+  document.fonts?.ready.then(sizeQuestions);
+  let sizeFrame;
+  function scheduleSize() {
+    cancelAnimationFrame(sizeFrame);
+    sizeFrame = requestAnimationFrame(sizeQuestions);
+  }
+  window.addEventListener('resize', scheduleSize);
+  window.addEventListener('v7:language', scheduleSize);
+  document.addEventListener('shopify:section:load', scheduleSize);
+  function openAnchor() {
+    const key=location.hash.slice(1);
+    const old = {'deposit-rules':'reserve-faq','deposit-accessories':'v7-kits','voucher':'reserve-faq','reserve':'overview'};
+    const id=Object.hasOwn(old,key) ? old[key] : key.replace(/^deposit-/,'sirius-');
+    const node=document.getElementById(id);
+    if (node?.matches('.hb-questions details')) node.open=true;
+    if (node && (key!==id || id==='reserve-faq' || node.open)) node.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  addEventListener('hashchange',openAnchor);
+  addEventListener('load',openAnchor,{once:true});
+  openAnchor();
+
+  function connectEstimator() {
+    const box=document.querySelector('[data-estimate]');
+    if (!box || !box.hidden) return;
+    const region=box.querySelector('select');
+    const input=box.querySelector('input');
+    const result=box.querySelector('output');
+    function estimate() {
+      const t=(en,zh)=>document.documentElement.lang.startsWith('zh') ? zh : en;
+      const us=region.value==='us';
+      box.querySelector('[data-us-amount]').hidden=!us;
+      if (!us) {
+        result.textContent=region.value==='other'
+          ? t('Ships from Shenzhen, China. Ask for a destination-specific quote and transit estimate.', '中国深圳发货，请按目的地核实运费和时效。')
+          : region.value==='unavailable' ? t('No service or shipping quote for this address.', '该地址不在配送范围内，无法报价。')
+          : t('Confirm the country and postal code with support before estimating shipping.', '请先联系客服核实国家和邮编。');
+        return;
+      }
+      const raw=input.value.trim();
+      if (!/^(?:\d{1,8}|\d{1,3}(?:,\d{3}){1,2})(?:\.\d{1,2})?$/.test(raw)) {
+        result.textContent=t('Enter an amount excluding shipping, with up to two decimal places.', '请输入不含运费的金额，最多两位小数。');
+        return;
+      }
+      const [dollars, cents='']=raw.replaceAll(',','').split('.');
+      const amount=Number(dollars)*100 + Number(cents.padEnd(2,'0'));
+      const fee=amount>100000 ? 0 : 6000;
+      const format=n=>new Intl.NumberFormat('en-US',{style:'currency', currency:'USD'}).format(n/100);
+      result.textContent=t('Estimated shipping '+format(fee)+' · Total '+format(amount+fee),
+        '预计运费 '+format(fee)+' · 合计 '+format(amount+fee));
+    }
+    box.hidden=false;
+    box.addEventListener('input',estimate);
+    window.addEventListener('v7:language',estimate);
+    estimate();
+  }
+
+  // A link click is never a registration. Only a first, confirmed receipt qualifies.
+  document.addEventListener('submit', async event => {
+    const form=event.target;
+    if (!form.matches('[data-notify]')) return;
+    event.preventDefault();
+    const button=form.querySelector('button');
+    if (button.disabled || !form.reportValidity()) return;
+    const option=selected();
+    const status=form.querySelector('[role=status]');
+    button.disabled=true;
+    status.textContent='Checking…';
+    try {
+      const response=await fetch(form.action,{
+        method:'POST', headers:{'Content-Type':'application/json'}, mode:'same-origin',
+        signal:AbortSignal.timeout(10000),
+        body: JSON.stringify({email:form.elements.email.value,consent:form.elements.consent.checked,kit:option.dataset.kit,source})
+      });
+      const result=await response.json();
+      if (response.status===201 && result.status==='recorded') {
+        status.textContent='Saved in the local test inbox. No email was sent.';
+        emit('notification_signup',source,option);
+      } else if (response.status===200 && result.status==='duplicate') {
+        status.textContent='Already recorded in this local test. No email was sent.';
+      } else throw new Error('No confirmed receipt');
+    } catch {
+      status.textContent='No confirmation received. Check your test address and try again.';
+    } finally { button.disabled=false; }
+  });
+})();

@@ -1,8 +1,67 @@
 (() => {
+  const root = document.documentElement;
+  document.addEventListener('pointerdown', () => root.setAttribute('data-hb-pointer', ''), true);
+  document.addEventListener('keydown', () => root.removeAttribute('data-hb-pointer'), true);
+
   const desktopMenus = '[data-hb-support-menu], [data-hb-cocreate-menu]';
   const compactMenus = '.hb-support-compact, .hb-cocreate-menu--compact';
 
+  // The kit page already switches to its own chapter bar. This behavior belongs
+  // to the home and Sirius reading experience, including their compact menus.
+  function followReading(header) {
+    const view = document.documentElement.dataset.hbView;
+    if (view !== 'home' && view !== 'sirius') return;
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const idleDelay = 780;
+    const topZone = 72;
+    let high = 0;
+    let low = 0;
+    let timer;
+    const position = () => Math.max(0, window.scrollY);
+
+    function reveal() {
+      clearTimeout(timer);
+      low = high = position();
+      header.removeAttribute('data-nav-away');
+    }
+
+    function scroll() {
+      const y = position();
+      if (y <= topZone || header.inert || document.documentElement.dataset.reduce === 'true' ||
+          header.querySelector('[aria-expanded="true"], #mobile-links:not([hidden]), :focus-visible')) {
+        reveal();
+        return;
+      }
+      // Accumulate trackpad movement and ignore small direction changes.
+      low = Math.min(low, y);
+      high = Math.max(high, y);
+      if (header.hasAttribute('data-nav-away')) {
+        if (high - y >= 5) return reveal();
+      } else {
+        if (y - low < 16) return;
+        high = y;
+        header.setAttribute('data-nav-away', '');
+      }
+      clearTimeout(timer);
+      timer = setTimeout(reveal, idleDelay);
+    }
+
+    function reset() {
+      reveal();
+      window.removeEventListener('scroll', scroll);
+      if (!reduced.matches) window.addEventListener('scroll', scroll, {passive: true});
+    }
+
+    header.addEventListener('focusin', reveal);
+    window.addEventListener('pageshow', reveal);
+    window.addEventListener('resize', reveal);
+    reduced.addEventListener('change', reset);
+    reset();
+  }
+
   for (const header of document.querySelectorAll('.fusion-header')) {
+    followReading(header);
     const menus = Array.from(header.querySelectorAll(desktopMenus), menu => ({
       menu,
       trigger: menu.querySelector('button'),

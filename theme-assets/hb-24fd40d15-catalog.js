@@ -1,5 +1,5 @@
 // Confirmed product facts. Amounts and transaction terms remain unpublished.
-export const product={name:'Sirius',category:'AI companion robot',price:null,deposit:null,credit:null,shipping:null,warrantyYears:1,checkoutOpen:false,support:'support@hengbot.com'};
+export const product={name:'Sirius',category:'AI companion robot',price:null,shipping:null,warrantyYears:1,checkoutOpen:false,support:'support@hengbot.com'};
 export const audiences=[
  {label:'Home companionship',image:globalThis.HBSiriusDraft.asset("/assets/home-scenarios/home-20261021.webp"),alt:'Sirius and a woman sharing a quiet moment in a sunlit living room'},
  {label:'Play & creation',image:globalThis.HBSiriusDraft.asset("/assets/home-scenarios/creation-20261021.webp"),alt:'A photographer filming Sirius at a studio worktable'},
@@ -28,7 +28,7 @@ export const features=[
  {id:'compose',short:'Create',title:'Your own kind of hello.',benefit:'A little idea, brought to life.',copy:'Combine actions, expressions and voice using official tools.',items:['Simple action composition','Expressions & voice','Official creative tools'],note:'This does not imply access to all code. Official composition remains covered by warranty; other self-edited motions have separate coverage limits.',image:globalThis.HBSiriusDraft.asset("/assets/annotations/life-creator.webp"),label:'Generated lifestyle illustration'}
 ];
 export const returnConditions=[
- 'Request a return within 30 days of delivery. The robot must be new, unused and fully functional.',
+ 'The robot must be new, unopened, unactivated, unused and fully functional.',
  'Keep all original packaging, accessories, manuals, charging equipment, cables, tools, gifts and promotional items.',
  'The serial number must match the original order. Provide proof of purchase, such as the order number or receipt.',
  'No unauthorized disassembly, repair, modification, rooting, jailbreaking, or firmware/software changes.',
@@ -40,10 +40,7 @@ export const faqs=[
  ['Is AI included?','AI functions are currently free to use. This is not a lifetime free-service promise. Any future change follows the published service terms.'],
  ['What is available now?','Explore memory, habits and diaries. Memories are local and can be reviewed or deleted in the App. Voice identification is not enabled. Choose a compatible role, mode and online service; records shown on this page are examples.'],
  ['Does composing actions affect my warranty?','Using official customization tools, user-created content or third party repair does not automatically void the entire warranty. Coverage depends on the component and whether the claimed damage was caused by an excluded action. See the Limited Warranty for coverage periods and service steps.'],
- ['When will Sirius ship to my region?','See the deposit page for current package prices and credit terms. Shipping regions, taxes, charges and dates follow official announcements. Selecting a region records interest only; it does not confirm delivery or reserve stock.'],
+ ['When will Sirius ship to my region?','Sirius pre-orders aren’t open yet. Eligible U.S. orders ship from our U.S. warehouse. Only in-stock items have an estimated 2–7 days in transit after U.S. dispatch, excluding processing and pre-order waits. Other supported countries ship from Shenzhen, China. Check your country and postal code for eligibility, rates, taxes and timing.'],
  ['How can I get support?','Email support@hengbot.com. Include the order number, serial number, a description of the issue and relevant photos or video. Processing, fees and outcomes depend on verification. No response deadline is promised here.']
-];
-export const depositRules=[
- ['Deposit amount','To be announced','What is paid first.'],['Credit & eligible versions','To be announced','Discount, package scope and combining offers.'],['Sale & redemption windows','To be announced','Dates, time zone and validity.'],['Refunds & unused vouchers','To be announced','Separate from product return eligibility.'],['Regions, taxes & shipping','To be announced','Delivery and any additional charges.']
 ];
 export const sceneById=id=>scenarios.find(s=>s.id===id)||scenarios[0];

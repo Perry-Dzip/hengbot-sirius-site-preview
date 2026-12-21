@@ -12,8 +12,8 @@ if (home.dataset.page === 'home' && header) {
 
   function sync() {
     frame = 0;
-    // Sample the lower edge of the fixed bar, where the next surface appears.
-    const sampleY = header.getBoundingClientRect().bottom;
+    // Sample the resting edge, even while the bar is sliding offscreen.
+    const sampleY = header.offsetHeight;
     const insideDarkRegion = darkRegions.some(element => {
       const { top, bottom } = element.getBoundingClientRect();
       return top <= sampleY && bottom > sampleY;

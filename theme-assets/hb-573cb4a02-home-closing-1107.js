@@ -1,7 +1,6 @@
 import { initFAQDrawers } from "./hb-2655453d4-faq-drawers.js";
 import { mountHomeSection } from "./hb-home-editor.js";
 
-/* This form stores no address and sends no requests. */
 mountHomeSection('.home-closing-sequence', (closing, scope) => {
   const signup = closing.querySelector('#home-signup');
   const transition = closing.querySelector('.home-closing-transition');
@@ -10,16 +9,6 @@ mountHomeSection('.home-closing-sequence', (closing, scope) => {
     const answer = event.target.closest('details');
     if (answer && closing.contains(answer)) answer.dispatchEvent(new Event('hb:faq:open'));
   });
-  scope.on(signup.querySelector('form'), 'submit', event => {
-    event.preventDefault();
-    const input = signup.querySelector('input');
-    if (!input.reportValidity()) return;
-    signup.querySelector('#home-signup-status').textContent = 'Preview only. Your email has not been sent.';
-  });
-  scope.on(signup.querySelector('input'), 'input', () => {
-    signup.querySelector('#home-signup-status').textContent = '';
-  });
-
   // All visual fields stop when outside the viewport or motion is reduced.
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');

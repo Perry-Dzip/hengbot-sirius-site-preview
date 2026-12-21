@@ -1,0 +1,145 @@
+/* Keep the original part callout node. The rig projects its leader onto the
+   closest edge of this node as the visitor changes the selected joint. */
+html[data-style] body #joints .part-guidance{
+  left:auto;bottom:auto;right:10%;top:max(205px,26svh);
+  width:clamp(182px,14vw,234px);max-width:none;
+  gap:7px;padding:18px 21px;font-size:14px;line-height:1.42;
+}
+html[data-style] body #joints .part-guidance strong{font-size:23px;line-height:1.15}
+html[data-style] body #stage{transform-origin:43% 53%}
+html[data-style] body[data-active-scene="dev-joints"] #stage{scale:1.105}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-style]:not([data-reduce="true"]) body #stage{transition:scale .46s cubic-bezier(.22,.72,.26,1), translate .46s cubic-bezier(.22,.72,.26,1)}
+}
+@media (min-width:860px) and (max-height:789px) {
+  html[data-style] body #joints .part-guidance{top:26svh;right:7%;padding:14px 16px}
+  html[data-style] body #joints .copy{top:125px}
+}
+@media (max-width:859px) {
+  html[data-style] body #joints .part-guidance {
+    right:5%;top:25svh;width:clamp(106px,28vw,165px);
+    padding:10px 12px;gap:4px;font-size:11px;
+  }
+  html[data-style] body #joints .part-guidance strong{font-size:17px}
+  html[data-style] body #stage{transform-origin:50% 37%}
+  html[data-style] body[data-active-scene="dev-joints"] #stage{scale:1.08;translate:0 4.6svh}
+}
+html[data-style] body #box .box-content img{height:auto;aspect-ratio:auto;object-fit:contain}
+
+@media(max-width:859px) and (max-height:779px) {
+  html[data-style] body #joints .copy .body{display:none}
+  html[data-style] body #joints .copy .headline{font-size:clamp(22px,6.7vw,29px)}
+  html[data-style] body #joints .part-guidance{top:max(165px,23svh);padding:8px 10px;right:3%;font-size:10px;width:104px}
+  html[data-style] body #joints .part-guidance strong{font-size:15px}
+  html[data-style] body #joints .joints{max-height:min(215px,29svh);bottom:62px}
+  html[data-style] body[data-active-scene="dev-joints"] #stage{scale:1.055;translate:-3vw 4.6svh}
+}
+@media(max-width:480px) {
+  /* Leave space for the muzzle when the camera turns to show the legs. */
+  html[data-style] body #joints:has([data-part="Leg"][aria-pressed="true"]) .copy .body{display:none}
+  html[data-style] body #joints:has([data-part="Leg"][aria-pressed="true"]) .part-guidance{
+    top:max(165px,20svh);right:2.75%;width:clamp(85px,24vw,103px);
+    padding:6px 8px;gap:2px;font-size:10px;
+  }
+  html[data-style] body #joints:has([data-part="Leg"][aria-pressed="true"]) .part-guidance strong{font-size:15px}
+}
+
+@media (max-width:480px) and (max-height:779px){
+  html[data-style] body #joints:has([data-part="Leg"][aria-pressed="true"]) .copy{
+    left:4%;right:34%;top:133px;
+  }
+  html[data-style] body #joints:has([data-part="Leg"][aria-pressed="true"]) .copy .headline{font-size:min(6vw,23px)}
+  html[data-style] body #joints:has([data-part="Leg"][aria-pressed="true"]) .part-guidance{
+    top:125px;width:29%;padding:6px 7px;
+  }
+  html[data-style] body #joints .joints:not(.hb-trying){
+    padding-block:8px;gap:3px;max-height:min(215px,30svh);
+  }
+  html[data-style] body #joints .joints__group{gap:0}
+  html[data-style] body #joints .joints__group .slider{min-height:26px}
+  html[data-style] body #joints .timeline{flex:none;margin-top:0;padding-top:0;gap:3px}
+  html[data-style] body #joints .timeline .btn-row{margin-top:0!important}
+  html[data-style] body #joints .timeline__track{flex:none;margin:0;min-height:21px}
+  html[data-style] body #joints .timeline__track:not(:has(li:not(.timeline__empty))){display:none}
+  html[data-style] body #joints .annotation-timeline-help{margin:0}
+  html[data-style] body #joints .timeline:has(li:not(.timeline__empty)) .annotation-timeline-help{display:none}
+}
+
+
+/* The shared WebGL canvas stays visible behind the pinned head shot. */
+html[data-style] body #chip .scene__sticky {
+  padding: 0; background: transparent; pointer-events: none;
+}
+.hb-ai-stage {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 65svh 6vw 0;
+  color: var(--design-ink); text-align: center;
+}
+.hb-ai-stage::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(transparent 44%, var(--design-bg) 68%);
+  opacity: var(--chip-light, 0);
+}
+html[data-style] body #chip #sirius-ai-title,
+html[data-style] body #chip .hb-ai-example {
+  position: relative; margin: 0; padding: 0;
+  translate: 0 var(--chip-rise, 0px);
+}
+html[data-style] body #chip #sirius-ai-title {
+  max-width: none; color: inherit; line-height: 1.03;
+  font: 500 min(6.2vw, 9svh)/1.04 var(--design-display);
+  letter-spacing: -.052em;
+}
+#sirius-ai-title span { display: inline-block; opacity: var(--chip-first, 0) }
+#sirius-ai-title span + span { opacity: var(--chip-second, 0) }
+html[data-style] body #chip .hb-ai-example {
+  margin-top: clamp(14px, 2.6svh, 32px);
+  max-width: 46ch; color: var(--design-muted); font-size: clamp(16px,1.35vw,22px);
+  line-height: 1.46; text-wrap: balance;
+  opacity: var(--chip-note, 0);
+}
+@media (max-width: 859px) and (orientation:portrait) {
+  .hb-ai-stage { padding-top: 63svh; }
+  html[data-style] body #chip #sirius-ai-title { font-size: min(11vw,6.7svh); }
+  #sirius-ai-title span { display: block }
+  html[data-style] body #chip .hb-ai-example { font-size: clamp(14px,2.5vw,18px); max-width: 34ch }
+}
+@media (max-height: 540px) {
+  .hb-ai-stage { padding-top: 64svh; }
+  html[data-style] body #chip .hb-ai-example { margin-top: 10px; max-width: 70ch; font-size: 13px }
+}
+html.no-webgl #chip { --chip-light: 1; --chip-first: 1; --chip-second: 1; --chip-note: 1; }
+
+
+/* Only animate copy. The camera, touch targets and model remain in place. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-style]:not([data-reduce=true]) body :is(.hb-sticky-text,.hb-flow-text) {
+    opacity: var(--read-opacity, 1);
+  }
+  html[data-style]:not([data-reduce=true]) body :is(.hb-sticky-text :is(.headline,.display,.body,.lede,.structure-fact),.hb-flow-text) {
+    translate: 0 var(--read-lift, 0px);
+  }
+}
+html[data-style] body #stage {
+  --clear-top: var(--header-h, 84px);
+}
+html[data-style] body[data-active-scene="chip"] #stage {
+  mask-image: linear-gradient(transparent var(--clear-top),#000 calc(var(--clear-top) + 11svh));
+}
+@media (max-width: 859px) {
+  html[data-style] body #stage { --clear-top: min(16svh, 123px) }
+}
+
+
+/* A faded layer must not steal clicks intended for the visible chapter. */
+[data-copy-gone]:not(:focus-within), [data-copy-gone]:not(:focus-within) * {
+  pointer-events: none !important;
+}
+@media (max-width: 859px) {
+  html[data-style] body #top .flow-section {
+    padding-top: max(164px, 18svh);
+  }
+}
+html.no-webgl #top .flow-section .wrap { opacity: 1; transform: none }
+

@@ -119,7 +119,7 @@
         full.append(...cta.childNodes);
         const short = document.createElement('span');
         short.className = 'header-cta-short';
-        short.textContent = 'Reserve';
+        short.textContent = 'Pre-Order';
         short.setAttribute('aria-hidden', 'true');
         cta.append(full, short);
       }
@@ -131,7 +131,7 @@
       }
       if(mobile&&!mobile.querySelector('[data-mobile-explore]')&&explore){
         const mobileExplore=explore.cloneNode(true);mobileExplore.className='mobile-explore';mobileExplore.dataset.mobileExplore='';
-        mobile.insertBefore(mobileExplore,mobile.querySelector('a[href*=reserve]'));
+        mobile.insertBefore(mobileExplore,mobile.querySelector('a[href*=pre-order]'));
       }
       const preferences = document.createElement('div');
       preferences.className = 'header-mobile-preferences';

@@ -1,7 +1,5 @@
 import "./hb-bc44a1a92-reserve-v7-commerce.js";
 import { bindDragX, clamp, createSpring, reducedMotion, rubberBand } from "./hb-b665df3ac-spring-motion.js";
-import {commerceConfig,kitTotals} from "./hb-e947cba40-reserve-v7-config.js";
-const money=new Intl.NumberFormat('en-US',{style:'currency',currency:commerceConfig.currency,maximumFractionDigits:0}).format;
 function mountGallery(gallery, controller) {
   const slides=[...gallery.querySelectorAll('[data-gallery-slide]')];
   const thumbs=[...gallery.querySelectorAll('[data-gallery-index]')];
@@ -81,56 +79,6 @@ function mountGallery(gallery, controller) {
     document.addEventListener('shopify:block:select', onBlockSelect, { signal });
     signal.addEventListener('abort', gallerySpring.stop, { once: true });
 }
-function updateShop(){
- const selection=window.ReserveV7Commerce?.getSelection();if(!selection)return;
- const zh=document.documentElement.lang.startsWith('zh');
- const text=(selector,en,cn)=>{const el=document.querySelector(selector);if(el)el.textContent=zh?cn:en};
- const direct=selection.mode==='direct_purchase';
- const quantity=selection.quantity;
- const quantityGroup=document.querySelector('.reserve-shop-quantity');
- if(!quantityGroup)return;
- quantityGroup.hidden=!direct;
- quantityGroup.setAttribute('aria-label',zh?'数量':'Quantity');
- quantityGroup.querySelector('[data-shop-count]').value=quantity;
- for(const button of quantityGroup.querySelectorAll('[data-shop-step]')){
-  const decrease=button.dataset.shopStep==='-1';
-  button.disabled=decrease?quantity<=1:quantity>=9;
-  button.setAttribute('aria-label',decrease?(zh?'减少数量':'Decrease quantity'):(zh?'增加数量':'Increase quantity'));
- }
- document.querySelectorAll('[data-shop-kit]').forEach(button=>{
-  const kit=kitTotals(button.dataset.shopKit);
-  const on=kit.kit.id===selection.kit.id;
-  button.classList.toggle('is-selected',on);
-  button.setAttribute('aria-pressed',String(on));
-  const original=button.querySelector('[data-shop-kit-original]');
-  original.hidden=direct;
-  original.textContent=money(kit.kit.price);
-  button.querySelector('[data-shop-kit-price]').textContent=money(direct?kit.kit.price:kit.later);
- });
- document.querySelector('.reserve-shop-ticket').classList.toggle('is-direct',direct);
- document.querySelector('[data-shop-credit-stub]').hidden=direct;
- if(direct){
-  text('#hero-title','Sirius robot order','Sirius 整机订单');
-  text('[data-shop-price]',money(selection.directTotal),money(selection.directTotal));
-  text('[data-shop-price-label]','Robot reference total','整机参考合计');
-  text('#reserve-shop-kits-label','Kit reference prices','套装参考价');
-  text('[data-shop-buy-label]','Preview robot order','预览整机订单');
- }else{
-  text('[data-shop-price]',money(selection.today),money(selection.today));
-  text('[data-shop-credit]',money(selection.credit),money(selection.credit));
- }
-}
-document.addEventListener('click', event => {
- const button=event.target.closest('[data-shop-kit],[data-shop-step]');
- if(!button)return;
- const commerce=window.ReserveV7Commerce;
- if(button.dataset.shopKit)commerce?.selectKit(button.dataset.shopKit);
- else if(commerce)commerce.setQuantity(commerce.getSelection().quantity+Number(button.dataset.shopStep));
-});
-window.addEventListener('v7:selection',updateShop);
-window.addEventListener('v7:language',updateShop);
-updateShop();
-
 function mountDetail(host, controller) {
  const { signal }=controller;
  const controls=host.closest('#v7-design');
@@ -193,7 +141,7 @@ function mountParts(root){
 mountParts(document);
 document.addEventListener('shopify:section:load',event=>{
  mountParts(event.target);
- updateShop();
+
 });
 document.addEventListener('shopify:section:unload',event=>{
  forParts(event.target,element=>{

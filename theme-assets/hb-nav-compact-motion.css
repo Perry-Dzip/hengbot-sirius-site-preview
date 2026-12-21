@@ -37,3 +37,69 @@ html[data-reduce="true"] :is(.hb-support-compact, .hb-cocreate-menu--compact) > 
     transition: none;
   }
 }
+
+/* Bring the bar back without moving the chapter, canvas or document below it. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-hb-view="sirius"]:not([data-reduce="true"]) .fusion-header,
+  html[data-hb-view="home"]:not([data-reduce="true"]) body[data-page="home"]:not(:has(#stage)) .fusion-header {
+    transition: translate 300ms cubic-bezier(.22, .72, .25, 1),
+      background-color .32s ease, border-color .32s ease, color .32s ease;
+  }
+  html:not([data-reduce="true"]) .fusion-header[data-nav-away] {
+    translate: 0 calc(-100% - 24px);
+    pointer-events: none;
+  }
+  html .fusion-header:focus-within:has(:focus-visible) {
+    translate: none;
+    transition-duration: 0s !important;
+  }
+}
+
+/* Shared navigation and focus treatment, including the chapter menu. */
+:root { --hb-nav-red: #ef1733; }
+html[data-style] body .fusion-header .header-controls .appearance-control {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+html[data-style] body .fusion-header .header-controls [data-theme-toggle] {
+  display: inline-flex;
+  width: 44px;
+  min-height: 44px;
+  height: 44px;
+}
+html[data-style] body :is(.fusion-header, .v7-main-menu-links, .v7-chapter-links) {
+  --support-accent: var(--hb-nav-red);
+  --cocreate-accent: var(--hb-nav-red);
+}
+html[data-style] body :is(.site-nav, #mobile-links, .v7-main-menu-links, .v7-chapter-links)
+  :is(a, .hb-support-trigger, .hb-cocreate-trigger, summary):is(:hover, :active, :focus-visible, [aria-expanded="true"], [aria-current]),
+html[data-style] body :is(.fusion-header, .v7-main-menu-links) details[open] > summary,
+html[data-style] body :is(.fusion-header, .v7-main-menu-links)
+  :is(.hb-support-menu, .hb-support-compact, .hb-cocreate-menu):has(a[aria-current="page"]) > :is(button, summary) {
+  color: var(--hb-nav-red) !important;
+}
+
+/* A pointer click should not leave a keyboard ring on a programmatically
+   focused element. Keep text fields, selected options and errors distinct. */
+html { -webkit-tap-highlight-color: transparent; }
+html[data-hb-pointer] :focus,
+html[data-hb-pointer] .hb-choice:has(input:focus),
+html :focus:not(:focus-visible) { outline: none !important; }
+html[data-style] body :is(.fusion-header, .v7-main-menu-panel, .v7-chapter-nav)
+  :is(a, button, summary):focus { outline: none !important; }
+html[data-style]:not([data-hb-pointer]) body :is(.site-nav, #mobile-links, .v7-main-menu-links, .v7-chapter-links)
+  :is(a, button, summary):focus-visible {
+  text-decoration: underline 2px currentColor !important;
+  text-underline-offset: .35em;
+}
+html[data-style]:not([data-hb-pointer]) body :is(.fusion-header, .v7-main-menu-panel, .v7-chapter-nav)
+  :is(.brand, .mobile-menu, [data-theme-toggle], .v7-main-menu-toggle):focus-visible {
+  box-shadow: 0 3px var(--hb-nav-red) !important;
+}
+@media (forced-colors: active) {
+  html[data-style]:not([data-hb-pointer]) body :is(.fusion-header, .v7-main-menu-panel, .v7-chapter-nav)
+    :is(a, button, summary):focus-visible { outline: 2px solid Highlight !important; }
+}
+
+html[data-style] body .fusion-header #mobile-links > a { text-transform: uppercase; }

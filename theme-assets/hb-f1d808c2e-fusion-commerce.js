@@ -57,7 +57,7 @@
     const selectors = [
       '.home-companion > *', '.funding-copy', '.global-proof > h2', '.proof-grid > a',
       '.service-section > h2', '.service-grid > a', '.reserve-heading', '.reason-grid > article',
-      '.voucher-total', '.reserve-box-layout', '.voucher-how li', '.legal-document > h2'
+      '.legal-document > h2'
     ].join(',');
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {

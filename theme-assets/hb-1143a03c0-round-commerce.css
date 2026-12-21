@@ -120,3 +120,9 @@ html[data-style] body[data-page=home] .global-proof .proof-grid .event-name{disp
  html[data-style] body[data-page=home] .global-proof .proof-grid .proof-red-dot{width:58px;height:58px}
  html[data-style] body[data-page=home] .global-proof .proof-grid .event-name{height:58px;font-size:52px}
 }
+@media(max-width:425px){
+ html[data-style] body[data-page=home] .global-proof .proof-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5vw}
+ html[data-style] body[data-page=home] .global-proof .proof-grid>a{padding-inline:1.5vw;align-content:start}
+ html[data-style] body[data-page=home] .global-proof .proof-grid .event-name{font-size:11vw}
+ html[data-style] body[data-page=home] .global-proof .proof-grid .proof-red-dot{width:12vw;height:12vw}
+}
