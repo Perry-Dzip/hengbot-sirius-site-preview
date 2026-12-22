@@ -83,13 +83,11 @@ html[data-appearance="light"] .v7-control-modes {
   width: max-content;
   padding-inline: var(--v7-margin);
 }
-.v7-control-card { width: clamp(315px, 32vw, 544px); scroll-snap-align: start; }
-.v7-control-card > p {
-  margin: 18px 1px 0;
-  max-width: 43ch;
-  color: var(--control-muted);
-  font-size: clamp(15px, 1.24vw, 18px);
-  line-height: 1.5;
+/* The rail changes column count independently of the viewport. */
+.v7-control-card {
+  width: clamp(315px, 32vw, 544px);
+  scroll-snap-align: start;
+  container-type: inline-size;
 }
 
 .v7-control-art {
@@ -105,9 +103,9 @@ html[data-appearance="light"] .v7-control-modes {
 .v7-control-art h3 {
   position: absolute;
   z-index: 1;
-  top: clamp(16px, 2.1vw, 31px);
-  left: clamp(17px, 2.4vw, 36px);
-  font-size: clamp(20px, 2.1vw, 33px);
+  top: clamp(16px, 7cqw, 31px);
+  left: clamp(17px, 8cqw, 36px);
+  font-size: clamp(20px, 8.35cqw, 33px);
   line-height: 1.08;
   letter-spacing: -.034em;
 }
@@ -139,10 +137,10 @@ html[data-appearance="light"] .v7-control-modes {
 .v7-control-bubbles {
   display: flex;
   flex-direction: column;
-  gap: clamp(11px, 1.4vw, 24px);
+  gap: clamp(10px, 3.6cqw, 24px);
   width: 83%;
-  margin-top: clamp(33px, 4.5vw, 72px);
-  font-size: clamp(14px, 1.45vw, 22px);
+  margin-top: clamp(33px, 15cqw, 72px);
+  font-size: clamp(14px, 5.15cqw, 22px);
   line-height: 1.2;
 }
 .v7-control-bubbles span {
@@ -185,7 +183,8 @@ html[data-appearance="light"] .v7-control-modes {
 
 .v7-app-device {
   position: relative;
-  container-type: inline-size;
+  display: block;
+  cursor: zoom-in;
   width: 100%;
   padding: 4px;
   border: 1px solid #65666e;
@@ -198,101 +197,54 @@ html[data-appearance="light"] .v7-control-modes {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 1.97;
+  display: block;
+  aspect-ratio: 2656 / 1220;
   border-radius: clamp(11px, 1.4vw, 20px);
   background: #0b0c0f;
 }
 
-.v7-app-scene {
-  position: absolute;
-  inset: 0 11%;
-  width: 78%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.v7-app-scene--kitchen,
-.v7-app-select-kitchen:checked ~ .v7-app-device .v7-app-scene--room { display: none; }
-.v7-app-select-kitchen:checked ~ .v7-app-device .v7-app-scene--kitchen { display: block; }
-
-.v7-app-hud {
+/* The app UI and the camera view share the landscape screen's coordinate system. */
+.v7-app-screen > img {
   position: absolute;
   inset: 0;
-  font-size: clamp(8px, 2.9cqw, 13px);
-  line-height: 1;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
-
-.v7-app-status {
-  position: absolute;
-  inset: 6% 5% auto;
-  display: flex;
-  justify-content: space-between;
-  padding: .6em .75em;
-  border-radius: .65em;
-  background: #101216de;
-  font-weight: 550;
+.v7-app-screen .v7-app-scene {
+  left: 22.2%;
+  width: 61.25%;
+  object-fit: cover;
 }
+.v7-app-scene--kitchen,
+.v7-app-select-kitchen:checked ~ :is(.v7-app-device, .v7-app-lightbox) .v7-app-scene--room { display: none; }
+.v7-app-select-kitchen:checked ~ :is(.v7-app-device, .v7-app-lightbox) .v7-app-scene--kitchen { display: block; }
 
-.v7-app-status span:last-child { color: #fff; letter-spacing: .07em; }
-.v7-app-status span:last-child::before {
-  content: "";
-  display: inline-block;
-  width: .55em;
-  height: .55em;
-  margin-right: .5em;
-  border-radius: 50%;
-  background: #ff4a64;
+.v7-app-lightbox {
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 182dvh, 1328px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 2vw;
+  background: #090a0c;
+  color: white;
 }
-
-.v7-app-stick {
-  position: absolute;
-  display: grid;
-  gap: .35em;
-  justify-items: center;
-  width: 18%;
-  bottom: 9%;
-  text-shadow: 0 1px 4px #000;
-}
-
-.v7-app-stick--move { left: 3%; }
-.v7-app-stick--turn { right: 3%; }
-.v7-app-stick--head { top: 24%; bottom: auto; right: 7.5%; width: 9%; }
-.v7-app-stick i {
-  display: grid;
-  place-items: center;
+.v7-app-lightbox::backdrop { background: rgb(5 7 10 / .84); }
+.v7-app-dismiss {
+  display: block;
   width: 100%;
-  aspect-ratio: 1;
-  border: 1px solid #d6d8dc80;
-  border-radius: 50%;
-  background: radial-gradient(circle, #242529e8 53%, #85889280 54% 55%, #16171bdd 56%);
-  box-shadow: 0 4px 8px #0008;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-out;
 }
+.v7-app-dismiss:focus-visible { outline-offset: -4px; }
+html:has(.v7-app-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
-.v7-app-stick i::after {
-  content: "";
-  width: 42%;
-  aspect-ratio: 1;
-  border: 1px solid #f66f81;
-  border-radius: 50%;
-  background: radial-gradient(circle at 42% 34%, #e55067, #950c25 82%);
-  box-shadow: 0 0 6px #eb234966;
-}
-
-.v7-app-actions {
-  position: absolute;
-  inset: auto 22% 8%;
-  display: flex;
-  justify-content: center;
-  gap: .45em;
-}
-.v7-app-actions span {
-  padding: .55em .65em;
-  border: 1px solid #ffffff42;
-  border-radius: .55em;
-  background: #191a1fdf;
-}
-.v7-app-actions .v7-app-stop { background: #a91633; }
 .v7-app-caption { margin-top: 5px; font-size: clamp(12px, 1.1vw, 16px); color: #e4e5e8; }
 .v7-app-scene-picker { display: flex; gap: 6px; }
 .v7-app-scene-picker label {
@@ -326,5 +278,4 @@ html[data-appearance="light"] .v7-control-modes {
   .v7-control-arrows { gap: 5px; }
   .v7-control-arrows button { width: 42px; height: 42px; }
   .v7-control-card { width: min(78vw, 440px); }
-  .v7-control-card > p { margin-top: 12px; }
 }

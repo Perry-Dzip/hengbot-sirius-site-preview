@@ -20,8 +20,22 @@ function mount(scope) {
     }, { signal });
   }
 
+  const device = section.querySelector('.v7-app-device');
+  const preview = section.querySelector('.v7-app-lightbox');
+  const dismiss = preview?.querySelector('.v7-app-dismiss');
+  if (device && dismiss) {
+    device.addEventListener('click', () => {
+      // Reuse the current scene and overlay without moving the phone in the rail.
+      if (!dismiss.firstElementChild) dismiss.append(device.querySelector('.v7-app-screen').cloneNode(true));
+      preview.showModal();
+    }, { signal });
+    preview.addEventListener('click', () => preview.close(), { signal });
+  }
+
   function setLabels(lang) {
     const zh = lang.startsWith('zh');
+    device?.setAttribute('aria-label', zh ? '放大 App 预览' : 'Enlarge app preview');
+    dismiss?.setAttribute('aria-label', zh ? '关闭 App 预览' : 'Close app preview');
     rail.setAttribute('aria-label', zh ? '和 Sirius 玩的方式' : 'Ways to play');
     previous.setAttribute('aria-label', zh ? '上一种玩法' : 'Previous way to play');
     next.setAttribute('aria-label', zh ? '下一种玩法' : 'Next way to play');
