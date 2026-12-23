@@ -45,7 +45,7 @@ function kitInclusions(){
  const commonCells=kits.map(()=>boxStatus(true)).join('');
  const shared=commonBox.map(item=>[value(item),commonCells]);
  const extras=[
-  [t('Controller','控制手柄'),'controller'],
+  [t('Gamepad · black or white','手柄 · 黑色或白色'),'controller'],
   [t('Charging dock','充电仓'),'chargingDock'],
   [t('Extra battery × 1','额外电池 × 1'),'extraBattery'],
  ];

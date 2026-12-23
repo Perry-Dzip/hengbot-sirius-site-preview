@@ -110,6 +110,7 @@ html[data-appearance="light"] .v7-control-modes {
   letter-spacing: -.034em;
 }
 .v7-control-art--gamepad img {
+  object-position: center bottom;
   align-self: end;
   width: 100%;
   height: 85%;

@@ -21,40 +21,100 @@
   margin: auto;
 }
 
+/* Keep the heading in its own row. The scene below it is a transparent render,
+   so the same image can sit on either of the pre-order page's surfaces. */
 .v7-companion .reserve-feature {
+  --feature-pad: clamp(16px, 2vw, 34px);
+  --feature-panel: var(--reserve-panel, #eaedf2);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   min-width: 0;
   min-height: 0;
-  color: #f6f6f3;
-  background: #121416;
+  color: var(--reserve-text, #1e242d);
+  background: linear-gradient(165deg, var(--feature-panel) 42%, var(--reserve-tint, #e1e5eb));
   border-radius: 14px;
   transition: transform .45s var(--v7-ease), box-shadow .45s;
 }
 
-.v7-companion .reserve-feature::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #080a0de0, #080a0d82 22%, transparent 68%);
-  pointer-events: none;
+.v7-companion .reserve-feature-art {
+  position: relative;
+  grid-row: 2;
+  overflow: hidden;
+  margin-top: 6px;
 }
 
+.v7-companion .reserve-feature-render,
 .v7-companion .reserve-feature > img {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   transition: transform .65s var(--v7-ease);
 }
 
-.v7-companion .reserve-feature-copy {
+.v7-companion .reserve-feature img,
+.v7-companion .reserve-feature-render svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Optional editor images retain a full bleed crop behind a legible heading. */
+.v7-companion .reserve-feature > img {
+  object-fit: cover;
+  mask-image: linear-gradient(transparent 18%, #000 64%);
+}
+
+/* Match the portrait crop to the face overlay's xMidYMin slice at every width. */
+.v7-companion .feature-ai .reserve-feature-render { inset: 5% 0 0; }
+.v7-companion .feature-ai .reserve-feature-render img {
+  object-fit: cover;
+  object-position: center top;
+}
+@keyframes hb-feature-typing {
+  0%, 40%, 100% { opacity: 1; }
+  20% { opacity: .22; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce="true"]) .feature-ai .reserve-feature-render circle {
+    animation: hb-feature-typing 1.8s ease-in-out infinite;
+  }
+  html:not([data-reduce="true"]) .feature-ai .reserve-feature-render circle:nth-child(2) { animation-delay: .16s; }
+  html:not([data-reduce="true"]) .feature-ai .reserve-feature-render circle:nth-child(3) { animation-delay: .32s; }
+}
+.v7-companion .feature-autonomy .reserve-feature-render {
+  inset: 0 3% 4% 17%;
+}
+.v7-companion .feature-autonomy .reserve-feature-render::before {
+  content: "";
   position: absolute;
+  bottom: 14%;
+  left: 0;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, #ff8997, #de1536 40%, #8c051b 80%);
+  box-shadow: 3px 6px 6px -3px #0004;
+}
+.v7-companion .feature-bionic .reserve-feature-render { inset: -4% 0 -5%; }
+.v7-companion .feature-senses img { object-position: center bottom; }
+.v7-companion .feature-custom .reserve-feature-render {
+  inset: 0 auto auto -4%;
+  width: 150%;
+  aspect-ratio: 789 / 898;
+}
+.v7-companion .reserve-feature-render svg {
+  position: absolute;
+  inset: 0;
+}
+
+.v7-companion .reserve-feature-copy {
+  position: relative;
+  grid-row: 1;
   z-index: 1;
-  top: clamp(16px, 2vw, 34px);
-  inset-inline: clamp(16px, 2vw, 34px);
+  margin: var(--feature-pad) var(--feature-pad) 0;
 }
 
 .v7-companion .reserve-feature h3 {
@@ -63,14 +123,25 @@
 }
 
 .v7-companion .reserve-feature p {
-  max-width: 36ch;
+  position: absolute;
+  width: 100%;
   margin-top: 10px;
-  color: #e3e5e8;
+  color: var(--reserve-muted, #525c69);
   font-size: clamp(13px, 1.15vw, 17px);
   line-height: 1.45;
   opacity: 0;
   transform: translateY(-7px);
   transition: opacity .3s, transform .4s var(--v7-ease);
+}
+
+/* The veil follows the translated description, including wrapped translations. */
+.v7-companion .reserve-feature p::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10px calc(-1 * var(--feature-pad)) -48px;
+  background: linear-gradient(var(--feature-panel) calc(100% - 48px), transparent);
+  pointer-events: none;
 }
 
 .v7-companion .reserve-feature:is(:hover, :focus-visible) {
@@ -84,8 +155,9 @@
   outline-offset: 4px;
 }
 
+.v7-companion .reserve-feature:is(:hover, :focus-visible) .reserve-feature-render,
 .v7-companion .reserve-feature:is(:hover, :focus-visible) > img { transform: scale(1.035); }
-.v7-companion .reserve-feature:is(:hover, :focus-visible) p { opacity: 1; transform: none; }
+.v7-companion .reserve-feature:is(:hover, :focus) p { opacity: 1; transform: none; }
 .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(1) { grid-area: 1/1/7/5; }
 .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(2) { grid-area: 1/5/4/10; }
 .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(3) { grid-area: 4/5/7/10; }
@@ -190,11 +262,8 @@ html[data-theme=dev] .v7-companion { background: #171a1f; color: #f4f4f2; }
     gap: clamp(4px, 1vw, 10px);
   }
   .v7-companion .reserve-feature {
-    border-radius: clamp(5px, 1.4vw, 13px);
-  }
-  .v7-companion .reserve-feature-copy {
-    top: clamp(6px, 1.75vw, 18px);
-    inset-inline: clamp(5px, 1.65vw, 17px);
+    --feature-pad: clamp(12px, 1.65vw, 17px);
+    border-radius: 12px;
   }
   .v7-companion .reserve-feature h3 {
     font-size: clamp(10px, 2.7vw, 25px);
@@ -204,27 +273,39 @@ html[data-theme=dev] .v7-companion { background: #171a1f; color: #f4f4f2; }
     font-size: clamp(9px, 2.25vw, 20px);
   }
   .v7-companion .reserve-feature p {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    font-size: 12px;
+    line-height: 1.35;
+    margin-top: 6px;
   }
+}
+
+@media (max-width: 760px) {
+  .v7-companion .reserve-bento[data-card-count="6"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(214px, 54vw));
+    gap: 10px;
+    aspect-ratio: auto;
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(n) {
+    grid-area: auto;
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(n) h3 {
+    font-size: clamp(16px, 3.7vw, 24px);
+  }
+  .v7-companion .feature-ai .reserve-feature-render { top: 0; }
+  .v7-companion .feature-custom .reserve-feature-render { width: 184%; }
 }
 
 @media (max-width: 520px) {
   .v7-finale-invitation { margin-top: -28px; }
 }
 
-@media (hover: none) and (min-width: 901px) {
-  .v7-companion .reserve-feature p { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .v7-companion .reserve-feature,
+  .v7-companion .reserve-feature-render,
   .v7-companion .reserve-feature > img,
   .v7-companion .reserve-feature p { transition: none; }
   .v7-companion .reserve-feature:is(:hover, :focus-visible),
+  .v7-companion .reserve-feature:is(:hover, :focus-visible) .reserve-feature-render,
   .v7-companion .reserve-feature:is(:hover, :focus-visible) > img { transform: none; }
 }

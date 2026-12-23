@@ -30,7 +30,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: clamp(14px, 2vw, 24px);
-  background: #dad8d5;
+  background: var(--reserve-panel);
 }
 
 .v7-design-sketch-image img {
@@ -39,6 +39,10 @@
   height: 100%;
   object-fit: cover;
   object-position: center 71%;
+}
+
+html[data-appearance="dark"] .v7-design-sketch-image .hb-sketch-graphite {
+  filter: grayscale(1) invert(1) contrast(1.08);
 }
 
 .v7-engineering {
@@ -72,28 +76,23 @@
 .v7-engineering-card {
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid #fff2;
+  border: 1px solid color-mix(in srgb, var(--reserve-rule, #b7becc) 42%, transparent);
   border-radius: clamp(12px, 1.8vw, 24px);
-  background: #e0e2e5;
+  /* Keep the white engineering backdrops consistent in both appearances. */
+  background: #fefefe;
   scroll-snap-align: start;
 }
 
 .v7-engineering-card img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.v7-engineering-stock--head,
-.v7-engineering-stock--body,
-.v7-engineering-stock--drive {
-  filter: brightness(1.18) saturate(.92);
-}
-
-.v7-engineering-stock--leg,
-.v7-engineering-stock--test {
-  filter: brightness(1.06) saturate(.9);
-}
+/* Match each assembly to the framing of its exploded view. */
+.v7-engineering-stock--torso { transform: translateY(-4.5%) scale(1.12); }
+.v7-engineering-stock--test { transform: scale(.88); }
 
 .v7-engineering-controls.v7-capability-controls {
   margin-top: clamp(13px, 2vw, 25px);

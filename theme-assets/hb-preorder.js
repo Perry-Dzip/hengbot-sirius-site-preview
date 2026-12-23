@@ -37,12 +37,42 @@
     return;
   }
 
+  function previewKit(option, pad, show) {
+    const gallery = option.closest('#overview')?.querySelector('.reserve-gallery');
+    const large = gallery?.querySelector('[data-kit-slide] img');
+    const thumb = gallery?.querySelector('[data-kit-thumb]');
+    if (!large || !thumb) return;
+    const photos = option.closest('.hb-choice').querySelectorAll('[data-large]');
+    const photo = [...photos].find(img => img.dataset.pad === pad?.value) || photos[0];
+    if (!photo) return;
+    if (large.getAttribute('src') !== photo.dataset.large) {
+      large.src = photo.dataset.large;
+      thumb.querySelector('img').src = photo.src;
+    }
+    large.parentElement.style.setProperty('--kit-photo', 'url("' + large.src + '")');
+    const color = photo.dataset.pad;
+    const label = color ? 'Sirius Essentials kit with ' + color + ' gamepad' : 'Sirius Starter kit';
+    large.alt = label;
+    thumb.setAttribute('aria-label', label);
+    gallery.toggleAttribute('data-show-kit', show);
+    if (show) gallery.dispatchEvent(new Event('hb:show-kit'));
+  }
+
   function renderSelection(changed) {
     const current = new URL(location.href);
     const option = changed || options().find(input => input.value === current.searchParams.get('variant'))
       || options().find(input => input.dataset.kit === current.searchParams.get('plan')) || options()[0];
     if (!option) return;
     option.checked = true;
+    // A preview preference within Essentials, never a separate purchasable variant.
+    const pads = [...document.querySelectorAll('[name="gamepad-color"]')];
+    const kitHasPad = option.dataset.kit === 'essentials';
+    const pad = (!changed && pads.find(input => input.value === current.searchParams.get('gamepad')))
+      || pads.find(input => input.checked) || pads[0];
+    if (pad) pad.checked = true;
+    pads.forEach(input => { input.disabled = !kitHasPad; });
+    const explicitKit = current.searchParams.get('variant') === option.value || current.searchParams.get('plan') === option.dataset.kit;
+    previewKit(option, pad, !!changed || explicitKit);
     const name = document.querySelector('[data-kit-name]');
     if (name) name.textContent = document.getElementById('name-'+option.dataset.kit).textContent;
     const signup = document.querySelector('[data-notify-link]');
@@ -52,17 +82,31 @@
       target.searchParams.set('from', source);
       signup.href = target.href;
     }
-    if (changed || current.searchParams.has('plan') || current.searchParams.has('variant')) {
+    if (changed || current.searchParams.has('plan') || current.searchParams.has('variant') || current.searchParams.has('gamepad')) {
       current.searchParams.set('variant',option.value);
       current.searchParams.delete('plan');
+      if (kitHasPad && pad) current.searchParams.set('gamepad',pad.value);
+      else current.searchParams.delete('gamepad');
       history.replaceState(history.state,'',current);
     }
     if (changed) emit('kit_select',source,option);
   }
   renderSelection();
   emit('kit_view',source,selected());
+  // A second click on a checked radio still brings the kit back into view.
+  document.addEventListener('click', e => {
+    if (e.target.matches('[name="sirius-kit"], [name="gamepad-color"]')) {
+      e.target.closest('#overview')?.querySelector('.reserve-gallery')?.dispatchEvent(new Event('hb:show-kit'));
+    }
+  });
   document.addEventListener('change', e => {
     if (e.target.matches('[name="sirius-kit"]')) renderSelection(e.target);
+    if (e.target.matches('[name="gamepad-color"]') && selected()?.dataset.kit === 'essentials') {
+      previewKit(selected(), e.target, true);
+      const current = new URL(location.href);
+      current.searchParams.set('gamepad',e.target.value);
+      history.replaceState(history.state,'',current);
+    }
   });
   addEventListener('popstate', () => renderSelection());
   document.addEventListener('shopify:section:load',()=>renderSelection());

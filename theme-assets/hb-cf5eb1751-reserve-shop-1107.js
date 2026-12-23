@@ -39,7 +39,13 @@ function mountGallery(gallery, controller) {
    gallerySpring.to(index, velocity, () => { if (index !== current) gallerySpring.set(current); });
   }
   slides.forEach(slide => { slide.hidden = false; });
-  showSlide(0);
+  const kitIndex = slides.findIndex(slide => slide.hasAttribute('data-kit-slide'));
+  const startIndex = kitIndex >= 0 && gallery.hasAttribute('data-show-kit') ? kitIndex : 0;
+  gallerySpring.set(startIndex);
+  showSlide(startIndex);
+  if (kitIndex >= 0) gallery.addEventListener('hb:show-kit', () => {
+    if (current !== kitIndex) showSlide(kitIndex);
+  }, { signal });
   gallery.addEventListener('click', event => {
    const button = event.target.closest('button');
    if (button?.hasAttribute('data-gallery-index')) showSlide(Number(button.dataset.galleryIndex));

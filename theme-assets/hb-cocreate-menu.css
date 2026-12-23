@@ -96,6 +96,10 @@ html[data-style] body .fusion-header :is(.site-nav, #mobile-links) .hb-cocreate-
   background: #17161a;
 }
 
+html[data-appearance="dark"] .hb-cocreate-card .hb-sketch-graphite {
+  filter: grayscale(1) invert(1) contrast(1.26);
+}
+
 .hb-cocreate-card__label {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
