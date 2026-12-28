@@ -73,7 +73,7 @@ function renderKitArt(host,kit,showTitle=false){
  const customImage=host.getAttribute('data-'+kit.id+'-image');
  const image=(src,part)=>`<img class="v7-kit-art-${part}" src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async">`;
  const scene = new URLSearchParams(location.search).get('kit-art');
- const variant = !customImage && /^0[1-3]$/.test(scene) ? scene : '';
+ const variant = !customImage && /^0[1-4]$/.test(scene) ? scene : '';
  const product = variant === '01' ? image(host.dataset.compareBody,'body') : image(host.dataset.compareSirius,'sirius');
  const flatlay = kit.id === 'starter' ? host.dataset.compareStarter : host.dataset.compareEssentials;
  const extras=kit.id==='essentials'&&!customImage

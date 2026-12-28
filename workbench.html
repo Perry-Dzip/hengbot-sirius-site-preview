@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Sirius · 官网选稿工作台</title>
 <link rel="icon" href="./theme-assets/hb-7947f2448-logo-black.png">
-<link rel="stylesheet" href="./theme-assets/hb-kit-scenes.css">
+<link rel="stylesheet" href="./theme-assets/hb-kit-scenes.css?v=ab8a7a7e6588">
 <style>
 @font-face{font-family:Plex;src:url(./theme-assets/hb-443628f52-IBMPlexSans.woff2) format("woff2");font-weight:100 700;font-display:swap}
 *{box-sizing:border-box}
@@ -47,6 +47,10 @@ label{display:block;margin-top:17px;font-size:13px;color:var(--muted)}textarea{r
 dialog{border:0;color:var(--ink);width:min(1060px,95vw);padding:24px;background:var(--paper);border-radius:16px}dialog::backdrop{background:#0a111c80;backdrop-filter:blur(6px)}
 dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px}
 .gallery,.approved{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}
+@media(min-width:721px){.gallery.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gallery.four article{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px}
+.gallery.four .pair{grid-column:1/-1}
+.gallery.four button{padding:6px 10px}
 .gallery .art{aspect-ratio:2}.gallery img,.approved img{display:block;width:100%}
 .gallery .pair b{font-size:14px}.gallery .pair{margin-bottom:10px}.gallery h3{font-size:16px;margin:13px 0;font-weight:550}
 .approved-img{border-radius:9px;aspect-ratio:16/10}.approved img{height:100%;object-fit:cover}.approved figcaption{padding-top:12px}.approved h3{font-weight:500;letter-spacing:-.02em;font-size:19px;margin:3px 0}.approved p{font-size:15px}
@@ -72,31 +76,33 @@ const $=s=>document.querySelector(s);
 const assets='./theme-assets/hb-';
 const pages=location.protocol==='file:'?'https://perry-dzip.github.io/hengbot-sirius-site-preview/':'./';
 const info=[
- {key:'autonomy',title:'玩球',en:'A life of its own.',duration:'5.2 秒',tip:'能看清前爪触球和红球减速的过程，伏身时也能看到整条背线。',items:[
+ {key:'autonomy',title:'玩球',en:'A life of its own.',duration:'5.2 秒',released:2,tip:'绕到侧面。前爪轻拨红球，追上后俯身查看。保留原有走位和镜头，缩小面屏上的眼睛。',items:[
   ['轻拨追球','红球滚出一段距离，Sirius 跟上去，低头看它停下。'],
   ['低机位快踢','换到另一侧，贴近地面看橙球快速滚出去。'],
   ['绕到侧面','镜头沿身体转向侧面，留出时间看它追上慢滚的红球。']]},
- {key:'bionic',title:'仿生特写',en:'Bionic by design.',duration:'5 秒',tip:'从全身进入关节特写，再从背部拉回全景。上方卡片看动作，这里看完成动作的结构。',items:[
+ {key:'bionic',title:'仿生特写',en:'Bionic by design.',duration:'5 秒',released:2,tip:'从脚爪往上看。镜头沿腿部连杆向上，经过脊背，回到全身。面屏与玩球动效采用相同的眼睛比例。',items:[
   ['沿背线推进','从肩部切入后腿，再从上方看脊背。'],
   ['从表情到动作','靠近面屏，沿前肩移到腿部，落在关节细节上。'],
   ['从脚爪往上看','从足端抬升，经过连杆，慢慢带到背部和尾巴。']]},
- {key:'kit-art',title:'套装图',en:'Choose your kind of play.',tip:'两套机身在同一水平线上，便于对照下方参数。原图在脖颈处截断，重叠的深色投影让配件像悬在半空。浅底能划清范围，统一视角和落点更重要。',items:[
+ {key:'kit-art',title:'套装图',en:'Choose your kind of play.',preview:3,tip:'沿用 01 的浅底和配件排布，换上 03 的头部特写。阴影贴近物件，边缘逐渐淡出。合稿待定，常规预购页仍保留原图。',items:[
   ['整机浅底','完整站姿配浅灰底。两套机身等大，右侧单列额外配件。'],
   ['整套开箱','沿用购买区的整套照片，直接对照包装和随箱物品。'],
-  ['深色特写','用深底收住头部裁切，手柄、电池和充电座分格陈列。']]}
+  ['深色特写','用深底收住头部裁切，手柄、电池和充电座分格陈列。'],
+  ['浅底头部特写','01 + 03 合稿。头部等大，配件自然落在浅灰底上。']]}
 ];
 const approved=[["budgie","鹦鹉初见","D","I’ve made a friend.","Small, yellow, and very interested in my nose."],["bench","电子工作台","默认","Meet your lab partner.","Slide the pliers over and make a little room for Sirius."],["rally","小车挑战赛","B","Paws and wheels.","One starting line."],["nap","午后小睡","B","Eyes closed.","Side by side."],["dance","街舞倒立","A","Show-off.","One handstand and suddenly it’s a dance battle."],["pack","打印与打包","C","From spool to doorstep.","One last fold of tissue paper and the little green pot is on its way."]];
 const num=i=>String(i+1).padStart(2,'0');
 const keys=info.map(group=>group.key);
-const storeKey='hb-sirius-workbench-20261228';
+// A new review round starts from the two approved takes, preserving the prior ballot separately.
+const storeKey='hb-sirius-workbench-20261228-r2';
 let votes={},storage=true;
 try{votes=JSON.parse(localStorage.getItem(storeKey))||{}}catch{storage=false}
 for(const g of info){
   const v=votes[g.key]||{};
-  votes[g.key]={index:Number.isInteger(v.index)&&g.items[v.index]?v.index:-1,note:typeof v.note==='string'?v.note:''};
+  votes[g.key]={index:Number.isInteger(v.index)&&(v.index===-1||g.items[v.index])?v.index:(g.released??-1),note:typeof v.note==='string'?v.note:''};
 }
-const current=Object.fromEntries(keys.map(k=>[k,Math.max(0,votes[k].index)]));
-const fromUrl=()=>[...keys,'approved'].includes(location.hash.slice(1))?location.hash.slice(1):keys[0];
+const current=Object.fromEntries(info.map(g=>[g.key,votes[g.key].index>=0?votes[g.key].index:(g.preview??g.released??0)]));
+const fromUrl=()=>[...keys,'approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
 let active=fromUrl();
 function save(){
   try{localStorage.setItem(storeKey,JSON.stringify(votes));storage=true}catch{storage=false}
@@ -121,21 +127,25 @@ function product(id,i){
   return `<div class="v7-kit-art v7-kit-art--${id}"><div class="v7-kit-art-products" data-kit-art="${num(i)}">${art}</div></div>`;
 }
 const pair=i=>`<div class="pair"><div>${product('starter',i)}<b>Starter</b></div><div>${product('essentials',i)}<b>Essentials</b></div></div>`;
-const film=(key,i)=>assets+'feature-'+key+'-'+num(i);
+const filmVersions={"hb-feature-ai-06.gif": "3c1dbd9fda23", "hb-feature-ai-06.webp": "aa75cbf23fbe", "hb-feature-autonomy-01.gif": "613bfcb5cfc6", "hb-feature-autonomy-01.webp": "f9ce51dcf4cf", "hb-feature-autonomy-02.gif": "1c955ada1a27", "hb-feature-autonomy-02.webp": "b90c6bff3962", "hb-feature-autonomy-03.gif": "be36464b72cf", "hb-feature-autonomy-03.webp": "36c71a047cbb", "hb-feature-bionic-01.gif": "7b3f79775545", "hb-feature-bionic-01.webp": "82a0bed270b6", "hb-feature-bionic-02.gif": "6ab7c1d5374c", "hb-feature-bionic-02.webp": "e25c404002e9", "hb-feature-bionic-03.gif": "c3c2d8bd48a6", "hb-feature-bionic-03.webp": "6ae85dbbb718", "hb-feature-custom.gif": "bb2df8b3810c", "hb-feature-custom.webp": "b7ebc45ba128", "hb-feature-memory.gif": "34c3f4147397", "hb-feature-memory.webp": "5d004bbbdf7f", "hb-feature-senses.gif": "5eac028627db", "hb-feature-senses.webp": "4b957ca69b1f"};
+function film(key,i,ext='webp'){
+  const name='hb-feature-'+key+'-'+num(i)+'.'+ext;
+  return './theme-assets/'+name+(filmVersions[name]?'?v='+filmVersions[name]:'');
+}
 const target=(key,i)=>{
   const args=new URLSearchParams({from:'sirius',lang:'en'});
   for(const k of keys)if(votes[k].index>=0)args.set(k,num(votes[k].index));
   args.set(key,num(i));
   return pages+'pre-order.html?'+args+(key==='kit-art'?'#v7-kits':'#reserve-features');
 };
-function playback(button,src){
+function playback(button,key,i){
   const img=button.querySelector('img');
   let playing=false,pin=false;
   const label=button.id==='stage'?$('#mode'):null;
   const set=value=>{
     if(playing===value)return;
     playing=value;
-    img.src=src+(value?'.gif':'.webp');
+    img.src=film(key,i,value?'gif':'webp');
     button.setAttribute('aria-pressed',String(value));
     if(label)label.textContent=value?'停止播放':'循环播放';
   };
@@ -151,38 +161,47 @@ function render(){
   tabs();
   const view=$('#view');
   if(active==='approved'){
-    view.innerHTML=`<div class="row"><h1>已定稿<span>首页图 2 至 7 · 预购页 AI interaction</span></h1><a href="${pages}index.html#home-stack-title" target="_blank" rel="noopener">首页 ↗</a></div>
-    <div class="approved">${approved.map(([key,title,code,line,sub],i)=>`<figure>
+    view.innerHTML=`<div class="row"><h1>已定稿<span>预购页三组动效 · 首页图 2 至 7</span></h1><a href="${pages}index.html#home-stack-title" target="_blank" rel="noopener">首页 ↗</a></div>
+    <div class="approved">${[
+      ...info.filter(g=>g.released!=null),{key:'ai',en:'AI interaction.',released:5}
+    ].map(g=>{
+      const name=g.items?.[g.released][0]||'俯身问候';
+      return `<figure><button class="approved-img pose" data-film="${g.key}" data-take="${g.released}" aria-label="播放或停止${name}"><img src="${film(g.key,g.released)}" alt="${name}"></button><figcaption><small>${g.en}　/　${num(g.released)}</small><h3>${name}</h3><a href="${pages}pre-order.html#reserve-features" target="_blank" rel="noopener">在预购页查看 ↗</a></figcaption></figure>`;
+    }).join('')}
+    ${approved.map(([key,title,code,line,sub],i)=>`<figure>
     <div class="approved-img"><img alt="${title}" src="${assets}scene-${key}-1228-sm.webp"></div><figcaption><small>图 ${i+2}　${title}　/　${code}</small><h3 lang="en">${line}</h3><p lang="en">${sub}</p></figcaption></figure>`).join('')}
-    <figure><button class="approved-img pose" aria-label="播放或停止俯身问候"><img src="${film('ai',5)}.webp" alt="俯身问候"></button><figcaption><small>AI interaction　/　06</small><h3>俯身问候</h3><a href="${pages}pre-order.html#reserve-features" target="_blank" rel="noopener">在预购页查看 ↗</a></figcaption></figure></div>`;
-    playback($('.pose'),film('ai',5));return;
+    </div>`;
+    for(const button of view.querySelectorAll('[data-film]'))playback(button,button.dataset.film,Number(button.dataset.take));
+    return;
   }
   const g=info.find(x=>x.key===active),i=current[active],choice=votes[active],kit=active==='kit-art',n=keys.indexOf(active);
+  const compareText=g.items.length===4?'四稿同看':'三稿同看';
   view.innerHTML=`<div class="layout">
    <section><div class="row"><h1>${g.title}<span>${num(i)}　${g.items[i][0]}</span></h1>
-    <div class="tools"><button id="compareBtn">三稿同看</button><button data-shift="-1" aria-label="上一稿">←</button><button data-shift="1" aria-label="下一稿">→</button></div></div>
+    <div class="tools"><button id="compareBtn">${compareText}</button><button data-shift="-1" aria-label="上一稿">←</button><button data-shift="1" aria-label="下一稿">→</button></div></div>
     ${kit?`<div class="kit-preview"><h3>${g.en}</h3>${pair(i)}<div class="spec"><span>HENGBOT Sirius</span><span>HENGBOT Sirius</span></div></div>`:
-    `<button class="art motion" id="stage" aria-label="播放或停止本稿" aria-pressed="false"><strong lang="en">${g.en}</strong><img src="${film(active,i)}.webp" alt="${g.items[i][0]}"></button>`}
+    `<button class="art motion" id="stage" aria-label="播放或停止本稿" aria-pressed="false"><strong lang="en">${g.en}</strong><img src="${film(active,i)}" alt="${g.items[i][0]}"></button>`}
     <div class="controls">${kit?'<span>两列为同一方案下的两套配置</span>':`<div class="end"><button id="mode">循环播放</button>GIF · ${g.duration}</div>`}
     <a target="_blank" rel="noopener" href="${target(active,i)}">在预购页查看 ↗</a></div>
-    <p class="note"><strong>推荐 01</strong>${g.tip}</p></section>
+    <p class="note"><strong>${kit?'04 合稿待定':'已采用 '+num(g.released)}</strong>${g.tip}</p></section>
    <section><div class="row"><h2>选择方案</h2><span class="sub">${choice.index<0?'尚未选定':'已选 '+num(choice.index)}</span></div>
     ${g.items.map(([title,detail],j)=>`<button class="option" data-index="${j}" aria-pressed="${j===i}">
-      ${kit?product('essentials',j):`<img alt="" class="thumb" src="${film(active,j)}.webp">`}
+      ${kit?product('essentials',j):`<img alt="" class="thumb" src="${film(active,j)}">`}
       <span><b><span class="no">${num(j)}</span>${title}</b><small>${detail}</small></span>
       <span class="check">${j===choice.index?'✓':''}</span></button>`).join('')}
     <div class="action"><button class="primary" id="choose">${choice.index===i?'取消选定':'选定 '+num(i)}</button><button id="next">${n===keys.length-1?'查看清单':'下一组 →'}</button></div>
     <label>修改意见（选填）<textarea id="comment" rows="2" maxlength="1500" placeholder="记录这一组想调整的细节"></textarea></label>
     <p class="meta" style="margin-top:12px">${kit?'点击方案切换预览，选定后写入清单。':'悬停画面预览，或点击「循环播放」。选定后写入清单。'}</p></section>
    </div>`;
-  if(!kit)playback($('#stage'),film(active,i));
+  if(!kit)playback($('#stage'),active,i);
   $('#comment').value=choice.note;
   $('#comment').oninput=e=>{choice.note=e.target.value;save()};
   $('#choose').onclick=()=>{choice.index=choice.index===i?-1:i;save();render();$('#choose').focus({preventScroll:true})};
   $('#next').onclick=()=>n===keys.length-1?summary():show(keys[n+1]);
   $('#compareBtn').onclick=()=>{
-    $('#compareTitle').textContent=g.title+' · 三稿同看';
-    $('.gallery').innerHTML=g.items.map(([title],j)=>`<article>${kit?pair(j):`<div class="art"><img src="${film(active,j)}.gif" alt="${title}"></div>`}<h3><span class="no">${num(j)}</span>${title}</h3><button data-pick="${j}">${choice.index===j?'已选此稿':'选定此稿'}</button></article>`).join('');
+    $('#compareTitle').textContent=g.title+' · '+compareText;
+    $('.gallery').classList.toggle('four',g.items.length===4);
+    $('.gallery').innerHTML=g.items.map(([title],j)=>`<article>${kit?pair(j):`<div class="art"><img src="${film(active,j,'gif')}" alt="${title}"></div>`}<h3><span class="no">${num(j)}</span>${title}</h3><button data-pick="${j}">${choice.index===j?'已选此稿':'选定此稿'}</button></article>`).join('');
     $('#compare').showModal();
   };
 }

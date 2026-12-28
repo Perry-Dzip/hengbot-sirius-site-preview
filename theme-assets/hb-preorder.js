@@ -54,9 +54,11 @@
         const name = 'hb-ai-pose-' + choice;
         poster.dataset.featureGif = poster.src.replace('hb-feature-ai-06.webp', name + '.webp');
         poster.src = poster.src.replace('hb-feature-ai-06.webp', name + '-still.webp');
-      } else if (['autonomy','bionic'].includes(key) && /^0[23]$/.test(choice)) {
-        poster.src = poster.src.replace(key + '-01', key + '-' + choice);
-        poster.dataset.featureGif = poster.dataset.featureGif.replace(key + '-01', key + '-' + choice);
+      } else if (/^0[12]$/.test(choice) && poster.hasAttribute('data-poster-' + choice)) {
+        // The approved take is in the markup. Review links use their own
+        // versioned URLs so resizing the eyes never serves a stale GIF.
+        poster.src = poster.getAttribute('data-poster-' + choice);
+        poster.dataset.featureGif = poster.getAttribute('data-motion-' + choice);
       }
       let motion;
       function stop() {

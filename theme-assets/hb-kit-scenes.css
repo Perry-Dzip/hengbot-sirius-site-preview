@@ -47,3 +47,40 @@
 .v7-kit-art-products[data-kit-art="03"] .v7-kit-art-controller { top:7%; left:68%; width:28%; height:45%; }
 .v7-kit-art-products[data-kit-art="03"] .v7-kit-art-battery { top:55%; left:68%; width:13%; height:38%; }
 .v7-kit-art-products[data-kit-art="03"] .v7-kit-art-dock { top:55%; left:83%; width:13%; height:38%; }
+
+/* 04 keeps the head crop anchored to the panel edge, with contact shadows
+   confined to the base of the neck and the low points of the accessories. */
+.v7-kit-art-products[data-kit-art="04"] {
+  container-type:inline-size;
+  --neck:26.5%;
+}
+.v7-kit-art--starter [data-kit-art="04"] { --neck:44%; }
+.v7-kit-art-products[data-kit-art="04"] .v7-kit-art-sirius {
+  width:64%;
+  left:calc(var(--neck) - 26%);
+  bottom:0;
+}
+.v7-kit-art-products[data-kit-art="04"]::before,
+.v7-kit-art--essentials [data-kit-art="04"]::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+.v7-kit-art-products[data-kit-art="04"]::before {
+  background:radial-gradient(ellipse 35% 20% at var(--neck) 101%,#26324233,transparent);
+}
+.v7-kit-art-products[data-kit-art="04"] .v7-kit-art-controller { top:16%; left:66%; width:27%; height:38%; }
+.v7-kit-art-products[data-kit-art="04"] .v7-kit-art-battery { top:61%; left:66%; width:12%; height:26%; }
+.v7-kit-art-products[data-kit-art="04"] .v7-kit-art-dock { top:58%; left:80%; width:15%; height:32%; }
+.v7-kit-art--essentials [data-kit-art="04"]::after {
+  background:
+    radial-gradient(ellipse 6% 3.5% at 70% 40%,#1a253233,transparent),
+    radial-gradient(ellipse 6% 3.5% at 89% 54%,#1a253233,transparent),
+    radial-gradient(ellipse 8% 3.5% at 72% 87%,#1a253248,transparent),
+    radial-gradient(ellipse 9% 4% at 87.5% 90%,#1a253248,transparent);
+}
+.v7-kit-art-products[data-kit-art="04"] img:not(.v7-kit-art-sirius) {
+  filter:drop-shadow(.45cqw 1cqw 1cqw #18253724);
+}
