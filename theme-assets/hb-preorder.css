@@ -64,8 +64,17 @@ body[data-page="reserve-v7"] #overview .hb-preorder h1 {
 }
 .hb-kit-part{display:grid;justify-items:center;align-content:start;gap:4px;white-space:nowrap}
 .hb-kit-part svg{display:block;height:24px;width:30px;color:var(--reserve-text);opacity:.9}
-.hb-preorder .hb-pad-colors{display:none;border-top:1px solid var(--hb-edge);margin:0 var(--kit-pad);padding:9px 0}
-.hb-kit-option:has(.hb-choice input:checked) .hb-pad-colors{display:block}
+.hb-pad-reveal{
+  display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;
+  transition:grid-template-rows .4s cubic-bezier(.22,.75,.22,1),opacity .18s,visibility 0s .4s
+}
+.hb-pad-reveal>div{min-height:0;overflow:hidden}
+.hb-kit-option:has(.hb-choice input:checked) .hb-pad-reveal{
+  grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s,.06s,0s
+}
+.hb-preorder .hb-pad-colors{border-top:1px solid var(--hb-edge);margin:0 var(--kit-pad);padding:9px 0}
+@media(prefers-reduced-motion:reduce){.hb-pad-reveal{transition:none}}
+html[data-reduce="true"] .hb-pad-reveal{transition:none}
 .hb-preorder .hb-pad-colors legend{float:left;line-height:44px;font-size:14px;margin:0;font-weight:400}
 .hb-pad-options{display:flex;justify-content:flex-end;gap:6px}
 .hb-pad-options label{
@@ -96,8 +105,37 @@ body[data-page="reserve-v7"] #overview .hb-preorder h1 {
 .hb-notify{font-size:14px;line-height:1.45;color:var(--hb-muted)}
 .hb-choice-actions,.hb-buying-guide nav,.hb-reading-next{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 .hb-choice-actions .v7-button{min-width:46%;justify-content:center}
+.hb-choice-actions .hb-text-link{border:0;background:none;padding:10px 0;font:inherit;cursor:pointer}
 .hb-text-link,.hb-support-note a{color:inherit;text-underline-offset:.25em;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 55%, transparent)}
 .hb-text-link:hover,.hb-support-note a:hover{color:var(--hb-accent,#bd0023)}
+html:has(.hb-policy[open]),body:has(.hb-policy[open]){overflow:hidden;overscroll-behavior:none}
+.hb-policy{
+  --inset:clamp(20px,4vw,32px);
+  position:fixed;inset:0;margin:auto;padding:0;overflow:hidden;
+  width:min(580px,calc(100% - 32px));max-width:none;max-height:none;
+  background:var(--hb-surface);color:inherit;border:0;border-radius:24px;
+  box-shadow:0 24px 88px rgb(0 0 0 / .22);text-align:left
+}
+.hb-policy::backdrop{background:rgb(10 15 23 / .46);backdrop-filter:blur(7px)}
+.hb-policy-sheet{display:flex;flex-direction:column;max-height:85vh;max-height:min(88dvh,calc(100dvh - 40px))}
+.hb-policy-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:18px var(--inset);border-bottom:1px solid var(--hb-edge)
+}
+.hb-policy .hb-policy-head h2{font-size:clamp(23px,4vw,30px);font-weight:400;letter-spacing:-.035em;line-height:1.15;margin:0;color:inherit}
+.hb-policy-head button{
+  border:0;color:inherit;background:var(--reserve-panel,#eaedf2);border-radius:50%;
+  padding:0;display:grid;place-items:center;flex:0 0 40px;height:40px;cursor:pointer
+}
+.hb-policy-head button:hover{background:var(--reserve-tint,#e1e5eb)}
+.hb-policy-content{min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px var(--inset) var(--inset);outline-offset:-4px}
+.hb-policy .hb-policy-content h3{font-size:18px;line-height:1.25;font-weight:500;color:inherit;margin:0;letter-spacing:-.015em}
+.hb-policy .hb-policy-content p+h3{margin-top:20px}
+.hb-policy .hb-policy-content p{color:var(--hb-muted);font-size:16px;line-height:1.5;margin:7px 0 0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-reduce="true"]) .hb-policy[open]{animation:hb-policy-enter .24s ease-out}
+  @keyframes hb-policy-enter{from{opacity:0;transform:translateY(12px)}}
+}
 .hb-notify{display:grid;gap:12px;padding:20px 0;border-top:1px solid var(--hb-edge)}
 .hb-notify input[type=email]{padding:13px 15px;color:inherit;background:var(--hb-surface);border:1px solid var(--hb-edge);border-radius:12px;font:inherit;font-size:16px}
 .hb-notify label{display:flex;gap:6px;align-items:center}

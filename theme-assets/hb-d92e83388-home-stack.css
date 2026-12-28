@@ -18,7 +18,7 @@ html[data-style] .home-stack-intro {
   text-align: center;
 }
 
-html[data-style] .home-stack-intro h2 { max-width: none; margin: 0 auto 22px; }
+html[data-style] .home-stack-intro h2 { max-width: none; margin: 0 auto 22px; scroll-margin-top: calc(var(--stack-top) + 30px); }
 html[data-style] .home-stack-intro p { max-width: none; margin: 0; }
 
 .home-stack-scenes {
@@ -62,18 +62,19 @@ html[data-style] .home-stack .home-stack-card img {
   outline: none;
 }
 
-.home-stack-card--play { --stack-x: 84%; --stack-y: 85%; }
-.home-stack-card--controls { --stack-x: 47%; --stack-y: 83%; }
-.home-stack-card--terrain { --stack-x: 36%; --stack-y: 76%; }
-.home-stack-card--hello { --stack-x: 55%; --stack-y: 63%; }
-.home-stack-card--quiet { --stack-x: 84%; --stack-y: 84%; }
-.home-stack-card--breakfast { --stack-x: 77%; --stack-y: 35%; }
+/* Keep the theme editor's existing slot IDs when changing the default photographs. */
+.home-stack-card--play { --stack-x: 56%; --stack-y: 35%; }
+.home-stack-card--controls { --stack-x: 52%; --stack-y: 50%; }
+.home-stack-card--terrain { --stack-x: 70%; --stack-y: 62%; }
+.home-stack-card--hello { --stack-x: 62%; --stack-y: 50%; }
+.home-stack-card--quiet { --stack-x: 9%; --stack-y: 69%; }
+.home-stack-card--breakfast { --stack-x: 65%; --stack-y: 76%; }
 
 .home-stack-card::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(8 9 11 / .79), rgb(8 9 11 / .49) 14%, transparent 37%);
+  background: linear-gradient(to top, rgb(8 9 11 / .86), rgb(8 9 11 / .56) 14%, transparent 39%);
   pointer-events: none;
 }
 
@@ -137,13 +138,30 @@ html[data-style] .home-stack .home-stack-copy p {
   html[data-style] .home-stack .home-stack-copy p { font-size: 15px; }
 }
 
-/* Reframe the subject on narrow screens without separating the caption or disabling sticky. */
+/* On tall screens keep both subjects in the frame. The caption can grow below the photo. */
 @media (orientation: portrait) {
-  .home-stack-card--play { --stack-x: 98%; }
-  .home-stack-card--controls { --stack-x: 44%; }
-  .home-stack-card--terrain { --stack-x: 29.5%; }
-  .home-stack-card--quiet { --stack-x: 96%; }
-  .home-stack-card--breakfast { --stack-x: 85%; }
+  .home-stack-card {
+    --scene-height: 98vw;
+    --scene-overlap: clamp(36px, 8vw, 72px);
+    box-sizing: border-box;
+    min-height: 0;
+    padding-top: calc(var(--scene-height) - var(--scene-overlap));
+  }
+  .home-stack-card--controls { --scene-height: 91vw; }
+  .home-stack-card--hello { --scene-height: 84vw; }
+  .home-stack-card--quiet { --scene-height: 85vw; --stack-x: 5%; }
+  .home-stack-card--breakfast { --scene-height: 74vw; --stack-x: 62%; }
+  .home-stack-card picture { height: var(--scene-height); }
+  .home-stack-card::after,
+  .home-stack-card:last-child::after {
+    height: calc(var(--scene-height) + 1px);
+    background: linear-gradient(to top, #08090b, rgb(8 9 11 / .64) var(--scene-overlap), transparent 34%);
+  }
+  .home-stack-copy { padding-bottom: clamp(24px, 6vw, 44px); }
+}
+
+@media (orientation: landscape) {
+  html[data-style] .home-stack .home-stack-card--quiet .home-stack-copy p { max-width: 38vw; }
 }
 
 @media (max-height: 560px) {

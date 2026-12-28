@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sirius · AI 互动动作预览</title>
+  <link rel="icon" href="./theme-assets/hb-7947f2448-logo-black.png">
+  <style>
+    @font-face{font-family:Plex;src:url("./theme-assets/hb-443628f52-IBMPlexSans.woff2") format("woff2");font-display:swap}
+    *{box-sizing:border-box}
+    :root{color-scheme:light;--bg:#f7f8fa;--panel:#eaedf2;--fade:#e1e5eb;--ink:#1e242d;--muted:#525c69;--accent:#b31133;--edge:#d5d9e0}
+    :root.dark{color-scheme:dark;--bg:#171a1f;--panel:#242930;--fade:#303641;--ink:#f5f5f3;--muted:#bdc5cf;--accent:#ff637d;--edge:#3d444e}
+    body{margin:auto;max-width:1840px;padding:clamp(16px,3vw,54px) 4vw;color:var(--ink);background:var(--bg);font:15px/1.5 Plex,system-ui,sans-serif}
+    header,.brand,nav,h2{display:flex;align-items:center}
+    header{justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--edge)}
+    .brand{gap:13px;font-size:17px;letter-spacing:.09em;font-weight:500}
+    .brand img{display:block;width:56px;height:38px;object-fit:contain}
+    .dark .brand img{filter:invert(1)}
+    nav{gap:8px}
+    button{background:none;border-radius:40px;border:1px solid var(--edge);font:inherit;color:inherit;font-size:14px;min-height:42px;padding:8px 18px;cursor:pointer}
+    button:hover{background:var(--panel)}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    h1{font-size:clamp(28px,3.1vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.12;margin:clamp(26px,4vw,70px) 0 12px}
+    p{margin:0;color:var(--muted)}
+    main{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.05vw,20px);margin:clamp(22px,3vw,44px) auto}
+    a{position:relative;display:block;text-decoration:none;color:inherit;overflow:hidden;background:linear-gradient(165deg,var(--panel) 42%,var(--fade));border-radius:16px}
+    h2{margin:0;padding:17px 14px 6px;gap:9px;font-size:clamp(16px,1.18vw,21px);font-weight:500}
+    h2 span{font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums}
+    h2 svg{margin-left:auto;width:19px;height:19px}
+    a:hover h2 svg{color:var(--accent)}
+    a img{display:block;width:100%;height:auto;aspect-ratio:5/8;object-fit:cover;object-position:center top}
+    footer{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--edge);padding-top:18px;color:var(--muted);font-size:13px}
+    @media(max-width:1279px){
+      body{max-width:1000px;padding-top:22px}
+      h1{margin-top:22px;font-size:32px}
+      main{grid-template-columns:repeat(3,minmax(0,1fr));max-width:clamp(575px,68vh,840px);margin-block:22px}
+      h2{padding:12px 13px 2px}
+      header{padding-bottom:12px}
+    }
+    @media(max-width:650px){
+      main{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .brand{gap:7px;font-size:14px}
+      .brand img{width:36px;height:25px}
+      nav{gap:5px}
+      button{font-size:13px;padding-inline:11px}
+      h1{font-size:26px}
+      h2{gap:6px;font-size:15px;padding-inline:10px}
+      h2 svg{width:16px}
+      p{font-size:14px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="./theme-assets/hb-7947f2448-logo-black.png" alt="Hengbot">SIRIUS</div>
+    <nav aria-label="预览设置"><button id="motion" type="button">看静帧</button><button id="theme" type="button">深色背景</button></nav>
+  </header>
+  <h1>AI 互动动作预览</h1>
+  <p>点开任一动作，在预售页的 AI interaction 卡片里查看实际效果。</p>
+  <main></main>
+  <footer><span>面屏气泡为网页示意，动作由 Sirius 三维模型演示。</span><span>HENGBOT &nbsp; / &nbsp; SIRIUS</span></footer>
+  <script>
+    const main=document.querySelector('main');
+    const motion=document.querySelector('#motion'), theme=document.querySelector('#theme');
+    const names=['侧身聆听','歪头思考','坐姿点头','趴卧抬头','回头回应','俯身问候'];
+    let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    names.forEach((title,index)=>{
+      const num=String(index+1).padStart(2,'0');
+      const card=document.createElement('a');
+      card.href=(location.protocol==='file:'?'http://127.0.0.1:6182/?view=pre-order&':'./pre-order.html?')+'lang=en&ai-pose='+num+'#feature-title-ai';
+      card.target='_blank';
+      card.rel='noopener';
+      card.innerHTML='<h2><span>'+num+'</span>'+title+'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 18 6M6 6h12v12"/></svg></h2><img width="420" height="672" alt="">';
+      card.querySelector('img').dataset.pose=num;
+      main.append(card);
+    });
+    function render(){
+      motion.textContent=playing?'看静帧':'播放动作';
+      for(const img of main.querySelectorAll('img')){
+        img.src='./theme-assets/hb-ai-pose-'+img.dataset.pose+(playing?'':'-still')+'.webp';
+      }
+    }
+    motion.onclick=()=>{playing=!playing;render()};
+    theme.onclick=()=>{theme.textContent=document.documentElement.classList.toggle('dark')?'浅色背景':'深色背景'};
+    render();
+  </script>
+</body>
+</html>

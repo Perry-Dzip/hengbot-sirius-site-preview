@@ -199,7 +199,7 @@ html[data-appearance="light"] .v7-discover-shade {
 }
 /* Only the stock personalisation film has matching shell renders. Native radios
    keep the selection when the card moves into and out of the dialog. */
-.v7-shell-preview, .v7-shell-render { display: none; }
+.v7-shell-preview, .v7-modal-card-art video.v7-shell-render { display: none; }
 @supports selector(:has(input:checked)) {
   /* Give the actual button the bounds of the arrow. A stretched target behind
      the swatches keeps the rest of the card clickable without intercepting input. */
@@ -231,7 +231,7 @@ html[data-appearance="light"] .v7-discover-shade {
       padding-top: clamp(12px, 1.2vw, 22px);
     }
   }
-  .v7-modal-card-art:has(.v7-shell-preview) :is(video, .v7-shell-render) {
+  .v7-modal-card-art:has(.v7-shell-preview) video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -239,15 +239,15 @@ html[data-appearance="light"] .v7-discover-shade {
     object-fit: contain;
     pointer-events: none;
   }
-  .v7-modal-card-art:has(.v7-shell-preview input:not([value="black"]):checked) video {
+  /* Only the selected video intersects the viewport, so the shared film
+     observer loads it on demand and pauses the previous finish. */
+  .v7-modal-card-art:has(.v7-shell-preview input:not([value="black"]):checked) video:not([data-finish]) {
     display: none;
   }
-  /* Keep the lazy images in the viewport so the first tap needs no fetch. */
-  .v7-shell-render { display: block; opacity: 0; }
   .v7-modal-card-art:has(input[value="pearl"]:checked) [data-finish="pearl"],
   .v7-modal-card-art:has(input[value="racing"]:checked) [data-finish="racing"],
   .v7-modal-card-art:has(input[value="sakura"]:checked) [data-finish="sakura"] {
-    opacity: 1;
+    display: block;
   }
   .v7-shell-preview {
     position: absolute;

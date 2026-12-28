@@ -9,6 +9,33 @@ function moveCard(parent, card) {
   else parent.append(card);
 }
 
+// All finishes use the same camera and 151-frame idle loop. Keep the pose
+// on a switch, including when the selected film is still waiting for media.
+function syncFinishLoop(preview, options) {
+  const videos = new Map();
+  for (const video of preview.parentElement.querySelectorAll('video[data-film]')) {
+    videos.set(video.dataset.finish || 'black', video);
+  }
+  if (videos.size < 2) return;
+  let current = videos.get(preview.querySelector('input:checked')?.value);
+  let time = 0;
+  function seek(video) {
+    if (video === current && video.duration > 0 && !reducedMotion()) {
+      video.currentTime = time % video.duration;
+    }
+  }
+  for (const video of videos.values()) {
+    video.addEventListener('loadedmetadata', () => seek(video), options);
+  }
+  preview.addEventListener('change', event => {
+    const selected = videos.get(event.target.value);
+    if (!selected || selected === current) return;
+    if (current?.readyState >= 1) time = current.currentTime;
+    current = selected;
+    if (current.readyState >= 1) seek(current);
+  }, options);
+}
+
 function sampleCard(card) {
   return {
     rect: card.getBoundingClientRect(),
@@ -37,6 +64,9 @@ function mount(section) {
   const shade = dialog.querySelector('.v7-discover-shade');
   const abort = new AbortController();
   const options = { signal: abort.signal };
+  for (const preview of section.querySelectorAll('.v7-shell-preview')) {
+    syncFinishLoop(preview, options);
+  }
   const triggers = section.querySelectorAll('[data-discover-open]');
   let active;
   let phase = '';

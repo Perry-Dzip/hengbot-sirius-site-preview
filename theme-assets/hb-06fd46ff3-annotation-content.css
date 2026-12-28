@@ -252,6 +252,10 @@ html[data-style] body #ways .annotation-way-media > img {
   height: 100%;
   object-fit: cover;
 }
+html[data-style][data-theme="dev"] body #ways .annotation-way-media > [data-way-tone="light"],
+html[data-style]:not([data-theme="dev"]) body #ways .annotation-way-media > [data-way-tone="dark"] {
+  display: none;
+}
 html[data-style] body #ways [data-anno-way="touch"] .annotation-way-media > img {
   object-position: center 67%;
 }

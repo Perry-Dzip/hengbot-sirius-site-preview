@@ -37,6 +37,19 @@
     return;
   }
 
+  // The pose review links select an alternate render only for this visit.
+  const pose = url.searchParams.get('ai-pose');
+  const artwork = document.querySelector('#reserve-features .reserve-ai-pose');
+  if (artwork) {
+    const still = artwork.querySelector('source');
+    const img = artwork.querySelector('img');
+    if (/^0[2-6]$/.test(pose)) {
+      still.srcset = still.srcset.replace('hb-ai-pose-01', 'hb-ai-pose-' + pose);
+      img.src = img.src.replace('hb-ai-pose-01', 'hb-ai-pose-' + pose);
+    }
+    if (document.documentElement.dataset.reduce === 'true') still.media = 'all';
+  }
+
   function previewKit(option, pad, show) {
     const gallery = option.closest('#overview')?.querySelector('.reserve-gallery');
     const large = gallery?.querySelector('[data-kit-slide] img');
@@ -93,6 +106,22 @@
   }
   renderSelection();
   emit('kit_view',source,selected());
+  // Native dialog handles Escape, focus containment and return to the opener.
+  // Support browsers without declarative button commands as well.
+  document.addEventListener('click', event => {
+    const control = event.target.closest('button[commandfor="hb-shipping-returns"]');
+    if (control) {
+      event.preventDefault();
+      const dialog = document.getElementById('hb-shipping-returns');
+      if (control.getAttribute('command') === 'close') dialog.close();
+      else {
+        dialog.showModal();
+        dialog.querySelector('.hb-policy-content').scrollTop = 0;
+      }
+    } else if (event.target.matches('.hb-policy[open]')) {
+      event.target.close();
+    }
+  });
   // A second click on a checked radio still brings the kit back into view.
   document.addEventListener('click', e => {
     if (e.target.matches('[name="sirius-kit"], [name="gamepad-color"]')) {
@@ -193,8 +222,9 @@
   function connectEstimator() {
     const box=document.querySelector('[data-estimate]');
     if (!box || !box.hidden) return;
-    const region=box.querySelector('select');
-    const input=box.querySelector('input');
+    const region=box.querySelector('[name="eligibility"]');
+    const orderType=box.querySelector('[name="order_type"]');
+    const input=box.querySelector('[name="amount"]');
     const result=box.querySelector('output');
     function estimate() {
       const t=(en,zh)=>document.documentElement.lang.startsWith('zh') ? zh : en;
@@ -202,22 +232,22 @@
       box.querySelector('[data-us-amount]').hidden=!us;
       if (!us) {
         result.textContent=region.value==='other'
-          ? t('Ships from Shenzhen, China. Ask for a destination-specific quote and transit estimate.', '中国深圳发货，请按目的地核实运费和时效。')
+          ? t('Ships from mainland China. Rates and transit times depend on your address and the carrier route.', '从中国内地发货。运费和时效取决于收货地址和承运商线路。')
           : region.value==='unavailable' ? t('No service or shipping quote for this address.', '该地址不在配送范围内，无法报价。')
           : t('Confirm the country and postal code with support before estimating shipping.', '请先联系客服核实国家和邮编。');
         return;
       }
       const raw=input.value.trim();
       if (!/^(?:\d{1,8}|\d{1,3}(?:,\d{3}){1,2})(?:\.\d{1,2})?$/.test(raw)) {
-        result.textContent=t('Enter an amount excluding shipping, with up to two decimal places.', '请输入不含运费的金额，最多两位小数。');
+        result.textContent=t('Enter the subtotal before tax and shipping, with up to two decimal places.', '请输入不含税费和运费的折后商品小计，最多两位小数。');
         return;
       }
       const [dollars, cents='']=raw.replaceAll(',','').split('.');
       const amount=Number(dollars)*100 + Number(cents.padEnd(2,'0'));
-      const fee=amount>100000 ? 0 : 6000;
+      const fee=amount>=100000 ? 0 : orderType?.value==='accessories' ? 2000 : 6000;
       const format=n=>new Intl.NumberFormat('en-US',{style:'currency', currency:'USD'}).format(n/100);
-      result.textContent=t('Estimated shipping '+format(fee)+' · Total '+format(amount+fee),
-        '预计运费 '+format(fee)+' · 合计 '+format(amount+fee));
+      result.textContent=t('Estimated shipping '+format(fee)+' · Total before tax '+format(amount+fee),
+        '预计运费 '+format(fee)+' · 税前合计 '+format(amount+fee));
     }
     box.hidden=false;
     box.addEventListener('input',estimate);
