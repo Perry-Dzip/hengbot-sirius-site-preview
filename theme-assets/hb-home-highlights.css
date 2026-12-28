@@ -153,9 +153,34 @@
 .hb-highlight-card[data-highlight-revealed] .hb-highlight-drawer-content { opacity:1; transform:none }
 
 @media (max-width:690px) {
-  .hb-highlight-grid { grid-template-columns:1fr }
-  .hb-highlight-grid .hb-highlight-card,
-  .hb-highlight-grid .hb-highlight-card--moves { aspect-ratio:1.24 }
+  .hb-highlight-grid { gap:clamp(7px, 2vw, 12px); align-items:start }
+  /* Keep the film fixed when the touch disclosure adds text below the frame. */
+  .hb-highlight-grid .hb-highlight-card {
+    --title-height:clamp(44px, 9vw, 58px);
+    display:block;
+    aspect-ratio:auto;
+  }
+  .hb-highlight-grid .hb-highlight-card--moves { --title-height:clamp(54px, 13vw, 78px) }
+  .hb-highlight-media { position:relative; aspect-ratio:3 / 2 }
+  .hb-highlight-media img,
+  .hb-highlight-media video { object-fit:contain; object-position:top center }
+  .hb-highlight-card--moves .hb-highlight-media { aspect-ratio:16 / 9 }
+  .hb-highlight-media::after {
+    background:linear-gradient(180deg, transparent 50%, #14151926 62%, #141519 84%);
+  }
+  .hb-highlight-card--moves .hb-highlight-media::after {
+    background:linear-gradient(180deg, transparent 55%, #14151938 70%, #141519);
+  }
+  .hb-highlight-copy { margin-top:calc(-1 * var(--title-height)); padding:0 clamp(10px, 3vw, 18px) }
+  .hb-highlight-card--moves .hb-highlight-copy { padding-inline:clamp(14px, 4vw, 24px) }
+  .hb-highlight-copy h3 { font-size:clamp(17px, 4.6vw, 28px) }
+  .hb-highlight-grid .hb-highlight-card--moves h3 { font-size:clamp(27px, 7.6vw, 48px) }
+  .hb-highlight-copy h3 button { width:100%; min-height:var(--title-height) }
+  .hb-highlight-card.is-drawer-ready .hb-highlight-copy h3 { opacity:1 }
+  .hb-highlight-drawer-content > :last-child { margin-bottom:14px }
+  .hb-highlight-copy p { font-size:clamp(13px, 3.5vw, 16px); margin:0 0 12px }
+  .hb-highlight-moods:not([hidden]) { margin-top:0 }
+  .hb-highlight-moods button { flex:auto; min-height:34px; padding-inline:7px }
 }
 @media (prefers-reduced-motion:reduce) {
   .hb-highlight-card *, .hb-highlight-media video { transition:none!important }

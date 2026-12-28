@@ -222,11 +222,11 @@ html[data-appearance="light"] .v7-discover-shade {
     --shell-space: calc(var(--shell-controls) - 8px);
   }
   /* Keep the same full 4:3 frame and control space across the row. */
+  .v7-card-stage:has(.v7-shell-preview) .v7-modal-card-slot .v7-modal-card-art {
+    box-sizing: content-box;
+    padding-bottom: var(--shell-space);
+  }
   @media (min-width: 761px) {
-    .v7-card-stage:has(.v7-shell-preview) .v7-modal-card-slot .v7-modal-card-art {
-      box-sizing: content-box;
-      padding-bottom: var(--shell-space);
-    }
     .v7-card-stage:has(.v7-shell-preview) .v7-modal-card-slot .v7-modal-card-copy {
       padding-top: clamp(12px, 1.2vw, 22px);
     }
@@ -321,11 +321,42 @@ html[data-appearance="light"] .v7-discover-shade {
 .v7-discover-dialog-frame .v7-modal-card-copy h3 { font-size: clamp(28px, 4vw, 57px); }
 
 @media (max-width: 760px) {
-  body.v7-reserve #v7-discover .v7-modal-card-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+  body.v7-reserve #v7-discover .v7-section-heading h2 {
+    font-size: clamp(28px, 8.35vw, 36px);
+    text-wrap: balance;
   }
-  .v7-modal-card { grid-template-rows: auto auto; }
+  body.v7-reserve #v7-discover .v7-section-heading p {
+    text-wrap: balance;
+  }
+  body.v7-reserve #v7-discover .v7-modal-card-grid {
+    width: 100%;
+    padding-inline: var(--v7-margin);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(calc(100% - 38px), 350px);
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--v7-margin);
+    scrollbar-width: none;
+  }
+  .v7-modal-card-grid::-webkit-scrollbar { display: none; }
+  .v7-modal-card-slot {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .v7-modal-card-slot .v7-cue {
+    top: 10px;
+    left: 12px;
+    gap: 7px;
+    padding: 6px 10px;
+    background: #eef1f5;
+  }
+  .v7-modal-card-slot .v7-modal-card-copy {
+    align-self: start;
+    padding-top: 10px;
+  }
   .v7-discover-dialog-frame {
     inset: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
       max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));

@@ -148,8 +148,8 @@ html[data-style] body[data-page="home"] .fusion-header .site-nav .hb-support-pan
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 42px;
-  padding: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
   cursor: pointer;
   list-style: none;
 }

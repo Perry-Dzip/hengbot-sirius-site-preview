@@ -163,11 +163,100 @@
   }
   renderSelection();
   emit('kit_view',source,selected());
+  // This closed preview saves only existing kit/color combinations for this tab.
+  // Keep the store cart and checkout untouched until sales actually open.
+  const previewKey = 'hb-kit-preview-v1';
+  const combinations = () => options().flatMap(input => {
+    const choice = input.closest('.hb-choice');
+    return [...choice.querySelectorAll('[data-large]')].map(photo => ({
+      id: input.value + (photo.dataset.pad ? '-' + photo.dataset.pad : ''),
+      photo, choice, input
+    }));
+  });
+  const preview = new Set();
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(previewKey));
+    if (Array.isArray(saved)) {
+      for (const item of combinations()) if (saved.includes(item.id)) preview.add(item.id);
+    }
+  } catch { /* An in-memory preview still works with storage blocked. */ }
+  function syncPreview() {
+    const view = document.querySelector('[data-kit-action="view"]');
+    if (view) view.hidden = !preview.size;
+    try {
+      if (preview.size) sessionStorage.setItem(previewKey,JSON.stringify([...preview]));
+      else sessionStorage.removeItem(previewKey);
+    } catch { /* Storage is optional. */ }
+  }
+  syncPreview();
+  document.addEventListener('shopify:section:load',syncPreview);
+  function reviewKits(action) {
+    const dialog = document.getElementById('hb-kit-review');
+    const kits = combinations();
+    const color = document.querySelector('[name="gamepad-color"]:checked')?.value;
+    const current = kits.find(({input,photo}) => input.checked && (!photo.dataset.pad || color === photo.dataset.pad));
+    if (!dialog || !current) return;
+    if (action === 'add') {
+      preview.add(current.id);
+      syncPreview();
+    }
+    const cart = action !== 'buy';
+    const zh = document.documentElement.lang.startsWith('zh');
+    dialog.querySelectorAll('[data-review-cart]').forEach(el => {el.hidden = !cart;});
+    dialog.querySelectorAll('[data-review-buy]').forEach(el => {el.hidden = cart;});
+    const list = dialog.querySelector('[data-review-items]');
+    list.replaceChildren();
+    for (const item of cart ? kits.filter(k => preview.has(k.id)) : [current]) {
+      const row = document.createElement('div');
+      row.className = 'hb-review-row';
+      const image = new Image();
+      image.src = item.photo.src;
+      image.alt = '';
+      const label = document.createElement('span');
+      label.textContent = item.choice.querySelector('strong').textContent;
+      const pad = item.photo.dataset.pad;
+      if (pad) {
+        const name = pad === 'white' ? (zh ? '白色手柄' : 'White gamepad') : (zh ? '黑色手柄' : 'Black gamepad');
+        label.append(' · ' + name);
+      }
+      const price = document.createElement('small');
+      price.textContent = item.choice.querySelector('.hb-kit-price').textContent;
+      label.append(price);
+      row.append(image,label);
+      if (cart) {
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'hb-text-link';
+        remove.textContent = zh ? '移除' : 'Remove';
+        remove.setAttribute('aria-label', remove.textContent + ' ' + label.textContent);
+        remove.onclick = () => {
+          preview.delete(item.id);
+          syncPreview();
+          if (!preview.size) {
+            dialog.close();
+            document.querySelector('[data-kit-action="add"]').focus({preventScroll:true});
+          } else {
+            row.remove();
+            list.querySelector('button').focus();
+          }
+        };
+        row.append(remove);
+      }
+      list.append(row);
+    }
+    dialog.showModal();
+    dialog.querySelector('.hb-policy-content').scrollTop = 0;
+  }
   // Native dialog handles Escape, focus containment and return to the opener.
   // Support browsers without declarative button commands as well.
   document.addEventListener('click', event => {
     const control = event.target.closest('button[commandfor="hb-shipping-returns"]');
-    if (control) {
+    const action = event.target.closest('[data-kit-action]');
+    if (action) {
+      reviewKits(action.dataset.kitAction);
+    } else if (event.target.closest('[data-review-close]')) {
+      document.getElementById('hb-kit-review').close();
+    } else if (control) {
       event.preventDefault();
       const dialog = document.getElementById('hb-shipping-returns');
       if (control.getAttribute('command') === 'close') dialog.close();

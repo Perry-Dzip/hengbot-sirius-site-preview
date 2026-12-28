@@ -136,7 +136,9 @@ html[data-appearance="dark"] .v7-companion :is(.feature-autonomy,.feature-bionic
 
 .v7-companion .reserve-feature:is(:hover, :focus-visible) > img { transform: scale(1.035); }
 /* Hovering the picture keeps its entire motion visible. The title reveals the details. */
-.v7-companion .reserve-feature-copy:hover p,
+@media (hover: hover) {
+  .v7-companion .reserve-feature-copy:hover p { opacity: 1; transform: none; pointer-events: auto; }
+}
 .v7-companion .reserve-feature:focus-visible p,
 .v7-companion .reserve-feature.show-copy p { opacity: 1; transform: none; pointer-events: auto; }
 .v7-companion .reserve-feature p { pointer-events: none; }
@@ -264,19 +266,88 @@ html[data-theme=dev] .v7-companion { background: #171a1f; color: #f4f4f2; }
 
 @media (max-width: 760px) {
   .v7-companion .reserve-bento[data-card-count="6"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(214px, 54vw));
-    gap: 10px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: minmax(max(184px, 50vw), auto) max(144px, 40vw) max(150px, 34vw);
+    gap: clamp(6px, 2vw, 12px);
     aspect-ratio: auto;
   }
   .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(n) {
-    grid-area: auto;
+    --feature-pad: clamp(8px, 2.6vw, 18px);
+    grid-area: auto / span 2;
   }
-  .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(n) h3 {
-    font-size: clamp(16px, 3.7vw, 24px);
+  .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(-n+3) {
+    grid-column: span 3;
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:first-child {
+    grid-column: 1 / -1;
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature h3 {
+    font-size: clamp(14px, 4vw, 24px);
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(n+4) h3 {
+    font-size: clamp(12px, 3.4vw, 20px);
+    line-height: 1.18;
+  }
+  /* The portrait animation is cropped on the left. Anchor it there and
+     leave its screen unobstructed by placing the text alongside. */
+  .v7-companion .reserve-bento[data-card-count="6"] .feature-ai:has(.reserve-feature-art) {
+    grid-template-columns: 49% 1fr;
+    grid-template-rows: auto;
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .feature-ai .reserve-feature-art {
+    grid-area: 1 / 1;
+    margin: 0;
   }
   .v7-companion .feature-ai .reserve-feature-render { top: 0; }
+  .v7-companion .reserve-bento[data-card-count="6"] .feature-ai .reserve-feature-art + .reserve-feature-copy {
+    grid-area: 1 / 2;
+    align-self: center;
+    margin: var(--feature-pad) 4vw var(--feature-pad) 2vw;
+    pointer-events: none;
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .feature-ai .reserve-feature-copy h3 {
+    font-size: clamp(18px, 5vw, 30px);
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .feature-ai .reserve-feature-art + .reserve-feature-copy p {
+    position: static;
+    font-size: clamp(13px, 3.3vw, 17px);
+    line-height: 1.4;
+    opacity: 1;
+    transform: none;
+    pointer-events: none;
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .feature-ai .reserve-feature-art + .reserve-feature-copy p::before {
+    display: none;
+  }
   .v7-companion :is(.feature-autonomy,.feature-bionic) .reserve-feature-render { inset-inline: -10%; }
+  .v7-companion :is(.feature-senses, .feature-custom) .reserve-feature-render {
+    top: auto;
+    max-height: 100%;
+    aspect-ratio: 1.3;
+  }
+  .v7-companion .feature-memory .reserve-feature-render { inset-inline: -26% -38%; }
+  /* Narrow cards need the full panel for translated descriptions. The
+     hidden text still passes taps through to the animation underneath. */
+  .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(n+4) .reserve-feature-copy {
+    position: static;
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(n+4) p {
+    inset: 0;
+    z-index: 1;
+    width: auto;
+    max-width: none;
+    overflow: auto;
+    margin: 0;
+    padding: var(--feature-pad);
+    background: var(--feature-panel);
+  }
+  .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(n+4) p::before {
+    display: none;
+  }
+  /* A tap can open the description just above the floating purchase bar. */
+  body:has(#reserve-features .reserve-feature.show-copy) .v7-sticky-buy {
+    visibility: hidden;
+  }
 }
 
 @media (max-width: 520px) {

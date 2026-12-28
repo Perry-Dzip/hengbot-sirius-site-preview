@@ -176,7 +176,13 @@ body[data-page="research"] .fusion-footer > .hb-research-locale button[aria-pres
 }
 
 @media (max-width: 700px) {
-  .hb-cocreate-teaser__link img { object-position: 57% center; }
+  /* Keep the central concept sketch clear of the caption on a narrow crop. */
+  .hb-cocreate-teaser__link { align-items: start; }
+  .hb-cocreate-teaser__link img { object-position: 52% center; }
+  .hb-cocreate-teaser__link::after { background: linear-gradient(0deg, #11121677, transparent 30%); }
+  .hb-cocreate-teaser__copy { justify-items: center; text-align: center; }
+  .hb-cocreate-teaser__copy h2 { font-size: clamp(40px, 11.5vw, 52px); }
+  .hb-cocreate-teaser__action { justify-self: center; }
   body[data-page="research"] .fusion-footer > .hb-research-locale button { min-height: 36px; }
 }
 

@@ -150,6 +150,8 @@ html[data-style] body .fusion-header .site-nav .hb-cocreate-panel .hb-cocreate-c
 
 .hb-cocreate-menu--compact { border-block: 1px solid var(--design-rule); }
 
+.hb-support-compact + .hb-cocreate-menu--compact { border-block-start: 0; }
+
 html[data-style] .fusion-header .hb-cocreate-menu--compact > .hb-cocreate-trigger {
   justify-content: space-between;
   min-height: 44px;

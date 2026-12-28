@@ -51,6 +51,13 @@ function mount(section) {
   const shade = dialog.querySelector('.v7-discover-shade');
   const abort = new AbortController();
   const options = { signal: abort.signal };
+  // Browsers may consider a sliver of the next card visible when tabbing.
+  const grid = section.querySelector('.v7-modal-card-grid');
+  grid?.addEventListener('focusin', ({ target }) => {
+    if (target.matches(':focus-visible') && grid.scrollWidth > grid.clientWidth) {
+      target.closest('.v7-modal-card-slot')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+    }
+  }, options);
   for (const preview of section.querySelectorAll('.v7-shell-preview')) {
     syncFinishLoop(preview, options);
   }

@@ -182,17 +182,28 @@ body[data-page="reserve-v7"] .v7-main-menu-preferences [data-theme-toggle] {
 }
 body[data-page="reserve-v7"] .v7-main-menu-preferences [data-theme-toggle] svg { width: 21px; height: 21px; }
 @media (max-width: 700px) {
-  body[data-page="reserve-v7"] .v7-chapter-nav { top: 12px; left: 12px; right: 12px; gap: 9px; padding-inline: 9px; }
-  body[data-page="reserve-v7"] .v7-chapter-links {
-    position: static;
-    transform: none;
-    flex: 0 1 auto;
-    margin-left: auto;
-    width: max-content;
-    max-width: calc(100% - 49px);
-    gap: 20px;
+  body[data-page="reserve-v7"] .v7-chapter-nav {
+    --menu-gutter: clamp(38px, 11vw, 48px);
+    top: 12px;
+    inset-inline: clamp(8px, 3vw, 12px);
+    padding-inline: 4px;
   }
-  body[data-page="reserve-v7"] .v7-chapter-links a { font-size: 12px; }
+  body[data-page="reserve-v7"] .v7-main-menu-toggle {
+    width: min(40px, calc(var(--menu-gutter) - 4px));
+    padding-inline: 6px;
+  }
+  /* Match the space reserved for the menu on both sides of the links. */
+  body[data-page="reserve-v7"] .v7-chapter-links {
+    width: 360px;
+    max-width: calc(100% - 2 * var(--menu-gutter));
+    gap: 0;
+  }
+  body[data-page="reserve-v7"] .v7-chapter-links a {
+    flex: 1 0 auto;
+    justify-content: center;
+    font-size: clamp(11px, 3vw, 13px);
+    letter-spacing: -.015em;
+  }
   body[data-page="reserve-v7"] .v7-main-menu-panel { top: 82px; left: 12px; width: min(390px, calc(100vw - 24px)); }
 }
 @media (prefers-reduced-motion: reduce) {
