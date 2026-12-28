@@ -72,11 +72,16 @@ function comparisonBody(){
 function renderKitArt(host,kit,showTitle=false){
  const customImage=host.getAttribute('data-'+kit.id+'-image');
  const image=(src,part)=>`<img class="v7-kit-art-${part}" src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async">`;
+ const scene = new URLSearchParams(location.search).get('kit-art');
+ const variant = !customImage && /^0[1-3]$/.test(scene) ? scene : '';
+ const product = variant === '01' ? image(host.dataset.compareBody,'body') : image(host.dataset.compareSirius,'sirius');
+ const flatlay = kit.id === 'starter' ? host.dataset.compareStarter : host.dataset.compareEssentials;
  const extras=kit.id==='essentials'&&!customImage
   ?`${image(host.dataset.compareController,'controller')}${image(host.dataset.compareBattery,'battery')}${image(host.dataset.compareDock,'dock')}`
   :'';
+ const artwork = customImage ? image(customImage,'custom') : variant === '02' ? image(flatlay,'flatlay') : product+extras;
  return `<div class="v7-kit-art v7-kit-art--${kit.id}">
-  <div class="v7-kit-art-products">${customImage?image(customImage,'custom'):`${image(host.dataset.compareSirius,'sirius')}${extras}`}</div>
+  <div class="v7-kit-art-products" data-kit-art="${variant}">${artwork}</div>
   ${showTitle?`<h4>${escapeHtml(kit.name)}</h4>`:''}
  </div>`;
 }

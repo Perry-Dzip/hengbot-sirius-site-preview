@@ -163,9 +163,11 @@ body[data-page=home] .home-signup-light--one {
   left:-30%;
   top:22%;
   opacity:.8;
-  background:radial-gradient(ellipse at 47% 67%,#a40c277a 0%,#690e2838 35%,#350d1814 59%,transparent 75%);
+  background:
+    radial-gradient(ellipse 34% 38% at 61% 47%,#990f246e,#680e212e 53%,transparent),
+    radial-gradient(ellipse 26% 18% at 37% 63%,#cb122450,transparent);
   filter:blur(36px);
-  animation:home-signup-flow 21s ease-in-out infinite alternate;
+  animation:home-signup-flow 29s ease-in-out -8s infinite alternate;
 }
 body[data-page=home] .home-signup-light--two {
   width:130%;
@@ -174,10 +176,12 @@ body[data-page=home] .home-signup-light--two {
   top:31%;
   opacity:.65;
   border-radius:50%;
-  background:radial-gradient(ellipse at center,#cf163d5e 0%,#aa11222a 28%,transparent 68%);
-  filter:blur(52px);
+  background:
+    radial-gradient(ellipse 36% 20% at 39% 42%,#d91a3573,#b311282e 52%,transparent),
+    radial-gradient(ellipse 29% 39% at 53% 47%,#94142763,transparent);
+  filter:blur(44px);
   transform:rotate(-16deg);
-  animation:home-signup-ribbon 27s ease-in-out infinite alternate;
+  animation:home-signup-ribbon 23s ease-in-out -16s infinite alternate;
 }
 body[data-page=home] .home-signup-light--three {
   width:100%;
@@ -185,10 +189,12 @@ body[data-page=home] .home-signup-light--three {
   left:-24%;
   top:40%;
   opacity:.3;
-  background:radial-gradient(ellipse at center,#e5b8be28 0%,#c9a6af0a 34%,transparent 66%);
+  background:
+    radial-gradient(ellipse 33% 13% at 62% 44%,#fa3e439e,transparent),
+    radial-gradient(ellipse 20% 32% at 45% 59%,#bc192979,transparent);
   filter:blur(32px);
   transform:rotate(-24deg);
-  animation:home-signup-sheen 19s ease-in-out infinite alternate;
+  animation:home-signup-sheen 17s ease-in-out -3s infinite alternate;
 }
 body[data-page=home] .home-signup-1107.is-live .home-signup-light{animation-play-state:running!important}
 body[data-page=home] .home-signup-grain {
@@ -225,6 +231,9 @@ body[data-page=home] .home-signup-copy>p {
 }
 body[data-page=home] .home-signup-form {
   display:block;
+  min-width:0;
+  scroll-margin-top:110px;
+  color-scheme:dark;
   border:1px solid #ffffff15;
   border-radius:30px;
   background:#18171b78;
@@ -239,6 +248,8 @@ body[data-page=home] .home-signup-input-row {
   align-items:center;
   gap:20px;
   width:100%;
+  padding-bottom:14px;
+  border-bottom:1px solid rgb(255 255 255 / .24);
 }
 body[data-page=home] .home-signup-input-row input {
   width:100%;
@@ -274,7 +285,7 @@ body[data-page=home] .home-signup-input-row button:hover svg{transform:translate
 body[data-page=home] .home-signup-input-row button:active{transform:scale(.94)}
 body[data-page=home] .home-signup-input-row button:focus-visible{outline:2px solid #fff;outline-offset:5px}
 body[data-page=home] .home-signup-privacy {
-  margin:43px 0 0;
+  margin:21px 0 0;
   max-width:44ch;
   color:#b9b3b8;
   font:400 14px/1.65 var(--design-body);
@@ -345,9 +356,23 @@ html[data-style] .home-footer-1107>small {
   color:#8e8b93;
   font:400 12px/1.5 var(--design-body);
 }
-@keyframes home-signup-flow{0%{transform:translate(-6%,3%) scale(1)}100%{transform:translate(14%,-7%) scale(1.16)}}
-@keyframes home-signup-ribbon{0%{transform:translate(-9%,3%) rotate(-18deg) scale(.9);opacity:.45}100%{transform:translate(3%,-8%) rotate(-8deg) scale(1.17);opacity:.8}}
-@keyframes home-signup-sheen{0%{transform:translate(-5%,8%) rotate(-24deg);opacity:.18}100%{transform:translate(13%,-6%) rotate(-15deg);opacity:.4}}
+@keyframes home-signup-flow {
+  0% {transform:translate(-8%,2%) rotate(-11deg) scale(1,.97)}
+  36% {transform:translate(6%,-6%) rotate(-18deg) scale(1.1,.86)}
+  73% {transform:translate(12%,5%) rotate(3deg) scale(.96,1.07)}
+  100% {transform:translate(4%,2%) rotate(-6deg) scale(1.12,.92)}
+}
+@keyframes home-signup-ribbon {
+  0% {transform:translate(-7%,3%) rotate(-18deg) scale(.97,1);opacity:.65}
+  48% {transform:translate(1%,-9%) rotate(-7deg) scale(1.19,.84);opacity:.86}
+  77% {transform:translate(-8%,1%) rotate(-13deg) scale(.92,1.12);opacity:.56}
+  100% {transform:translate(-13%,8%) rotate(-21deg) scale(1.08,.85);opacity:.75}
+}
+@keyframes home-signup-sheen {
+  0% {transform:translate(-2%,12%) rotate(-23deg);opacity:.28}
+  51% {transform:translate(12%,1%) rotate(-14deg) scale(1.07,.91);opacity:.46}
+  100% {transform:translate(24%,-7%) rotate(-20deg) scale(.94,1.15);opacity:.31}
+}
 
 @media(max-width:1050px) {
   html[data-style] body[data-page=home] #service .home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -370,7 +395,7 @@ html[data-style] .home-footer-1107>small {
   body[data-page=home] .home-signup-form{padding:24px 22px;border-radius:25px}
   body[data-page=home] .home-signup-input-row input{font-size:20px;padding:15px 0}
   body[data-page=home] .home-signup-input-row button{width:48px;height:48px;min-width:48px}
-  body[data-page=home] .home-signup-privacy{font-size:13px;margin-top:32px}
+  body[data-page=home] .home-signup-privacy{font-size:13px;margin-top:18px}
   body[data-page=home] .home-signup-status{font-size:13px}
   body[data-page=home] .home-signup-light--one{left:-50%;width:175%;top:30%}
   body[data-page=home] .home-signup-light--two{width:170%;left:-5%;top:40%;height:45%;filter:blur(34px)}

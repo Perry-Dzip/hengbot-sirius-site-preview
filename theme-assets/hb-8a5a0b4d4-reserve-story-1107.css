@@ -53,8 +53,7 @@
   transition: transform .65s var(--v7-ease);
 }
 
-.v7-companion .reserve-feature img,
-.v7-companion .reserve-feature-render svg {
+.v7-companion .reserve-feature img {
   display: block;
   width: 100%;
   height: 100%;
@@ -67,40 +66,28 @@
   mask-image: linear-gradient(transparent 18%, #000 64%);
 }
 
-.v7-companion .feature-ai .reserve-feature-render { inset: 5% 0 0; }
-.v7-companion .reserve-ai-pose {
-  display: block;
-  height: 100%;
+/* GIF only has binary alpha. Match the rendered contact shadows to the
+   studio surface, including in dark appearance, then dim both together. */
+.v7-companion :is(.feature-autonomy,.feature-bionic):has([data-feature-gif]) {
+  --feature-panel: #e5eaf2;
+  --reserve-text: #1e242d;
+  --reserve-muted: #4f5b6a;
+  background: var(--feature-panel);
 }
+html[data-appearance="dark"] .v7-companion :is(.feature-autonomy,.feature-bionic):has([data-feature-gif]) {
+  filter: brightness(.8);
+}
+.v7-companion .feature-ai .reserve-feature-render { inset: 5% 0 0; }
 .v7-companion .feature-ai .reserve-feature-render img {
   object-fit: cover;
   object-position: center top;
 }
-.v7-companion .feature-autonomy .reserve-feature-render {
-  inset: 0 3% 4% 17%;
+.v7-companion :is(.feature-senses, .feature-custom) .reserve-feature-render img {
+  object-fit: cover;
+  object-position: center bottom;
 }
-.v7-companion .feature-autonomy .reserve-feature-render::before {
-  content: "";
-  position: absolute;
-  bottom: 14%;
-  left: 0;
-  width: 9%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 25%, #ff8997, #de1536 40%, #8c051b 80%);
-  box-shadow: 3px 6px 6px -3px #0004;
-}
-.v7-companion .feature-bionic .reserve-feature-render { inset: -4% 0 -5%; }
-.v7-companion .feature-senses img { object-position: center bottom; }
-.v7-companion .feature-custom .reserve-feature-render {
-  inset: 0 auto auto -4%;
-  width: 150%;
-  aspect-ratio: 789 / 898;
-}
-.v7-companion .reserve-feature-render svg {
-  position: absolute;
-  inset: 0;
-}
+.v7-companion .reserve-feature-render img { position: absolute; inset: 0; }
+.v7-companion .reserve-feature-render img[hidden] { display: none; }
 
 .v7-companion .reserve-feature-copy {
   position: relative;
@@ -147,9 +134,13 @@
   outline-offset: 4px;
 }
 
-.v7-companion .reserve-feature:is(:hover, :focus-visible) .reserve-feature-render,
 .v7-companion .reserve-feature:is(:hover, :focus-visible) > img { transform: scale(1.035); }
-.v7-companion .reserve-feature:is(:hover, :focus) p { opacity: 1; transform: none; }
+/* Hovering the picture keeps its entire motion visible. The title reveals the details. */
+.v7-companion .reserve-feature-copy:hover p,
+.v7-companion .reserve-feature:focus-visible p,
+.v7-companion .reserve-feature.show-copy p { opacity: 1; transform: none; pointer-events: auto; }
+.v7-companion .reserve-feature p { pointer-events: none; }
+.v7-companion .reserve-feature-copy h3 { cursor: help; }
 .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(1) { grid-area: 1/1/7/5; }
 .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(2) { grid-area: 1/5/4/10; }
 .v7-companion .reserve-bento[data-card-count="6"] .reserve-feature:nth-child(3) { grid-area: 4/5/7/10; }
@@ -285,7 +276,7 @@ html[data-theme=dev] .v7-companion { background: #171a1f; color: #f4f4f2; }
     font-size: clamp(16px, 3.7vw, 24px);
   }
   .v7-companion .feature-ai .reserve-feature-render { top: 0; }
-  .v7-companion .feature-custom .reserve-feature-render { width: 184%; }
+  .v7-companion :is(.feature-autonomy,.feature-bionic) .reserve-feature-render { inset-inline: -10%; }
 }
 
 @media (max-width: 520px) {
@@ -298,6 +289,5 @@ html[data-theme=dev] .v7-companion { background: #171a1f; color: #f4f4f2; }
   .v7-companion .reserve-feature > img,
   .v7-companion .reserve-feature p { transition: none; }
   .v7-companion .reserve-feature:is(:hover, :focus-visible),
-  .v7-companion .reserve-feature:is(:hover, :focus-visible) .reserve-feature-render,
   .v7-companion .reserve-feature:is(:hover, :focus-visible) > img { transform: none; }
 }

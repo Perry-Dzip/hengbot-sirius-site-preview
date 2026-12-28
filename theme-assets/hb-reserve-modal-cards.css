@@ -239,15 +239,15 @@ html[data-appearance="light"] .v7-discover-shade {
     object-fit: contain;
     pointer-events: none;
   }
-  /* Only the selected video intersects the viewport, so the shared film
-     observer loads it on demand and pauses the previous finish. */
+  /* Keep all four frames decoded and stacked. A switch only changes opacity. */
+  .v7-modal-card-art:has(.v7-shell-preview) video.v7-shell-render { display:block; opacity:0; }
   .v7-modal-card-art:has(.v7-shell-preview input:not([value="black"]):checked) video:not([data-finish]) {
-    display: none;
+    opacity: 0;
   }
   .v7-modal-card-art:has(input[value="pearl"]:checked) [data-finish="pearl"],
   .v7-modal-card-art:has(input[value="racing"]:checked) [data-finish="racing"],
   .v7-modal-card-art:has(input[value="sakura"]:checked) [data-finish="sakura"] {
-    display: block;
+    opacity: 1;
   }
   .v7-shell-preview {
     position: absolute;

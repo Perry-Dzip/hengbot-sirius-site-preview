@@ -1,0 +1,49 @@
+/* The workbench and in-page previews share the same composition. */
+.v7-kit-art-products[data-kit-art^="0"] {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  aspect-ratio:1.78;
+  margin:0 0 10px;
+  border-radius:clamp(8px,1vw,16px);
+  background:linear-gradient(155deg,#f5f6f9,#e5e9ee);
+  box-shadow:inset 0 0 0 1px #20263308;
+}
+.v7-kit-art-products[data-kit-art^="0"] img {
+  position:absolute;
+  display:block;
+  inset:auto;
+  width:auto;
+  height:auto;
+  max-width:none;
+  object-fit:contain;
+  filter:none;
+  rotate:0deg;
+}
+.v7-kit-art-products[data-kit-art="01"] .v7-kit-art-body {
+  left:2%;
+  bottom:0;
+  width:56.25%;
+  height:100%;
+}
+.v7-kit-art--starter [data-kit-art="01"] .v7-kit-art-body { left:21.875%; }
+.v7-kit-art-products[data-kit-art="01"] .v7-kit-art-controller { top:15%; left:61%; width:27%; height:38%; }
+.v7-kit-art-products[data-kit-art="01"] .v7-kit-art-battery { top:58%; left:61%; width:12%; height:26%; }
+.v7-kit-art-products[data-kit-art="01"] .v7-kit-art-dock { top:57%; left:75%; width:15%; height:32%; }
+.v7-kit-art-products[data-kit-art="01"] img:not(.v7-kit-art-body) { filter:drop-shadow(0 2px 2px #16283d1c); }
+.v7-kit-art-products[data-kit-art="02"] { aspect-ratio:1.32; background:#eeeae6; }
+.v7-kit-art-products[data-kit-art="02"] .v7-kit-art-flatlay { inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 56%; }
+.v7-kit-art-products[data-kit-art="03"] {
+  background:radial-gradient(ellipse at 15% 5%,#727c87,#393f48 59%,#1e242b);
+}
+.v7-kit-art-products[data-kit-art="03"] .v7-kit-art-sirius { width:77%; bottom:0; left:-12%; }
+.v7-kit-art--starter [data-kit-art="03"] .v7-kit-art-sirius { left:7%; }
+.v7-kit-art-products[data-kit-art="03"] img:not(.v7-kit-art-sirius) {
+  background:#eff2f6;
+  box-sizing:border-box;
+  border-radius:9%;
+  padding:2.5%;
+}
+.v7-kit-art-products[data-kit-art="03"] .v7-kit-art-controller { top:7%; left:68%; width:28%; height:45%; }
+.v7-kit-art-products[data-kit-art="03"] .v7-kit-art-battery { top:55%; left:68%; width:13%; height:38%; }
+.v7-kit-art-products[data-kit-art="03"] .v7-kit-art-dock { top:55%; left:83%; width:13%; height:38%; }

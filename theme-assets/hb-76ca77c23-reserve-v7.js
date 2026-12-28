@@ -1,6 +1,6 @@
 import { bindSpringScroll, installSpringPress, reducedMotion } from "./hb-b665df3ac-spring-motion.js";
 installSpringPress();
-const commerceReady=import("./hb-bc44a1a92-reserve-v7-commerce.js");
+const commerceReady=import("./hb-bc44a1a92-reserve-v7-commerce.js?v=fbac83e54d50");
 commerceReady.then(()=>window.ReserveV7Commerce?.setLanguage(lang)).catch(error=>console.error('Commerce preview unavailable',error));
 
 const root=document.documentElement;
@@ -41,7 +41,7 @@ function mountFilms(scope) {
  for(const video of scope.querySelectorAll('video[data-film]')){
   if(videos.has(video))continue;
   const controller=new AbortController();
-  const observer=video.closest('.v7-media-loop')?cardFilmObserver:filmObserver;
+  const observer=video.parentElement.querySelector('.v7-shell-preview')?finishObserver:video.closest('.v7-media-loop')?cardFilmObserver:filmObserver;
   const {signal}=controller;
   videos.set(video,{controller,observer});
   prepareFilm(video);
@@ -75,6 +75,7 @@ function updateFilmVisibility(entries){
  }
 }
 const filmObserver=new IntersectionObserver(updateFilmVisibility,{rootMargin:'120px',threshold:.02});
+const finishObserver=new IntersectionObserver(updateFilmVisibility,{rootMargin:'80px 0px 720px',threshold:.02});
 const cardFilmObserver=new IntersectionObserver(updateFilmVisibility,{threshold:.02});
 mountFilms(document);
 function updateMedia(force=false){for(const video of videos.keys()){prepareFilm(video,force);playVisible(video)}}

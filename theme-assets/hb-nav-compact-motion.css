@@ -103,3 +103,66 @@ html[data-style]:not([data-hb-pointer]) body :is(.fusion-header, .v7-main-menu-p
 }
 
 html[data-style] body .fusion-header #mobile-links > a { text-transform: uppercase; }
+
+/* The chapter menu borrows the entire group so all three controls stay together. */
+html[data-style] body :is(.fusion-header, .v7-main-menu-preferences) .appearance-control {
+  display: flex;
+  align-items: center;
+  gap: clamp(0px, 0.4vw, 6px);
+}
+html[data-style] body .appearance-control .hb-shop-icon {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  text-decoration: none;
+  color: var(--header-ink, var(--v7-nav-ink, currentColor));
+  transition: color .32s ease, background-color .2s ease;
+}
+html[data-style] body .appearance-control .hb-shop-icon:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+html[data-style]:not([data-hb-pointer]) body .appearance-control .hb-shop-icon:focus-visible {
+  box-shadow: 0 3px var(--hb-nav-red) !important;
+}
+.hb-cart-link > span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  top: 1px;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 3px;
+  font: 600 10px/1 var(--design-body, sans-serif);
+  background: #bd0023;
+  color: white;
+  border-radius: 16px;
+}
+/* Give the toolbar its own minimum width before the home menu collapses. */
+@media (min-width: 701px) and (max-width: 1000px) {
+  html[data-style] body[data-page="home"] .fusion-header {
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  }
+}
+@media (min-width: 701px) and (max-width: 780px) {
+  html[data-style] body[data-page="home"] .fusion-header > .site-nav {
+    gap: 12px !important;
+  }
+  html[data-style] body[data-page="home"] .fusion-header > .site-nav :is(.hb-support-trigger, .hb-cocreate-trigger),
+  html[data-style] body[data-page="home"] .fusion-header > .site-nav > a {
+    font-size: 13px !important;
+  }
+}
+@media (max-width: 365px) {
+  html[data-style] body .fusion-header .header-controls .appearance-control { gap: 0; }
+  html[data-style] body .fusion-header .header-controls .appearance-control > :is(.hb-shop-icon, [data-theme-toggle]) {
+    width: clamp(36px, 12vw, 43px);
+    min-width: 0;
+  }
+}

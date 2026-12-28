@@ -184,7 +184,6 @@ body[data-page="reserve-v7"] #v7-commerce.hb-buying-guide{--hb-muted:var(--reser
 #home-newsroom .home-newsroom-grid {grid-template-columns:repeat(4,minmax(0,1fr));max-width:1600px;gap:clamp(16px,1.9vw,32px)}
 #home-newsroom .home-newsroom-card h3{font-size:clamp(17px,1.36vw,24px);line-height:1.38;text-wrap:pretty}
 #home-newsroom .home-newsroom-card time{margin:20px 0 12px}
-#home-signup .home-signup-form .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:100px;background:white;color:#1e242d;padding:12px 28px}
 .hb-reading{padding:clamp(110px,10vw,180px) 0 88px}
 .hb-reading>header,.hb-reading>footer{width:min(1160px,89vw);margin-inline:auto}
 .hb-reading>header{margin-bottom:50px}
@@ -230,9 +229,6 @@ body:is([data-page="article"],[data-page="directory"],.service-page)>.skip:focus
 .hb-basic-kits th,.hb-basic-kits td{border-bottom:1px solid currentColor;padding:12px 6px}
 .hb-basic-kits a{text-decoration:underline}
 
-#home-signup .home-signup-form{padding:0;background:none;box-shadow:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
-#home-signup .home-signup-form .btn{font-size:16px;min-height:52px}
-@media(min-width:761px){#home-signup .home-signup-form{justify-self:center}}
 
 @media(max-width:440px){
   body[data-page="reserve-v7"] .v7-chapter-links{gap:clamp(9px,calc(16vw - 48px),16px)}

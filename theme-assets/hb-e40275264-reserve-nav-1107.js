@@ -58,7 +58,7 @@ import { createSpring } from "./hb-b665df3ac-spring-motion.js";
     const preferences = document.createElement('div');
     preferences.className = 'v7-main-menu-preferences';
     preferences.setAttribute('role', 'group');
-    preferences.setAttribute('aria-label', 'Appearance');
+    preferences.setAttribute('aria-label', 'Account, cart and appearance');
     panel.append(preferences);
     bar.after(panel);
     const panelSpring = createSpring(amount => {
@@ -179,7 +179,7 @@ import { createSpring } from "./hb-b665df3ac-spring-motion.js";
       const zh = isChinese();
       bar.setAttribute('aria-label', zh ? '页面目录' : 'On this page');
       panel.setAttribute('aria-label', zh ? '主导航' : 'Main navigation');
-      preferences.setAttribute('aria-label', zh ? '明暗模式' : 'Appearance');
+      preferences.setAttribute('aria-label', zh ? '账户、购物车和明暗模式' : 'Account, cart and appearance');
       syncMenuLabel();
       home.textContent = zh ? '首页' : 'Home';
       links.forEach((link, index) => { link.textContent = sections[index][zh ? 2 : 1]; });

@@ -9,31 +9,18 @@ function moveCard(parent, card) {
   else parent.append(card);
 }
 
-// All finishes use the same camera and 151-frame idle loop. Keep the pose
-// on a switch, including when the selected film is still waiting for media.
+// Each finish has the same 151-frame loop. Align late decoders in the
+// background. Never issue a seek or reload in the radio change handler.
 function syncFinishLoop(preview, options) {
-  const videos = new Map();
-  for (const video of preview.parentElement.querySelectorAll('video[data-film]')) {
-    videos.set(video.dataset.finish || 'black', video);
+  const videos = [...preview.parentElement.querySelectorAll('video[data-film]')];
+  for (const video of videos) {
+    video.addEventListener('playing', () => {
+      const leader = videos.find(v => v !== video && v.readyState >= 3 && !v.paused && !v.seeking);
+      if (!leader || !video.duration || reducedMotion()) return;
+      const delta = Math.abs(leader.currentTime - video.currentTime);
+      if (Math.min(delta, video.duration - delta) > .09) video.currentTime = leader.currentTime % video.duration;
+    }, options);
   }
-  if (videos.size < 2) return;
-  let current = videos.get(preview.querySelector('input:checked')?.value);
-  let time = 0;
-  function seek(video) {
-    if (video === current && video.duration > 0 && !reducedMotion()) {
-      video.currentTime = time % video.duration;
-    }
-  }
-  for (const video of videos.values()) {
-    video.addEventListener('loadedmetadata', () => seek(video), options);
-  }
-  preview.addEventListener('change', event => {
-    const selected = videos.get(event.target.value);
-    if (!selected || selected === current) return;
-    if (current?.readyState >= 1) time = current.currentTime;
-    current = selected;
-    if (current.readyState >= 1) seek(current);
-  }, options);
 }
 
 function sampleCard(card) {

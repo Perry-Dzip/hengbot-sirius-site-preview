@@ -37,18 +37,73 @@
     return;
   }
 
-  // The pose review links select an alternate render only for this visit.
-  const pose = url.searchParams.get('ai-pose');
-  const artwork = document.querySelector('#reserve-features .reserve-ai-pose');
-  if (artwork) {
-    const still = artwork.querySelector('source');
-    const img = artwork.querySelector('img');
-    if (/^0[2-6]$/.test(pose)) {
-      still.srcset = still.srcset.replace('hb-ai-pose-01', 'hb-ai-pose-' + pose);
-      img.src = img.src.replace('hb-ai-pose-01', 'hb-ai-pose-' + pose);
+  // Keep the poster in place while the GIF loads. Removing its layer on exit
+  // lets browsers stop animation and always restores an exact still frame.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const featureCards = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (!entry.isIntersecting) featureCards.get(entry.target)?.stop();
+  });
+  function mountFeatures(scope) {
+    for (const poster of scope.querySelectorAll('#reserve-features [data-feature-gif]')) {
+      const card = poster.closest('.reserve-feature');
+      if (featureCards.has(card)) continue;
+      const key = poster.dataset.feature;
+      const choice = url.searchParams.get(key === 'ai' ? 'ai-pose' : key);
+      if (key === 'ai' && /^0[1-5]$/.test(choice)) {
+        const name = 'hb-ai-pose-' + choice;
+        poster.dataset.featureGif = poster.src.replace('hb-feature-ai-06.webp', name + '.webp');
+        poster.src = poster.src.replace('hb-feature-ai-06.webp', name + '-still.webp');
+      } else if (['autonomy','bionic'].includes(key) && /^0[23]$/.test(choice)) {
+        poster.src = poster.src.replace(key + '-01', key + '-' + choice);
+        poster.dataset.featureGif = poster.dataset.featureGif.replace(key + '-01', key + '-' + choice);
+      }
+      let motion;
+      function stop() {
+        motion?.remove();
+        motion = null;
+        poster.hidden = false;
+        card.classList.remove('show-copy');
+      }
+      function play() {
+        if (motion || reduce.matches || document.documentElement.dataset.reduce === 'true') return;
+        const gif = motion = new Image();
+        gif.alt = '';
+        gif.onload = () => {
+          if (motion !== gif) return;
+          poster.after(gif);
+          poster.hidden = true;
+        };
+        gif.onerror = () => { if (motion === gif) stop(); };
+        gif.src = poster.dataset.featureGif;
+      }
+      card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(); });
+      card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') stop(); });
+      card.addEventListener('focus', () => { if (card.matches(':focus-visible')) play(); });
+      card.addEventListener('blur', stop);
+      card.addEventListener('pointerup', e => {
+        if (e.pointerType === 'mouse') return;
+        if (e.target.closest('.reserve-feature-copy')) card.classList.toggle('show-copy');
+        else motion ? stop() : play();
+      });
+      card.addEventListener('keydown', e => { if (e.key === 'Escape') stop(); });
+      featureCards.set(card, {stop});
+      observer.observe(card);
     }
-    if (document.documentElement.dataset.reduce === 'true') still.media = 'all';
   }
+  mountFeatures(document);
+  document.addEventListener('shopify:section:load', e => mountFeatures(e.target));
+  document.addEventListener('shopify:section:unload', e => {
+    for (const [card, state] of featureCards) if (e.target.contains(card)) {
+      state.stop();
+      observer.unobserve(card);
+      featureCards.delete(card);
+    }
+  });
+  const stopFeatures = () => featureCards.forEach(state => state.stop());
+  reduce.addEventListener('change', stopFeatures);
+  new MutationObserver(stopFeatures).observe(document.documentElement, {attributes:true, attributeFilter:['data-reduce']});
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopFeatures(); });
 
   function previewKit(option, pad, show) {
     const gallery = option.closest('#overview')?.querySelector('.reserve-gallery');
@@ -146,7 +201,7 @@
   // Keep native details usable without scripts. Reserve one answer's height so
   // the page end stays put. Additional answers can still grow the column.
   const slides = new WeakMap();
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
   function sizeQuestions() {
     const list = document.querySelector('.hb-questions');
     if (!list) return;
