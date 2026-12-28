@@ -138,27 +138,24 @@ html[data-style] .home-stack .home-stack-copy p {
   html[data-style] .home-stack .home-stack-copy p { font-size: 15px; }
 }
 
-/* On tall screens keep both subjects in the frame. The caption can grow below the photo. */
+/* Portrait: keep captions inside the picture and the two subjects together. */
 @media (orientation: portrait) {
   .home-stack-card {
-    --scene-height: 98vw;
-    --scene-overlap: clamp(36px, 8vw, 72px);
-    box-sizing: border-box;
-    min-height: 0;
-    padding-top: calc(var(--scene-height) - var(--scene-overlap));
+    min-height: min(84vw, calc(100svh - var(--stack-top)));
   }
-  .home-stack-card--controls { --scene-height: 91vw; }
-  .home-stack-card--hello { --scene-height: 84vw; }
-  .home-stack-card--quiet { --scene-height: 85vw; --stack-x: 5%; }
-  .home-stack-card--breakfast { --scene-height: 74vw; --stack-x: 62%; }
-  .home-stack-card picture { height: var(--scene-height); }
+  .home-stack-card--play { --stack-x: 54%; }
+  .home-stack-card--controls { --stack-x: 50%; }
+  .home-stack-card--hello { --stack-x: 59%; }
+  .home-stack-card--quiet { --stack-x: 2%; }
+  .home-stack-card--breakfast { --stack-x: 67%; }
   .home-stack-card::after,
   .home-stack-card:last-child::after {
-    height: calc(var(--scene-height) + 1px);
-    background: linear-gradient(to top, #08090b, rgb(8 9 11 / .64) var(--scene-overlap), transparent 34%);
+    background: linear-gradient(to top, rgb(8 9 11 / .92), rgb(8 9 11 / .60) 20%, transparent 49%);
   }
-  .home-stack-copy { padding-bottom: clamp(24px, 6vw, 44px); }
+  .home-stack-copy { padding-bottom: clamp(20px, 6.3vw, 44px); }
+  .home-stack-card .home-stack-caption { font-size: clamp(29px, 8.3vw, 52px); }
 }
+
 
 @media (orientation: landscape) {
   html[data-style] .home-stack .home-stack-card--quiet .home-stack-copy p { max-width: 38vw; }
