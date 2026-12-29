@@ -20,12 +20,6 @@ body #detail-reference{display:flex;align-items:center;gap:12px;cursor:zoom-in;m
 #compare:has(.gallery>img:only-child){width:min(94vw,950px)}
 #compare .gallery>img:only-child{grid-column:1/-1;height:min(70vh,660px);object-fit:contain;border-radius:10px;background:white}
 .hb-x-notes{min-width:0}
-.hb-x-prior{margin:0 0 12px;font-size:14px}
-.hb-x-prior summary{cursor:pointer;line-height:1.5;color:var(--muted)}
-.hb-x-prior p,.hb-x-sheet .hb-x-old-text{
-  white-space:pre-line;overflow-wrap:anywhere;background:#f3f5f7;color:var(--ink);
-  line-height:1.55;font-size:14px;border-radius:10px;padding:12px 14px;margin:8px 0 14px;
-}
 body .hb-x-notes>.row{margin-bottom:12px}
 body .hb-x-notes .hb-x-all{border:none;font-size:13px;color:var(--red);padding:6px 0;background:transparent}
 .hb-x-subnav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;background:#eaecef;border-radius:10px;margin:0 0 13px}
@@ -35,14 +29,16 @@ body .hb-x-subnav button[data-chosen=true]:after{content:"✓";color:var(--red);
 body .hb-x-options button{
   border:1px solid var(--line);border-radius:10px;background:white;width:100%;
   min-height:67px;padding:11px 12px;display:grid;align-items:center;text-align:left;gap:11px;
-  grid-template-columns:24px 1fr 16px;margin-bottom:8px;
+  grid-template-columns:20px 1fr;position:relative;margin-bottom:8px;
 }
 body .hb-x-options button[aria-pressed=true]{border-color:#20252d;background:#f2f4f6}
 body .hb-x-options button:hover{background:#f3f5f8}
-body .hb-x-options :is(b,small){display:block;line-height:1.32}
+body .hb-x-options :is(b,small){display:block;line-height:1.38;text-wrap:pretty}
+body .hb-x-options :lang(zh-CN) small{line-height:1.52}
 .hb-x-options b{font-size:16px;font-weight:500}
 .hb-x-options small{font-size:13px;margin-top:4px;color:var(--muted)}
-.hb-x-options .check{color:var(--red)}
+.hb-x-options .no{align-self:start;line-height:1.65}
+.hb-x-options .check{position:absolute;top:34px;left:13px;color:var(--red)}
 .hb-x-options .no{font-size:13px}
 .hb-x-notes .meta{margin:9px 0}
 .hb-x-sheet{grid-column:1/-1}

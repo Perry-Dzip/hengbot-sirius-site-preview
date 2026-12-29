@@ -14,130 +14,130 @@
   const catalog={
     "body": [
       [
-        "Why does Sirius look like a dog?",
-        "A gently curved back and a narrow waist give Sirius a dog’s silhouette.",
-        "为什么 Sirius 看起来像小狗？",
-        "背部微微拱起，腰身向内收。从侧面看，一眼就能认出小狗的轮廓。"
+        "A dog’s silhouette, even at rest.",
+        "A full chest, a tucked waist and a gentle curve from shoulders to hips give Sirius the familiar profile of a dog.",
+        "站着不动，也像只小狗。",
+        "饱满的胸廓向腰间收紧，肩到胯之间的背线微微起伏，勾出小狗熟悉的侧影。"
       ],
       [
-        "Why does the shell curve here?",
-        "It curves around the shoulders so the front legs can swing freely.",
-        "肩膀这里为什么要收进去？",
-        "外壳沿着肩关节向内收，给前腿留出前后摆动的空间。"
+        "That ready-to-run look.",
+        "The chest sits forward between the shoulders. The belly tucks up toward the back legs, like a dog poised to sprint.",
+        "像小狗一样，随时要起跑。",
+        "胸部向前挺，腹线向后腿收起，像小狗把身体微微前倾、准备起跑的样子。"
       ],
       [
-        "Ready to run?",
-        "A raised chest and tucked waist make Sirius look ready to run.",
-        "站着，也像要起跑。",
-        "Sirius 挺着胸，腰身收紧。隔着客厅看过去，就像小狗正准备往前跑。"
+        "Room for a longer stride.",
+        "The shell curves in behind the shoulders, leaving space for each front leg to swing back under the body.",
+        "迈开步子，前腿有余地。",
+        "肩部后方的外壳向内收，给前腿留出空间。迈步时，前爪能自然地摆回身体下方。"
       ],
       [
-        "Is Sirius easy to carry?",
-        "Sirius weighs about 1 kg (2.2 lb) without the battery.",
-        "抱着它会很重吗？",
-        "不含电池，Sirius 约重 1 千克。"
+        "A familiar shape from above.",
+        "Look down as Sirius walks past. The body tapers behind the shoulders and widens again at the hips, just like a dog’s.",
+        "从脚边走过，一眼就认得。",
+        "低头看，机身从两肩向腰部收窄，到后胯又舒展开来。小狗走过你脚边时，也是这样的轮廓。"
       ],
       [
-        "How does it keep its balance?",
-        "A sensor detects a tilt and helps Sirius adjust its stance.",
-        "脚下晃了，它怎么站稳？",
-        "机身里的传感器能察觉倾斜，Sirius 会随之调整站姿。"
+        "A little dog for a small space.",
+        "A curved back, a narrow waist and a tail that curls up give Sirius a dog’s proportions in a body you can lift with one hand.",
+        "一手能抱起的小狗。",
+        "弧形的背、收紧的腰、向上翘的尾巴。小到一只手能托起，机身依然保留了狗狗的比例。"
       ]
     ],
     "leg": [
       [
-        "Does Sirius move like a dog?",
-        "Sirius bows with its front legs bent and hips high, inviting you to play.",
-        "它的动作哪里像小狗？",
-        "前腿弯下，胸口伏低，后腿还撑着。小狗邀你玩时，就是这个姿势。"
+        "An invitation to play.",
+        "Sirius bends both front legs to lower its chest while its hind legs keep its hips high, just like a dog inviting you to play.",
+        "一俯身，就知道它想玩。",
+        "前后腿能分别屈伸。前腿一弯，胸口就低下去，后腿仍撑着胯部，正是小狗邀你玩的姿势。"
       ],
       [
-        "Can Sirius crouch?",
-        "Sirius bends all four legs together to lower its body and steady itself.",
-        "它能蹲低一点吗？",
-        "四条腿一起弯，整个身体就降了下来。脚下晃动时，它能站得更稳。"
+        "A spring in every step.",
+        "The links pivot like a dog’s shoulder and elbow. The front leg folds to lift the paw, then reaches forward for the next step.",
+        "抬爪、迈步，都像小狗。",
+        "前腿连杆模仿狗狗肩关节和肘关节的配合。抬爪时屈肘收腿，迈步时肩部向前摆，前爪再伸出去。"
       ],
       [
-        "What makes each step look natural?",
-        "The joints fold as each paw lifts and extend as it lands.",
-        "为什么走起路来自然？",
-        "抬爪时，腿上的连杆跟着折起。爪子往前落，腿也随之伸开。"
+        "A paw held out to you.",
+        "Three powered joints let each front leg lift, bend and reach toward your hand for a shake.",
+        "伸出手，它也能递来一只爪。",
+        "前腿的三个关节一起配合，前爪就能抬起来，弯一弯，再伸到你的手边。"
       ],
       [
-        "Can it step sideways?",
-        "Each leg can swing out to the side so Sirius can sidestep without turning.",
-        "能横着走吗？",
-        "能。腿部关节能向外摆，Sirius 不用先转身就能往旁边挪一步。"
+        "A trot you’ll recognize.",
+        "A front paw lifts with the opposite back paw. Sirius alternates these diagonal pairs in the same rhythm as a trotting dog.",
+        "小跑起来，步点也像狗狗。",
+        "一只前爪和对侧后爪同时抬起，再换另一对。四条腿交替配合，跑出小狗熟悉的节奏。"
       ],
       [
-        "What can each leg do?",
-        "Three degrees of freedom let each leg reach forward, step sideways and crouch.",
-        "一条腿能往几个方向动？",
-        "每条腿有三个自由度，能往前迈、往旁边挪，也能弯下来伏低身体。"
+        "Steady on all fours.",
+        "Each leg can bend by a different amount. As the floor tilts, Sirius lowers one side and extends the other to stay level.",
+        "脚下有起伏，身体也能稳。",
+        "四条腿可以各自调整弯曲的幅度。脚下的平台倾斜时，一侧收腿，另一侧伸展，尽量保持机身平稳。"
       ]
     ],
     "head": [
       [
-        "Can a robot dog look curious?",
-        "Sirius turns its head, and the eyes on its screen glance your way.",
-        "机器狗也会好奇地看我吗？",
-        "Sirius 转过头，面屏上的眼睛跟着朝你这边瞄了一眼。"
+        "Show Sirius what you mean.",
+        "The camera sees the toy in your hand. Two microphones pick up your words. The AI chip helps Sirius connect the two.",
+        "举起玩具，它就有了话题。",
+        "摄像头拍到你手里的玩具，双麦克风拾取你的声音。AI 芯片帮 Sirius 把你的话和眼前的玩具联系起来。"
       ],
       [
-        "Can it look up at me?",
-        "The neck turns and tilts so Sirius can look up without taking a step.",
-        "它能抬头看我吗？",
-        "头部能上下摆动，也能左右转。Sirius 四只爪子站在原地，就能抬头看你。"
+        "A face you can talk to.",
+        "An AI chip helps process what the camera sees and the microphones hear. The eyes on the screen give Sirius a way to respond.",
+        "面对面，聊聊眼前的事。",
+        "AI 芯片协助处理摄像头拍到的画面和麦克风收到的声音。你说话时，还能看到面屏上的眼神变化。"
       ],
       [
-        "What happens when I tap its face?",
-        "Tap to change the expression. Press and hold to open the menu.",
-        "摸摸它的脸，会怎样？",
-        "轻点面屏就能换个表情。按住一会儿，还能打开菜单。"
+        "A view from a dog’s height.",
+        "The camera below the eyes puts a ball on the floor in view. Twin microphones and the AI chip help Sirius follow your words.",
+        "蹲下来，和它看同一个世界。",
+        "把球放在地上，双眼下方的镜头正好能看见。麦克风收下你的话，AI 芯片协助处理语音。"
       ],
       [
-        "What does Sirius do at rest?",
-        "Even when Sirius sits still, you can see it blink on the 1.83-inch screen.",
-        "坐着不动，也有小表情。",
-        "Sirius 安静地坐着，1.83 英寸面屏上的眼睛还会轻轻眨一下。"
+        "Show off your latest print.",
+        "Hold up a 3D print. The camera captures its shape, the microphones pick up your words and the AI chip helps link the two.",
+        "刚打印好，就能拿给它看。",
+        "把刚做好的模型举到镜头前，边展示边说。AI 芯片帮助处理摄像头拍到的画面和双麦克风收录的语音。"
       ],
       [
-        "Can I see what Sirius sees?",
-        "The app shows a dog’s-eye view from the camera below the screen.",
-        "从它的视角看，家里什么样？",
-        "摄像头就在眼睛下方。打开 App，看看小狗视角里的客厅。"
+        "A closer look at small things.",
+        "An 8 MP camera captures what you show Sirius. Twin microphones pick up your voice, and the AI chip helps interpret both.",
+        "看得见你手里的小细节。",
+        "800 万像素摄像头拍下你展示的物件，双麦克风拾取声音，AI 芯片帮助处理画面和语音。"
       ]
     ],
     "battery": [
       [
-        "Can I swap the battery?",
-        "Yes. The battery slides out from underneath. The Essentials kit includes a spare.",
-        "电池能换吗？",
-        "能。电池从机身底部抽出，换上充好的就能接着玩。Essentials 套装含备用电池。"
+        "Back to play in one swap.",
+        "Switch Sirius off and slide the battery out from underneath. Put in a charged spare and you’re ready for another round.",
+        "换块电池，接着玩。",
+        "关机后，从机腹滑出电池，换上充好电的备用电池，再开机就能继续玩。"
       ],
       [
-        "Can I play while a spare charges?",
-        "With Essentials, you can play while the spare charges in the dock.",
-        "备用电池充电时还能玩吗？",
-        "Essentials 有两块电池和一个充电座。一块装在 Sirius 身上，另一块放在座上充电。"
+        "Play while the spare charges.",
+        "The Essentials kit comes with a spare battery and a dock. Charge one battery while Sirius runs on the other.",
+        "一块在充，一块在玩。",
+        "Essentials 套装配有备用电池和充电座。一块放在座上充电，另一块装在 Sirius 身上继续用。"
       ],
       [
-        "Where is the battery?",
-        "It slots underneath, keeping the back smooth from shoulders to tail.",
-        "电池藏在哪儿？",
-        "电池收在机身下方，从肩膀到尾巴，背部的弧线保持完整。"
+        "Steadier steps.",
+        "The battery fits under the belly, between all four legs. Keeping that weight low helps Sirius balance as it lifts a paw.",
+        "重心低一点，换步稳一点。",
+        "电池装在四腿之间，贴近机腹。把这份重量放低，Sirius 抬起一只爪子时就更容易保持平衡。"
       ],
       [
-        "How long can we play?",
-        "Expect about 40 to 60 minutes of active play, depending on the moves.",
-        "充一次电能玩多久？",
-        "持续活动约 40 至 60 分钟，具体时长取决于做哪些动作。"
+        "Time for one more take.",
+        "When a practice run drains the battery, switch Sirius off and swap in a charged pack before you film the next move.",
+        "再拍一条，不用等充电。",
+        "排练耗完电后，关机取出机腹的电池，换上充好电的那块，开机就能拍下一个动作。"
       ],
       [
-        "How long does charging take?",
-        "About 50 to 60 minutes with a 30 W PD charger.",
-        "充满电要多久？",
-        "用 30 W PD 充电器，充满一块电池约需 50 至 60 分钟。"
+        "A battery within easy reach.",
+        "The pack slides out of a compartment under the belly. The shell stays in place while you change batteries.",
+        "换电池，不用拆机身。",
+        "电池仓的开口在机腹。沿着滑槽取出电池，机身外壳可以留在原位。"
       ]
     ]
   };
@@ -162,10 +162,10 @@
       ]
     },
     head:{
-      lens:[122,224,0,62,18,132],size:212,turn:-38,duration:1.48,
+      lens:[126,224,0,62,18,139],size:229,turn:-32,duration:1.48,
       guides:[
         [[100,215,23],[0,0,64]], [[100,215,-23],[0,0,-64]],
-        [[138,219,0],[24,66,0]], [[100,185,0],[0,-22,0]]
+        [[100,185,0],[0,-22,0]]
       ]
     },
     battery:{
@@ -226,7 +226,7 @@
     lens[5]=mix(lens[5],view.size,open);
     if(target==='body'){lens[0]-=12*open;lens[1]+=15*open;lens[4]+=10*coast}
     if(target==='leg')lens[1]-=9*open;
-    if(target==='head'){lens[2]+=10*open;lens[4]-=6*coast}
+    if(target==='head'){lens[1]+=13*open;lens[2]+=6*open;lens[4]-=2*coast}
     if(target==='battery'){lens[1]-=33*open;lens[4]+=7*coast}
     const seconds=Math.max(0,elapsed-duration);
     const drift=ease(seconds/.58);
@@ -285,7 +285,7 @@
       [42128,47434,0,-31,0,.13],[47435,59299,0,-14,0,.09],
       [79665,81766,0,0,-21,.03], [81767,84122,0,0,21,.03],
       [84123,85088,0,0,45,.06], [85089,85886,0,0,64,0],
-      [85887,100017,10,32,0,.22],
+      [85887,100017,13,46,0,.18],
       [100018,101096,0,0,-45,.06], [101097,101786,0,0,-64,0],
       [239225,239227,0,0,45,.06], [239228,239230,0,0,-45,.06],
       [2255,5145,0,0,23,.09], [5146,7842,0,-9,15,.18], [7843,12664,0,-43,20,.01]
@@ -302,7 +302,7 @@
       [8295,10467,0,-9,-16,.18], [10468,12506,0,-22,15,.08],
       [12507,14069,0,0,78,.01], [42048,47125,-56,0,0,.06]
     ],
-    'screen-face':[[0,3881,24,66,0,.11],[3882,4089,25,5,0,.13]],
+    'screen-face':[[0,3881,28,97,0,.11],[3882,4089,55,9.7,0,.13]],
     '按钮橡胶':[[0,4863,0,65,0,.1],[4864,16948,-48,46,0,.04],[16949,19132,0,78,0,.08]],
     '红色塑胶':[[0,468,0,0,78,.01],[1445,1496,12,0,84,.08],[1497,1592,12,0,-84,.08]],
     '铆钉':[[4404,8807,0,-9,53,.02],[19776,20135,0,-10,-30,.13],[20136,20495,0,0,-30,.13]],
@@ -384,6 +384,75 @@
       solid.needsUpdate=true;
     }
   }
+  // The original product GLB contains the camera window but no PCB.
+  // This insert follows the engineering reference. Like the Inside chapter,
+  // the engraved package illustrates the function, not a production PCB.
+  function makeInsert(api, group) {
+    const board=group.getObjectByName('Mainboard');
+    const chip=group.getObjectByName('Processor');
+    const camera=group.getObjectByName('Optics');
+    const traces=group.getObjectByName('Mainboard_Trace').material;
+    const cover=group.getObjectByName('Processor_ChipCap').material;
+    group.scale.setScalar(.001);
+    group.visible=false;
+    group.userData.schematic=true;
+    // Use the same graphite finish and engraving as the SIRIUS chip study.
+    const mark=document.createElement('canvas');
+    mark.width=512;mark.height=576;
+    const ctx=mark.getContext('2d');
+    const metal=ctx.createLinearGradient(60,0,422,576);
+    metal.addColorStop(0,'#465260');metal.addColorStop(.53,'#111824');metal.addColorStop(1,'#2e3d50');
+    ctx.fillStyle=metal;ctx.fillRect(0,0,512,576);
+    ctx.lineWidth=4;ctx.strokeStyle='#8794a4';ctx.strokeRect(2,2,508,572);
+    ctx.textAlign='center';
+    ctx.fillStyle='#dbe5f4';ctx.font='500 34px "IBM Plex Sans",sans-serif';
+    ctx.fillText('H E N G B O T',256,112);
+    ctx.fillStyle='#f7faff';ctx.font='500 220px "IBM Plex Sans",sans-serif';
+    ctx.fillText('AI',256,383);
+    const texture=new api.CanvasTexture(mark);
+    texture.colorSpace=api.SRGBColorSpace;
+    texture.anisotropy=4;
+    const lid=new api.Mesh(new api.PlaneGeometry(19.6,23),
+      new api.MeshBasicMaterial({map:texture,toneMapped:false}));
+    lid.position.z=2.78;
+    chip.add(lid);
+    board.add(chip);
+    const spot=new api.Vector3();
+    const lensPoint=new api.Vector3();
+    const dispose=()=>{
+      group.removeFromParent();
+      group.traverse(child=>{
+        child.geometry?.dispose();
+        child.material?.dispose();
+      });
+      texture.dispose();
+    };
+    function position(pose) {
+      const {separation,retain,hover}=pose;
+      const move=delay=>burst(clamp((separation-delay)/(1-delay)))*retain*(1+hover);
+      const rise=move(.12);
+      group.visible=pose.key==='head'&&separation*retain>.001;
+      if(!group.visible)return;
+      // Start inside the lower shell. The card tips towards the viewer only
+      // after the screen has cleared it. The package then lifts off its pads.
+      board.position.set(125+14*rise,212+37*rise,45*rise);
+      board.rotation.set((-59+21*rise)*rad,(90-8*rise)*rad,0,'YXZ');
+      chip.position.z=1.15+21*move(.31);
+      const pulse=Math.sin(Math.PI*step(separation,.24,.92))*retain;
+      traces.emissive.setHex(0x39daca);traces.emissiveIntensity=.06+.68*pulse;
+      cover.emissive.setHex(0x5abccf);cover.emissiveIntensity=.16*pulse;
+
+      // Centre and inclination measured on screen-face vertices 3882–4089.
+      // Apply exactly the same delayed travel as the camera glass in the shader.
+      const out=move(.13*.52);
+      camera.position.set(160.83+55*out,200.22+9.7*out,0);
+      camera.rotation.set(-10*rad,90*rad,0,'YXZ');
+      chip.localToWorld(spot.set(-9,10,2.9));
+      camera.localToWorld(lensPoint.set(4,-3,1.3));
+    }
+    return {group,position,spot,lensPoint,dispose};
+  }
+
   function configureAssets(){
     // The bundled showcase resolves original GLB and face paths through this hook.
     if(globalThis.HBSiriusDraft)return;
@@ -446,12 +515,12 @@
       const lines=args.get('lines')||'';
       this.copies=Object.fromEntries(parts.map((key,i)=>[key,/^[1-5]{4}$/.test(lines)?Number(lines[i])-1:0]));
       this.posterSrc=this.dataset.poster;
-      // Reuse the document's answers. They remain usable as native disclosures
-      // without the player, and only the selected answer is exposed in the scene.
+      // Keep the design stories readable without WebGL or JavaScript.
+      // Once mounted the scene presents a single story at a time.
       const panels=parts.map(k=>{
         const panel=get('[data-part-info="'+k+'"] > div')||document.createElement('div');
         if(!panel.firstElementChild)panel.append(document.createElement('h3'),document.createElement('p'));
-        panel.id=(bench?'review':'sirius')+'-answer-'+k;
+        panel.id=(bench?'review':'sirius')+'-story-'+k;
         panel.hidden=true;
         return panel;
       });
@@ -462,6 +531,10 @@
           <div class="hb-x-poster"><img alt="" decoding="async" loading="lazy"></div>
           <div class="hb-x-window" aria-hidden="true"></div>
           <svg aria-hidden="true" class="hb-x-guides"></svg>
+          <div class="hb-x-tags" aria-hidden="true">
+            <svg><g><path/><circle r="2.1"/></g><g><path/><circle r="2.1"/></g></svg>
+            <span></span><span></span>
+          </div>
           <div class="hb-x-copy" aria-live="polite" aria-atomic="true"></div>
           <div class="hb-x-controls" role="group">
             <div class="hb-x-parts">
@@ -491,6 +564,7 @@
       this.reset=get('.hb-x-reset');
       this.badge=get('.hb-x-badge');
       this.guide=get('.hb-x-guides');
+      this.tags=get('.hb-x-tags');
       this.buttons=[...get('.hb-x-parts').children];
       this.buttons.forEach((button,i)=>button.setAttribute('aria-controls',panels[i].id));
       this.wordKey=null;
@@ -555,6 +629,8 @@
     }
     setLabels(){
       const zh=this.zh;
+      this.tags.children[1].textContent=zh?'AI 芯片':'AI chip';
+      this.tags.children[2].textContent=zh?'摄像头':'Camera';
       this.copy.lang=zh?'zh-CN':'en';
       this.buttons.forEach(el=>{el.textContent=label[el.dataset.part][zh?1:0]});
       this.querySelector('.hb-x-controls').setAttribute('aria-label',zh?'选择拆解部位':'Explore a component');
@@ -564,7 +640,8 @@
     }
     setAlt(){
       const part=this.bound?label[this.bound][this.zh?1:0]:'';
-      const alt=this.zh?(part?'Sirius '+part+'拆解视图':'Sirius 整机'):(part?'Sirius — '+part+' assembly':'Sirius robot dog');
+      let alt=this.zh?(part?'Sirius '+part+'拆解视图':'Sirius 整机'):(part?'Sirius — '+part+' assembly':'Sirius robot dog');
+      if(this.bound==='head'&&this.insert)alt+=this.zh?'，AI 芯片和摄像头结构示意':', with illustrated AI chip and camera';
       if(this.rig)this.rig.canvas.setAttribute('aria-label',alt);
       if(this.fallback)this.poster.alt=alt;
     }
@@ -610,11 +687,18 @@
           import(new URL(this.dataset.surface,document.baseURI).href)
         ]);
         if(signal.aborted)return;
-        const rig=await api.mountReserveDetailShowcase(this.querySelector('.hb-x-host'),{
-          autoplay:false,reducedMotion:false,preset:'body'
-        });
-        if(signal.aborted){rig.dispose();return}
+        const [rig,insert]=await Promise.all([
+          api.mountReserveDetailShowcase(this.querySelector('.hb-x-host'),{
+            autoplay:false,reducedMotion:false,preset:'body'
+          }),
+          this.dataset.electronics ? new api.GLTFLoader().loadAsync(this.dataset.electronics)
+            .then(file=>makeInsert(api,file.scene))
+            .catch(error=>{console.warn('Sirius head detail:',error.message);return null}) : null
+        ]);
+        if(signal.aborted){rig.dispose();insert?.dispose();return}
         this.rig=rig;
+        this.insert=insert;
+        if(insert)rig.scene.add(insert.group);
         this.vector=new api.Vector3();
         rig.resizeObserver.disconnect();
         rig.mobileQuery.removeEventListener('change',rig.onMobile);
@@ -645,6 +729,7 @@
         this.resize=new ResizeObserver(()=>this.fit());
         this.resize.observe(this.stage);
         this.resize.observe(this.frameBox);
+        for(const tag of this.tags.querySelectorAll('span'))this.resize.observe(tag);
         this.interactions();
         this.bind(null);
         this.fit();
@@ -684,6 +769,11 @@
       const top=Math.min(wy,h*.045);
       this.fullFrame=[w*.94,this.controls.offsetTop-top,w*.03,top];
       this.partFrame=[mw,mh,wx,wy];
+      const lens=this.tags.children[2];
+      const caption=this.zh?(mw>=515?'800 万像素摄像头':'摄像头'):(mw>=350?'8 MP camera':'Camera');
+      if(lens.textContent!==caption)lens.textContent=caption;
+      // Read text metrics on resize / font change, never on an animation frame.
+      this.tagWidths=[this.tags.children[1].offsetWidth,lens.offsetWidth];
       this.cameraFocus=null;
       this.backdrop.paint(this.light,.54,.46,.78,.84);
       this.width=w;this.height=h;
@@ -822,6 +912,29 @@
       const [x2,y2]=this.project(b);
       for(const [key,val] of Object.entries({x1,y1,x2,y2}))this.guide.children[i].setAttribute(key,val.toFixed(2));
     }
+    markHead(active){
+      const layer=this.tags, {separation,retain}=this.pose;
+      const opacity=active&&this.insert ?
+        step(separation,.36,.68)*step(retain,.56,1)*(1-step(Math.abs(near(this.yaw,0)),25,46)):0;
+      layer.style.opacity=String(opacity);
+      if(!opacity)return;
+      const [w,h,x,y]=this.partFrame;
+      const marks=[this.insert.spot,this.insert.lensPoint];
+      marks.forEach((point,i)=>{
+        const [tx,ty]=this.project(point);
+        const label=layer.children[i+1];
+        const side=i?1:-1;
+        const margin=Math.max(w*.025,(w-h*(i?1.19:1.07))/2);
+        const toX=x+(i?w-margin:margin);
+        const toY=y+h*(i?.85:.205);
+        label.style.transform='translate('+toX+'px,'+toY+'px) translate('+(i?'-100%':'0')+',-100%)';
+        const elbow=toX-side*this.tagWidths[i];
+        const path=layer.firstElementChild.children[i];
+        path.firstElementChild.setAttribute('d','M'+toX+' '+toY+' H'+elbow+' L'+tx+' '+ty);
+        path.lastElementChild.setAttribute('cx',tx);
+        path.lastElementChild.setAttribute('cy',ty);
+      });
+    }
     draw(){
       const rig=this.rig;
       if(!rig||!this.width)return;
@@ -848,7 +961,9 @@
       const target=this.vector.set(x*.001,y*.001,z*.001);
       camera.position.set(Math.cos(az)*Math.cos(el),Math.sin(el),Math.sin(az)*Math.cos(el)).multiplyScalar(distance).add(target);
       camera.lookAt(target);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+      this.insert?.position(this.pose);
       renderer.render(scene,camera);
+      this.markHead(this.bound==='head');
       this.shade.style.opacity=String(context);
       if(context>.01){
         const feet=[[79,0,70],[79,0,-70],[-79,0,70],[-79,0,-70]];
@@ -874,6 +989,8 @@
     disposeRig(){
       this.resize?.disconnect();
       this.usePart=null;
+      this.insert?.dispose();
+      this.insert=null;
       this.rig?.dispose();
       this.backdrop?.map.dispose();
       this.rig=null;

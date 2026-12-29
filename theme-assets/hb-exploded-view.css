@@ -71,8 +71,9 @@ sirius-exploded .hb-x-copy{
 }
 sirius-exploded .hb-x-copy [hidden]{display:none}
 sirius-exploded[data-overview] .hb-x-poster{grid-area:1 / 1 / 2 / -1;margin:3cqi 3cqi 0}
-sirius-exploded > details{padding:1rem 0}
-sirius-exploded > details summary{cursor:pointer}
+sirius-exploded > [data-part-info]{margin:1.25rem auto;max-width:42rem;text-align:left}
+sirius-exploded > [data-part-info] h3{margin:0 0 .35rem}
+sirius-exploded > [data-part-info] p{margin:0;line-height:1.55}
 sirius-exploded .hb-x-copy h3{
   color:var(--x-title);font-family:var(--design-display,inherit);line-height:1.055;
   font-weight:370;font-size:clamp(28px,3.45cqi,50px);letter-spacing:-.045em;
@@ -141,3 +142,17 @@ sirius-exploded .hb-x-controls button[aria-pressed=true],sirius-exploded .hb-x-c
 @media(prefers-reduced-motion:reduce){
   sirius-exploded *{animation:none!important;transition:none!important}
 }
+
+/* Leaders are projected from the moving parts. They are labels, never hotspots. */
+sirius-exploded .hb-x-tags,sirius-exploded .hb-x-tags svg{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+}
+sirius-exploded .hb-x-tags{z-index:1;opacity:0;color:var(--x-secondary)}
+sirius-exploded .hb-x-tags span{
+  position:absolute;left:0;top:0;white-space:nowrap;font-size:clamp(11px,1.22cqi,17px);
+  line-height:1.35;padding:0 2px .25em;font-weight:500;letter-spacing:-.01em
+}
+sirius-exploded .hb-x-tags path{
+  stroke:currentColor;stroke-width:1;stroke-opacity:.64;fill:none;stroke-linejoin:round
+}
+sirius-exploded .hb-x-tags circle{fill:currentColor;stroke:var(--x-inverse);stroke-width:1}
