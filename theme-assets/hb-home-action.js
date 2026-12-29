@@ -334,7 +334,7 @@ mountHomeSection('[data-home-action]', (root, scope) => {
     if (!entry.isIntersecting) return;
     stageLoader.disconnect();
     try {
-      const { mountHomeGlanceStage } = await import('./hb-home-glance-stage.js');
+      const { mountHomeGlanceStage } = await import('./hb-home-glance-stage.js?v=5eee3b1c6588');
       if (!scope.signal.aborted) {
         stage = mountHomeGlanceStage(model);
         applyScene();

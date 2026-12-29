@@ -7,8 +7,8 @@
 <title>Sirius · 官网选稿工作台</title>
 <link rel="icon" href="./theme-assets/hb-7947f2448-logo-black.png">
 <link rel="stylesheet" href="./theme-assets/hb-kit-scenes.css?v=ab8a7a7e6588">
-<link rel="stylesheet" href="./theme-assets/hb-exploded-view.css?v=346bf97c4536">
-<link rel="stylesheet" href="./theme-assets/hb-studio-review.css?v=d864d9579b81">
+<link rel="stylesheet" href="./theme-assets/hb-exploded-view.css?v=94fbf8b6aee2">
+<link rel="stylesheet" href="./theme-assets/hb-studio-review.css?v=1049851f4586">
 <style>
 @font-face{font-family:Plex;src:url(./theme-assets/hb-443628f52-IBMPlexSans.woff2) format("woff2");font-weight:100 700;font-display:swap}
 *{box-sizing:border-box}
@@ -74,7 +74,7 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <textarea id="output" readonly aria-label="选稿结果"></textarea>
 <div class="row"><button id="download">下载清单</button><button id="copy" class="primary">复制选稿结果</button></div></dialog>
 <dialog id="scene-zoom" aria-label="查看大图"></dialog>
-<script src="./theme-assets/hb-exploded-view.js?v=98fa888f062f"></script>
+<script src="./theme-assets/hb-exploded-view.js?v=d93c35974ea2"></script>
 <script src="./theme-assets/hb-scene-choices.js?v=494795138f13"></script>
 <script src="./theme-assets/hb-scene-review.js?v=42eac756e54d"></script>
 <script>
@@ -132,7 +132,7 @@ function save(){
   $('#saved').textContent=storage?'已保存在本机':'请复制清单保存';
 }
 function tabs(){
-  const count=keys.filter(k=>votes[k].index>=0).length+detailIds.filter(k=>lineVotes[k].index>=0).length;
+  const count=keys.filter(k=>votes[k].index>=0).length+detailIds.filter(k=>lineVotes[k].index>=0||priorVotes[k].index>=0).length;
   $('#count').textContent=count+' / '+(keys.length+detailIds.length);
   $('#tabs').innerHTML=[...info.slice(0,4),{key:'heroes',title:'<span class=hb-hero-prefix>首页 </span>Hero'},{key:'display',title:'大屏预览'},...info.slice(4),{key:'approved',title:'已定稿'}].map(({key,title})=>
     `<button data-tab="${key}" aria-pressed="${key===active}">${title}${votes[key]?.index>=0?'<i>✓</i>':''}</button>`).join('');
@@ -194,24 +194,36 @@ const detailFiles={
 const explodedElement=customElements.get('sirius-exploded');
 const lineBook=explodedElement.catalog,partLabels=explodedElement.labels;
 const detailIds=Object.keys(lineBook);
-const lineKey=k=>storeKey+'.lines.'+k;
-const lineVotes={};
+// Keep first-round votes attached to their original wording. The same number
+// in the new set must never be read as approval of a different sentence.
+const firstEdition={"body":[["Light enough to lift.","At about 1 kg without the battery, Sirius is easy to carry from room to room.","轻松一手抱起。","不含电池时，Sirius 约重 1 千克。从书房到客厅，单手就能带走。"],["Room for each stride.","The shell curves around the shoulder joints, leaving space for each leg to swing.","为迈步留出空间。","外壳沿着肩部关节起伏，给每条腿的摆动留出余量。"],["A familiar silhouette.","A raised back and tapered waist give a compact robot the unmistakable outline of a dog.","一眼认出小狗的身形。","微微隆起的背部和收窄的腰线，让紧凑的机械结构也有了小狗的轮廓。"],["A shell in layers.","The ABS and PC panels fit around the frame, covering the mechanism while leaving the joints free.","外壳分层，关节灵活。","ABS 与 PC 外壳沿机架分片包覆，遮住内部结构，也给活动关节留下空间。"],["A feel for balance.","A six-axis sensor helps Sirius detect a tilt and adjust its stance when the ground shifts.","脚下晃动，也能察觉。","当脚下的平台倾斜，机身内的六轴传感器帮助 Sirius 感知变化，调整站姿。"]],"leg":[["Three ways to move.","Three degrees of freedom in each leg let Sirius step forward, shift sideways and crouch.","每条腿，三个自由度。","向前迈步、向侧边挪动、屈腿下蹲。每条腿的三个自由度，让这些动作连贯起来。"],["From a stretch to a bow.","The links fold together as Sirius lowers its chest, then extend for the next step.","从伸展到俯身。","连杆折起，前胸轻轻压低。再次舒展，就能迈出下一步。"],["Power at the shoulder.","NeuroCore motors drive the linked joints that lift and place each paw.","动力从肩部传到脚尖。","NeuroCore 电机带动关节与连杆，让脚爪抬起，再轻轻落下。"],["A step to the side.","Each leg can reach out to the side, giving Sirius a wider stance when it needs one.","侧挪一步，站得更开。","腿部能向侧方伸展，需要时，Sirius 可以把四只脚之间的距离拉开。"],["A whole-body response.","Twelve degrees of freedom across four legs turn a shift in weight into a bow or a sidestep.","四条腿，一起配合。","四条腿共有十二个自由度。重心一移，就能接上俯身或侧步。"]],"head":[["A nod says a lot.","Two degrees of freedom let Sirius turn and nod, giving each expression a little more character.","点点头，就有了回应。","头部的两个自由度让 Sirius 能转头、点头。配合眼神，同一个表情也有不同的语气。"],["A face you can touch.","Tap the 1.83-inch touchscreen and watch the expression change beneath your fingertip.","轻轻一点，看它回应。","轻触 1.83 英寸面部触屏，看看指尖下的表情如何变化。"],["A view from nose height.","An 8 MP camera puts you at Sirius’s eye level for a different view of the room.","从它的视角看世界。","头部的 800 万像素摄像头，让你从 Sirius 的高度重新看看熟悉的房间。"],["Small screen, big feelings.","A blink or a glance on the 1.83-inch display gives a quiet moment a little personality.","小小屏幕，藏着情绪。","在 1.83 英寸的面屏上，眨一下眼、瞥向一边，安静的时候也有表情。"],["The look behind a hello.","The neck turns as the eyes change on screen. A small movement makes a greeting easy to read.","转过头，打个招呼。","颈部转动，面屏上的眼神也跟着变。一个小动作，就能让你看懂它的问候。"]],"battery":[["Swap in a fresh charge.","The battery slides out from underneath. With a charged spare, the next round can start right away.","换一块电池，接着玩。","电池可以从机身下方取出。备好一块充满电的电池，就能接着玩下一轮。"],["Power tucked underneath.","The removable 2,250 mAh pack sits inside the body, leaving the back and sides clear.","动力藏在机身下方。","2,250 mAh 可拆卸电池收在机腹，背部和两侧依然利落。"],["A spare for the next round.","Essentials includes a second battery and a charging dock, so one pack can charge while the other is in use.","一块在用，一块在充。","Essentials 套装配有备用电池和充电座。一块为 Sirius 供电时，另一块可以先充好。"],["Back in about an hour.","With 30 W PD charging, a full charge takes about 50 to 60 minutes.","大约一小时，充满再出发。","使用 30 W PD 快充，约 50 至 60 分钟就能充满一块电池。"],["Time for a longer game.","The 2,250 mAh pack delivers about 40 to 60 minutes of active use, depending on the moves you try.","多留一点玩耍时间。","2,250 mAh 电池可支持约 40 至 60 分钟的使用时间，具体续航随动作而变化。"]]};
+const priorKey=k=>storeKey+'.lines.'+k;
+const lineKey=k=>storeKey+'.lines.scenes.'+k;
+const lineVotes={},priorVotes={};
 function readLine(k){
-  let o;
-  try{o=JSON.parse(localStorage.getItem(lineKey(k)))}catch{storage=false}
-  lineVotes[k]={index:Number.isInteger(o?.index)&&lineBook[k][o.index]?o.index:-1,
-    note:typeof o?.note==='string'?o.note:''};
+  const read=(key,book)=>{
+    let o;
+    try{o=JSON.parse(localStorage.getItem(key))}catch{storage=false}
+    return {index:Number.isInteger(o?.index)&&book[k][o.index]?o.index:-1,
+      note:typeof o?.note==='string'?o.note:''};
+  };
+  priorVotes[k]=read(priorKey(k),firstEdition);
+  lineVotes[k]=read(lineKey(k),lineBook);
 }
 detailIds.forEach(readLine);
 function saveLine(k){
   try{localStorage.setItem(lineKey(k),JSON.stringify(lineVotes[k]));storage=true}catch{storage=false}
   $('#saved').textContent=storage?'已保存在本机':'请复制清单保存';
 }
+function priorLine(k){
+  const {index,note}=priorVotes[k],a=firstEdition[k][index];
+  return [a?num(index)+' '+a[0]+'\n'+a[1]+'\n'+a[2]+' '+a[3]:'',note.trim()].filter(Boolean).join('\n');
+}
 function lineSummary(){
   return detailIds.map(k=>{
-    const {index,note}=lineVotes[k],a=lineBook[k][index];
-    return partLabels[k][1]+'文案 · '+(a?num(index)+' '+a[0]+'\n'+a[1]+'\n'+a[2]+' '+a[3]:'待定')+
-      (note.trim()?'\n'+note.trim():'');
+    const {index,note}=lineVotes[k],a=lineBook[k][index],prior=priorLine(k);
+    return partLabels[k][1]+'文案 · 本轮 '+(a?num(index)+' '+a[0]+'\n'+a[1]+'\n'+a[2]+' '+a[3]:'待定')+
+      (note.trim()?'\n'+note.trim():'')+(prior?'\n上版留存 · '+prior:'');
   }).join('\n\n');
 }
 function renderExploded(view){
@@ -222,7 +234,7 @@ function renderExploded(view){
     <div class="layout hb-x-layout">
       <div class="hb-x-monitor">
         <sirius-exploded data-bench data-language="en" data-tone="dark"
-          data-surface="./theme-assets/hb-sirius-surface.js?v=7a30a7f700be"
+          data-surface="./theme-assets/hb-sirius-surface.js?v=909ce8e66d0f"
           data-engine="./theme-assets/hb-d8f6484fe-showcase.js?v=1201aa3625b4"
           data-body="./theme-assets/hb-engineering-1223-body.webp"
           data-leg="./theme-assets/hb-engineering-1223-leg.webp"
@@ -239,6 +251,7 @@ function renderExploded(view){
       <section class="hb-x-notes">
         <div class="row"><h2 id="detail-name"></h2><button class="hb-x-all" id="detail-all">五稿同看</button></div>
         <div class="hb-x-subnav" aria-label="切换文案组">${detailIds.map(k=>'<button data-study="'+k+'">'+partLabels[k][1]+'</button>').join('')}</div>
+        <details class="hb-x-prior" hidden><summary></summary><p></p></details>
         <div class="hb-x-options"></div>
         <div class="action"><button id="choose-line" class="primary"></button><button id="next">查看清单</button></div>
         <label><span id="note-for"></span><textarea id="line-note" rows="2" maxlength="1500" placeholder="单独记录这一组的文字修改"></textarea></label>
@@ -253,18 +266,25 @@ function renderExploded(view){
   function update(){
     const picked=lineVotes[part].index, test=testing[part], cn=partLabels[part][1];
     $('#detail-name').textContent=cn+'文案';
-    $('#line-count').textContent='已选 '+detailIds.filter(k=>lineVotes[k].index>=0).length+' / 4 组　·　'+(picked>=0?cn+'已选 '+num(picked):cn+'待定');
+    const prior=$('.hb-x-prior'),last=priorVotes[part],oldText=priorLine(part);
+    if(prior.dataset.group!==part)prior.open=false;
+    prior.dataset.group=part;
+    prior.hidden=!oldText;
+    prior.querySelector('summary').textContent=last.index<0?'上版备注':'上版选稿 · '+cn+' '+num(last.index);
+    prior.querySelector('p').textContent=oldText;
+    $('#line-count').textContent='本轮已选 '+detailIds.filter(k=>lineVotes[k].index>=0).length+' / 4 组　·　'+(picked>=0?cn+'已选 '+num(picked):cn+'待定');
     $('#choose-line').textContent=(picked===test?'取消选定':'选定 '+cn+' '+num(test));
     $('#choose').textContent=vote.index===0?'取消选定动效':'选定这版动效';
     $('#note-for').textContent=cn+'文案意见（选填）';
     $('#line-note').value=lineVotes[part].note;
     $('#detail-language').textContent=scene.dataset.language==='en'?'中文':'English';
     $('#detail-theme').textContent=scene.dataset.tone==='dark'?'浅色':'深色';
-    const args=new URLSearchParams({lang:scene.dataset.language,detail:part,
-      lines:detailIds.map(k=>testing[k]+1).join('')});
+    const args=new URLSearchParams({lang:scene.dataset.language});
+    if(scene.selected)args.set('detail',scene.selected);
+    args.set('lines',detailIds.map(k=>testing[k]+1).join(''));
     $('#detail-page').href=pages+'pre-order.html?'+args+'#design-title';
     view.querySelectorAll('[data-study]').forEach(btn=>{
-      btn.setAttribute('aria-pressed',String(btn.dataset.study===part));
+      btn.setAttribute('aria-pressed',String(btn.dataset.study===scene.selected));
       btn.dataset.chosen=String(lineVotes[btn.dataset.study].index>=0);
     });
     const zh=scene.dataset.language==='zh';
@@ -303,6 +323,13 @@ function renderExploded(view){
       <article><small>${num(i)}${i===lineVotes[part].index?' · 已选':''}</small>
         <div lang="en"><b>${h}</b><p>${d}</p></div><div><b>${z}</b><p>${b}</p></div>
         <button data-preview-line="${i}">预览</button></article>`).join('')+'</div>';
+    const history=priorLine(part);
+    if(history){
+      const prior=document.createElement('p');
+      prior.className='hb-x-old-text';
+      prior.textContent='上版留存 · '+history;
+      gallery.querySelector('.hb-x-sheet').prepend(prior);
+    }
     gallery.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
       $('#compare').close();preview(+btn.dataset.previewLine);
     });
@@ -324,8 +351,16 @@ function renderExploded(view){
     $('.gallery').replaceChildren(reference.cloneNode());$('#compare').showModal();
   };
   const onChange=e=>{
-    const key=detailIds.find(k=>lineKey(k)===e.key);
-    if(key){readLine(key);tabs();update()}
+    const key=detailIds.find(k=>lineKey(k)===e.key||priorKey(k)===e.key);
+    if(key){
+      readLine(key);
+      if(lineKey(key)===e.key){
+        testing[key]=Math.max(0,lineVotes[key].index);
+        if(scene.selected===key)scene.setOption(key,testing[key]);
+        else scene.copies[key]=testing[key];
+      }
+      tabs();update();
+    }
   };
   window.addEventListener('storage',onChange,{signal:scene.stopper.signal});
   update();

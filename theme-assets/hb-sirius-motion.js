@@ -1,3 +1,61 @@
+import { polishDisplay } from './hb-sirius-surface.js?v=909ce8e66d0f';
+
+// The reference LCD is 32 × 37.8 mm, set into a larger sheet of glass.
+// UVs include the whole visor and the chin. Use the expression aperture for
+// all app content, including the animated snapshot between two app pages.
+function frameDisplay({model,face}) {
+  polishDisplay(model.meshes.screen.geometry);
+  const {canvas,expressionWindow:area} = face;
+  face.fullWindow.copy(area);
+  const width = 480, height = Math.round(width * 37.8 / 32);
+  canvas.width = Math.round(width / area.z);
+  canvas.height = Math.round(height / area.w);
+  face.ctx.imageSmoothingQuality = 'high';
+  face.copyDisplayTo = target => {
+    if (target.width !== width) target.width = width;
+    if (target.height !== height) target.height = height;
+    target.getContext('2d').drawImage(canvas, area.x * canvas.width, area.y * canvas.height,
+      area.z * canvas.width, area.w * canvas.height, 0, 0, width, height);
+  };
+  face.render();
+}
+
+// The two banks of app cards leave a clear strip around the face. Aim the
+// same camera through it, so the LCD and the screen's hit area zoom together.
+function focusPhoneApps({story, face}) {
+  const chapter = document.getElementById('touch');
+  const original = story.dynamic.get('touch');
+  if (!chapter || !original) return;
+  const center = face.framePoint.clone(), normal = center.clone();
+  const closeup = {target: [0, 0, 0]};
+  story.setDynamic('touch', progress => {
+    const shot = original.shot(progress);
+    if (innerWidth >= 860) return shot;
+    const view = chapter.dataset.touchView;
+    const open = view === 'apps' || view === 'preview';
+    const landscape = innerHeight <= 550 && innerWidth > innerHeight;
+    if (!open && !landscape) return shot;
+    // In short landscape windows keep the ears and tail below the heading.
+    const compact = innerHeight < 720;
+    const elevation = landscape && innerHeight < 360 ? 13 : compact ? 15 : 19;
+    const fraction = landscape ? (open ? .114 : .081) : compact ? .101 : .112;
+    const lcdWidth = Math.min(.24 * innerWidth, fraction * innerHeight);
+    const field = .032 * innerHeight / lcdWidth;
+    const lift = landscape ? .112 + 89 / innerHeight : compact ? .203 : .182;
+    face.getFrame(center, normal);
+    center.y += field * lift / Math.cos(elevation * Math.PI / 180);
+    center.toArray(closeup.target);
+    // This chapter's mobile orbit has a fixed radius of 1.25 metres.
+    closeup.fov = 2 * Math.atan(field / (2 * 1.25)) * 180 / Math.PI;
+    closeup.ox = shot.ox;
+    closeup.oy = shot.oy;
+    closeup.el = elevation;
+    closeup.az = shot.az;
+    closeup.dist = shot.dist;
+    return closeup;
+  }, original.exact);
+}
+
 // The player interpolates the returned shot with both adjacent chapters.
 const clamp = x => Math.min(1, Math.max(0, x));
 function smooth(a, b, x) {
@@ -10,6 +68,9 @@ const reduced = () => still.matches || document.documentElement.dataset.reduce =
 
 export function headShot(ctx, platform, from, blend) {
   const chapter = document.getElementById('chip');
+  frameDisplay(ctx);
+  // The player registers its app camera after building the chapter behaviours.
+  queueMicrotask(() => focusPhoneApps(ctx));
   finishPackage(platform);
   const position = platform.anchor.clone();
   const normal = platform.normal.clone();

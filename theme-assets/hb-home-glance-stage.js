@@ -1,3 +1,4 @@
+import { polishDisplay } from './hb-sirius-surface.js?v=909ce8e66d0f';
 import {
   PerspectiveCamera, WebGLRenderer, Scene, Vector3, HemisphereLight,
   DirectionalLight, PMREMGenerator, RoomEnvironment, Mesh, PlaneGeometry,
@@ -564,6 +565,7 @@ export function mountHomeGlanceStage(host) {
       if (disposed) return false;
       originalScreen = model.meshes.screen.material;
       face = new FaceScreen(model, assetBase);
+      polishDisplay(model.meshes.screen.geometry);
       motion = new MotionController(model, new Rig(model), behaviours, face, quietSound, FACES.calm);
       motion.setQuiet(true);
       const primaryExpressions = new Set([FACES.calm, ...Object.values(feedback).map(state => state.face)]);

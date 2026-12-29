@@ -55,3 +55,38 @@ export function normalField(mesh, Vector3, creaseDegrees=28) {
   }
   return {normal,twin};
 }
+
+// The display, bevels and camera share one material in both Sirius GLBs.
+// Two narrow triangles on the optical flat have separately quantized normals.
+// Fit a single area-weighted plane in bind space. Only the 11 front triangles
+// are coplanar and at the outer depth. Keep the curved surround and lens intact.
+export function polishDisplay(geometry) {
+  const {position:p, normal:n} = geometry.attributes;
+  const ix = geometry.index?.array;
+  if (!ix || p.count !== 4090 || ix.length !== 4644) return;
+  const slope = 55.5 * Math.PI / 180;
+  const y = Math.sin(slope), z = Math.cos(slope);
+  const depths = new Float32Array(p.count);
+  let front = -Infinity;
+  for (let j = 0; j < p.count; j++) {
+    const d = p.getY(j)*y + p.getZ(j)*z;
+    depths[j] = d;
+    front = Math.max(front,d);
+  }
+  const plane = new Set();
+  let nx = 0, ny = 0, nz = 0;
+  for (let k = 0; k < ix.length; k += 3) {
+    const a = ix[k], b = ix[k+1], c = ix[k+2];
+    if (Math.min(depths[a],depths[b],depths[c]) < front - 8) continue;
+    const ux = p.getX(b)-p.getX(a), uy = p.getY(b)-p.getY(a), uz = p.getZ(b)-p.getZ(a);
+    const vx = p.getX(c)-p.getX(a), vy = p.getY(c)-p.getY(a), vz = p.getZ(c)-p.getZ(a);
+    const x1 = uy*vz-uz*vy, y1 = uz*vx-ux*vz, z1 = ux*vy-uy*vx;
+    if (y1*y + z1*z <= .9995 * Math.hypot(x1,y1,z1)) continue;
+    nx += x1; ny += y1; nz += z1;
+    plane.add(a).add(b).add(c);
+  }
+  if (plane.size !== 18) return;
+  const length = Math.hypot(nx,ny,nz);
+  for (const j of plane) n.setXYZ(j,nx/length,ny/length,nz/length);
+  n.needsUpdate = true;
+}
