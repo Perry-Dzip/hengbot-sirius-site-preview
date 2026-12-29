@@ -132,7 +132,8 @@ function product(id,i){
 const pair=i=>`<div class="pair"><div>${product('starter',i)}<b>Starter</b></div><div>${product('essentials',i)}<b>Essentials</b></div></div>`;
 const filmVersions={"hb-feature-autonomy-01.gif": "613bfcb5cfc6", "hb-feature-autonomy-01.webp": "f9ce51dcf4cf", "hb-feature-autonomy-02.gif": "1c955ada1a27", "hb-feature-autonomy-02.webp": "b90c6bff3962", "hb-feature-bionic-01.gif": "7b3f79775545", "hb-feature-bionic-01.webp": "82a0bed270b6", "hb-feature-bionic-02.gif": "6ab7c1d5374c", "hb-feature-bionic-02.webp": "e25c404002e9", "hb-hd-ai-loop.webp": "ce48fdc74021", "hb-hd-ai.webp": "c81c9987363e", "hb-hd-autonomy-loop.webp": "7b2fb7a375a3", "hb-hd-autonomy.webp": "c4af2f2bafd2", "hb-hd-bionic-loop.webp": "665cd5969c0f", "hb-hd-bionic.webp": "1892cde69a0f", "hb-hd-custom-loop.webp": "94f1478b1f99", "hb-hd-custom.webp": "38ab7716dc9a", "hb-hd-memory-loop.webp": "7f1a4f395225", "hb-hd-memory.webp": "0ec8795e27f4", "hb-hd-senses-loop.webp": "c36d9c69efcf", "hb-hd-senses.webp": "1d6107927700"};
 function film(key,i,ext='webp'){
-  const name=i===2 ? 'hb-hd-'+key+(ext==='gif'?'-loop':'')+'.webp' : 'hb-feature-'+key+'-'+num(i)+'.'+ext;
+  const current=key==='ai'?i===5:i===2;
+  const name=current ? 'hb-hd-'+key+(ext==='gif'?'-loop':'')+'.webp' : 'hb-feature-'+key+'-'+num(i)+'.'+ext;
   return './theme-assets/'+name+(filmVersions[name]?'?v='+filmVersions[name]:'');
 }
 const target=(key,i)=>{
