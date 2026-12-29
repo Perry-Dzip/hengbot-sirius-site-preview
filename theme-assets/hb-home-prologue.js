@@ -8,7 +8,7 @@ mountHomeSection('[data-home-prologue]', (intro, scope) => {
   const [opening, approach, idle, retreat] = players;
   const frames = [...stage.querySelectorAll('.hb-prologue-frame')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const portrait = matchMedia('(max-width:700px) and (orientation:portrait)');
+  const portrait = matchMedia('(max-width:700px) and (orientation:portrait), (max-aspect-ratio:19/20)');
   const root = document.documentElement;
   const isReduced = () => motion.matches || root.dataset.reduce === 'true';
 
@@ -32,8 +32,55 @@ mountHomeSection('[data-home-prologue]', (intro, scope) => {
     }
   }
 
+  let assetKey;
+  let changeTicket = 0;
+  function studioKey() {
+    const day = root.dataset.theme === 'companion';
+    return day ? (portrait.matches ? 'lightPortrait' : 'lightWide') :
+      (portrait.matches ? 'portrait' : 'wide');
+  }
+
+  // Do not preload a second film set for a different appearance. Keep the last
+  // good image on screen while the replacement poster is being decoded.
+  function setPosters(key) {
+    assetKey = key;
+    intro.dataset.studio = key.startsWith('light') ? 'light' : 'dark';
+    for (const frame of frames) {
+      const image = frame.querySelector('img');
+      image.src = image.dataset[key];
+    }
+  }
+
+  async function switchStudio() {
+    const ticket = ++changeTicket;
+    const next = studioKey();
+    if (next === assetKey) return;
+    const poster = new Image();
+    poster.src = frames[Math.max(0, selected)].querySelector('img').dataset[next];
+    try { await poster.decode(); } catch { /* Media can still play. */ }
+    if (scope.signal.aborted || ticket !== changeTicket) return;
+
+    const current = Math.max(0, selected);
+    const time = activeVideo === idle ? idle.currentTime : 0;
+    showPoster(current);
+    setPosters(next);
+    for (const video of players) {
+      if (!video.hasAttribute('src')) continue;
+      video.removeAttribute('src');
+      video.preload = 'none';
+      video.load();
+    }
+    if (isReduced() || selected < 0) return;
+    if (current === 1) void play(idle, 1, {startAt: time});
+    else {
+      prepare(approach);
+      prepare(idle);
+    }
+    prepare(retreat);
+  }
+
   function prepare(video) {
-    const source = video.dataset[portrait.matches ? 'portrait' : 'wide'];
+    const source = video.dataset[assetKey];
     if (video.getAttribute('src') === source) return;
     video.preload = 'auto';
     video.src = source;
@@ -239,22 +286,14 @@ mountHomeSection('[data-home-prologue]', (intro, scope) => {
     schedule();
   }
 
+  setPosters(studioKey());
   language(homeLanguage());
   scope.on(document, 'sirius-site-language', event => language(event.detail.language));
   scope.on(window, 'scroll', schedule, { passive: true });
   scope.on(window, 'resize', schedule, { passive: true });
   scope.on(motion, 'change', applyMode);
-  scope.on(portrait, 'change', () => {
-    if (isReduced() || selected < 0) return;
-    const current = selected;
-    showPoster(current);
-    if (current === 1) void play(idle, 1);
-    else {
-      prepare(approach);
-      prepare(idle);
-    }
-    prepare(retreat);
-  });
+  scope.on(portrait, 'change', switchStudio);
+  scope.observe(new MutationObserver(switchStudio),root,{attributes:true,attributeFilter:['data-theme']});
   scope.on(document, 'visibilitychange', () => {
     if (!activeVideo || activeVideo.ended) return;
     if (document.hidden) activeVideo.pause();

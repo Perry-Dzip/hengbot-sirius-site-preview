@@ -1,0 +1,115 @@
+/* Keep the type and the rig in proportion. Match the 1440 artboard at 1×.
+   Height limits the scale on panoramic or shallow windows. Only the story
+   gets this unit: the fixed header, canvas and its projected pins keep CSS px. */
+@media (min-width: 1441px) and (min-height: 801px) {
+  html[data-style] body #top {
+    --story-u: clamp(1px, min(.055vw + .208px, .1svh + .154px), 2.55px);
+    --story-inset: min(16vw, max(var(--gutter), 8.5vw, 50vw - 69svh));
+    --story-zoom: 1;
+  }
+  @supports (zoom: tan(atan2(2px, 1px))) {
+    html[data-style] body #top { --story-zoom: tan(atan2(var(--story-u), 1px)) }
+  }
+
+  /* The scene camera already follows viewport height. Move the text inward
+     instead of pushing the model off axis when extra width is available. */
+  html[data-style] body #top :is(#control,#recover,#people,#gesture,#grow,#together,#routine,#inside,#dev-flow,#battery) .scene__sticky {
+    padding-inline: var(--story-inset);
+  }
+  html[data-style] body #top :is(#control,#recover,#people,#gesture,#grow,#together,#routine,#inside,#dev-flow,#battery) .copy {
+    width: min(32vw, calc(406 * var(--story-u)));
+  }
+  html[data-style] body #top #gesture .copy { width: min(36vw, calc(465 * var(--story-u))) }
+  html[data-style] body #top :is(#control,#recover,#people,#gesture,#grow,#together,#routine,#inside,#dev-flow,#battery) .headline {
+    font-size: calc(55 * var(--story-u));
+    margin-bottom: calc(21 * var(--story-u));
+    text-wrap: balance;
+  }
+  html[data-style] body #top :is(#control,#recover,#people,#gesture,#grow,#together,#routine,#inside,#dev-flow,#battery) :is(.body,.structure-fact) {
+    font-size: calc(15.5 * var(--story-u)); line-height: 1.6;
+    margin-bottom: calc(23 * var(--story-u));
+  }
+  html[data-style] body #top :is(#control,#recover,#people,#gesture,#grow,#together,#routine,#inside,#dev-flow) .copy > :is(.btn-row,.seg,.round2-gesture-choices,.round2-recollection,.care-example,.cards,.sequence,.drive,.flow,.status) {
+    zoom: var(--story-zoom);
+  }
+  /* These controls live beside the 3-D stage. Scale their contents rather than
+     the individual screen-space anchors used for picking and guide lines. */
+  html[data-style] body #top #battery .scene__sticky {
+    display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+    gap:calc(12 * var(--story-u));
+  }
+  html[data-style] body #top #battery .round3-battery-callout {
+    position:relative; inset:auto; transform:none;
+    width: min(29vw, calc(283 * var(--story-u)));
+    padding:calc(17 * var(--story-u)) calc(20 * var(--story-u));
+  }
+  html[data-style] body #top #battery .round3-battery-callout > * { zoom:var(--story-zoom) }
+  html[data-style] body #top #battery .round3-battery-callout p {font-size:13px;line-height:1.5}
+  html[data-style] body #top #battery .round3-battery-callout .btn {font-size:13px}
+  html[data-style] body #top #ways .annotation-ways-grid {
+    zoom:var(--story-zoom); left:11%;
+    width:min(36%,620px); top:16%; bottom:6%;
+  }
+  html[data-style] body #top #move .annotation-library-controls {
+    zoom:var(--story-zoom); width:min(78%,1180px); bottom:5.5%;
+  }
+  html[data-style] body #top #voice :is(.voice-language-dock,.voice-options,.refine-note),
+  html[data-style] body #top #tof :is(.senses-tof-readout,.senses-controls > .btn-row),
+  html[data-style] body #top #daily .round2-daily-options,
+  html[data-style] body #top #diary :is(.annotation-book,.btn-row,.note),
+  html[data-style] body #top #yours .annotation-personality-panel,
+  html[data-style] body #top #screen :is(.annotation-face-rail,.annotation-face-tools,.note),
+  html[data-style] body #top #joints .joints,
+  html[data-style] body #top #world .world-note {zoom:var(--story-zoom)}
+  html[data-style] body #top #tof .senses-obstacle-handle {font-size:calc(11 * var(--story-u))}
+  html[data-style] body #top #tof .senses-tof-readout {right:7%;top:38%}
+  html[data-style] body #top #daily .round2-daily-options {left:12%;bottom:7%}
+  html[data-style] body #top #yours .annotation-stage-heading {top:max(92px,10svh)}
+  html[data-style] body #top #yours .annotation-personality-panel {bottom:7%}
+  html[data-style] body #top #voice :is(.voice-human,.voice-sirius),
+  html[data-style] body #top #daily .round2-chat {
+    font-size:max(21px,calc(18 * var(--story-u)));
+    padding:calc(14 * var(--story-u)) calc(20 * var(--story-u));
+    border-radius:calc(25 * var(--story-u));
+  }
+  html[data-style] body #top #joints .joints {bottom:6.5%}
+  html[data-style] body #top #joints .part-guidance {padding:calc(14 * var(--story-u)) calc(19 * var(--story-u));width:calc(217 * var(--story-u)); max-width:23vw}
+  html[data-style] body #top #joints .part-guidance > * {zoom:var(--story-zoom)}
+  html[data-style] body #top #reserve .reserve {
+    max-width:min(74vw, calc(560 * var(--story-u)));width:auto;
+    padding:calc(30 * var(--story-u)) calc(44 * var(--story-u));
+  }
+
+  /* The static specs, box and FAQ have a 1160 px content cap. Keep their
+     image columns and text at the scale of the preceding split chapters. */
+  html[data-style] body #top :is(#specs,#box,#faq) .wrap {zoom:var(--story-zoom)}
+  html[data-style] body #top :is(#specs,#box) {padding-block:calc(114 * var(--story-u))}
+  html[data-style] body #top #faq {padding-block:calc(96 * var(--story-u))}
+
+  /* The centred chapters keep their independent camera safe areas. */
+  html[data-style] body #top #hero .kv__copy .display { font-size: calc(76 * var(--story-u)) }
+  html[data-style] body #top #hero .kv__copy .lede {
+    max-width: calc(540 * var(--story-u)); font-size: calc(15.5 * var(--story-u));
+  }
+  html[data-style] body #top :is(#tap,#balance) .copy .headline { font-size: calc(62 * var(--story-u)) }
+  html[data-style] body #top :is(#tap,#balance) .copy .body { font-size: calc(16 * var(--story-u)) }
+  html[data-style] body #top :is(#tap,#balance) .copy > :is(.hint,.btn-row),
+  html[data-style] body #top #voice .copy > :is(.chips,.btn),
+  html[data-style] body #top #light .annotation-light-dock > *,
+  html[data-style] body #top :is(#hearing,#music) .senses-controls > button { zoom:var(--story-zoom) }
+  html[data-style] body #top :is(#voice,#joints) .copy .headline { font-size: calc(50 * var(--story-u)) }
+  html[data-style] body #top :is(#voice,#joints) .copy .body {
+    font-size: calc(14 * var(--story-u)); max-width: none;
+  }
+  html[data-style] body #top :is(#move,#ways,#touch,#yours) .annotation-stage-heading,
+  html[data-style] body #top .senses-heading { width: min(76vw, calc(820 * var(--story-u))); max-width: none }
+  html[data-style] body #top :is(#move,#ways,#yours,#light,#daily,#world) .headline,
+  html[data-style] body #top .senses-heading .headline { font-size: calc(55 * var(--story-u)) }
+  html[data-style] body #top #touch .headline { font-size: calc(43 * var(--story-u)) }
+  html[data-style] body #top :is(#move,#touch,#daily,#world,#screen) .body,
+  html[data-style] body #top .senses-heading .body { font-size: calc(15 * var(--story-u)) }
+  html[data-style] body #top :is(#diary,#screen) :is(.annotation-diary-copy,.annotation-face-heading) .headline,
+  html[data-style] body #top #reserve .reserve .display { font-size: calc(50 * var(--story-u)) }
+  html[data-style] body #top #diary .annotation-diary-copy > :is(.body,button),
+  html[data-style] body #top #reserve .reserve :is(.lede,.btn-row) { zoom:var(--story-zoom) }
+}

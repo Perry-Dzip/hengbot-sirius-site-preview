@@ -1,7 +1,6 @@
 /*
- * Sirius component study. This script is private to workbench.html.
- * Keep the page's WebGL renderer, camera, original geometry and rig. The
- * production showcase is not patched or mounted anywhere outside this panel.
+ * Single scene shared by the reservation page and the selection workbench.
+ * All motion is on the supplied rig. Only the four buttons can open a part.
  */
 (() => {
   'use strict';
@@ -10,41 +9,170 @@
   const mix = (a,b,t) => a+(b-a)*t;
   const step = (t,a,b) => ease((t-a)/(b-a));
   const rad = Math.PI / 180;
+  // EN heading, EN benefit, Chinese heading, Chinese benefit. The storefront
+  // reads only the preview indices. Ballots never change its published copy.
+  const catalog={
+    "body": [
+      [
+        "Light enough to lift.",
+        "At about 1 kg without the battery, Sirius is easy to carry from room to room.",
+        "轻松一手抱起。",
+        "不含电池时，Sirius 约重 1 千克。从书房到客厅，单手就能带走。"
+      ],
+      [
+        "Room for each stride.",
+        "The shell curves around the shoulder joints, leaving space for each leg to swing.",
+        "为迈步留出空间。",
+        "外壳沿着肩部关节起伏，给每条腿的摆动留出余量。"
+      ],
+      [
+        "A familiar silhouette.",
+        "A raised back and tapered waist give a compact robot the unmistakable outline of a dog.",
+        "一眼认出小狗的身形。",
+        "微微隆起的背部和收窄的腰线，让紧凑的机械结构也有了小狗的轮廓。"
+      ],
+      [
+        "A shell in layers.",
+        "The ABS and PC panels fit around the frame, covering the mechanism while leaving the joints free.",
+        "外壳分层，关节灵活。",
+        "ABS 与 PC 外壳沿机架分片包覆，遮住内部结构，也给活动关节留下空间。"
+      ],
+      [
+        "A feel for balance.",
+        "A six-axis sensor helps Sirius detect a tilt and adjust its stance when the ground shifts.",
+        "脚下晃动，也能察觉。",
+        "当脚下的平台倾斜，机身内的六轴传感器帮助 Sirius 感知变化，调整站姿。"
+      ]
+    ],
+    "leg": [
+      [
+        "Three ways to move.",
+        "Three degrees of freedom in each leg let Sirius step forward, shift sideways and crouch.",
+        "每条腿，三个自由度。",
+        "向前迈步、向侧边挪动、屈腿下蹲。每条腿的三个自由度，让这些动作连贯起来。"
+      ],
+      [
+        "From a stretch to a bow.",
+        "The links fold together as Sirius lowers its chest, then extend for the next step.",
+        "从伸展到俯身。",
+        "连杆折起，前胸轻轻压低。再次舒展，就能迈出下一步。"
+      ],
+      [
+        "Power at the shoulder.",
+        "NeuroCore motors drive the linked joints that lift and place each paw.",
+        "动力从肩部传到脚尖。",
+        "NeuroCore 电机带动关节与连杆，让脚爪抬起，再轻轻落下。"
+      ],
+      [
+        "A step to the side.",
+        "Each leg can reach out to the side, giving Sirius a wider stance when it needs one.",
+        "侧挪一步，站得更开。",
+        "腿部能向侧方伸展，需要时，Sirius 可以把四只脚之间的距离拉开。"
+      ],
+      [
+        "A whole-body response.",
+        "Twelve degrees of freedom across four legs turn a shift in weight into a bow or a sidestep.",
+        "四条腿，一起配合。",
+        "四条腿共有十二个自由度。重心一移，就能接上俯身或侧步。"
+      ]
+    ],
+    "head": [
+      [
+        "A nod says a lot.",
+        "Two degrees of freedom let Sirius turn and nod, giving each expression a little more character.",
+        "点点头，就有了回应。",
+        "头部的两个自由度让 Sirius 能转头、点头。配合眼神，同一个表情也有不同的语气。"
+      ],
+      [
+        "A face you can touch.",
+        "Tap the 1.83-inch touchscreen and watch the expression change beneath your fingertip.",
+        "轻轻一点，看它回应。",
+        "轻触 1.83 英寸面部触屏，看看指尖下的表情如何变化。"
+      ],
+      [
+        "A view from nose height.",
+        "An 8 MP camera puts you at Sirius’s eye level for a different view of the room.",
+        "从它的视角看世界。",
+        "头部的 800 万像素摄像头，让你从 Sirius 的高度重新看看熟悉的房间。"
+      ],
+      [
+        "Small screen, big feelings.",
+        "A blink or a glance on the 1.83-inch display gives a quiet moment a little personality.",
+        "小小屏幕，藏着情绪。",
+        "在 1.83 英寸的面屏上，眨一下眼、瞥向一边，安静的时候也有表情。"
+      ],
+      [
+        "The look behind a hello.",
+        "The neck turns as the eyes change on screen. A small movement makes a greeting easy to read.",
+        "转过头，打个招呼。",
+        "颈部转动，面屏上的眼神也跟着变。一个小动作，就能让你看懂它的问候。"
+      ]
+    ],
+    "battery": [
+      [
+        "Swap in a fresh charge.",
+        "The battery slides out from underneath. With a charged spare, the next round can start right away.",
+        "换一块电池，接着玩。",
+        "电池可以从机身下方取出。备好一块充满电的电池，就能接着玩下一轮。"
+      ],
+      [
+        "Power tucked underneath.",
+        "The removable 2,250 mAh pack sits inside the body, leaving the back and sides clear.",
+        "动力藏在机身下方。",
+        "2,250 mAh 可拆卸电池收在机腹，背部和两侧依然利落。"
+      ],
+      [
+        "A spare for the next round.",
+        "Essentials includes a second battery and a charging dock, so one pack can charge while the other is in use.",
+        "一块在用，一块在充。",
+        "Essentials 套装配有备用电池和充电座。一块为 Sirius 供电时，另一块可以先充好。"
+      ],
+      [
+        "Back in about an hour.",
+        "With 30 W PD charging, a full charge takes about 50 to 60 minutes.",
+        "大约一小时，充满再出发。",
+        "使用 30 W PD 快充，约 50 至 60 分钟就能充满一块电池。"
+      ],
+      [
+        "Time for a longer game.",
+        "The 2,250 mAh pack delivers about 40 to 60 minutes of active use, depending on the moves you try.",
+        "多留一点玩耍时间。",
+        "2,250 mAh 电池可支持约 40 至 60 分钟的使用时间，具体续航随动作而变化。"
+      ]
+    ]
+  };
+  const intro=['14 degrees of freedom.','Two in the head and three in each leg. Pick a part to see how a nod, a bow or a step comes together.','全身 14 个自由度。','头部两个，每条腿三个。选择下方的部位，看看点头、俯身和迈步背后的结构。'];
+  const parts=Object.keys(catalog);
+  const label={body:['Body','机身'],leg:['Legs','腿部'],head:['Head','头部'],battery:['Power','电源']};
+  const wide = [18,123,0,55,16,362];
   // Lens target and dimensions are millimetres. Azimuth and elevation are degrees.
-  const wide = [18,119,0,54,16,368];
   const views = {
     body: {
-      title:'机身',caption:'上盖向两侧展开，尾部和背脊饰板抬起，电池从下方分离。',
-      pin:[-31,185,4],lens:[-10,158,0,109,34,239],size:258,turn:21,duration:1.46,
+      lens:[0,158,0,77,24,232],size:311,turn:-26,duration:1.48,
       guides:[
-        [[-67,176,24],[0,37,39]], [[-67,176,-24],[0,37,-39]],
-        [[-28,183,0],[0,56,0]], [[-105,153,0],[-49,0,0]], [[-10,120,0],[0,-66,0]]
+        [[44,185,0],[23,82,0]], [[-67,176,24],[0,47,32]], [[-67,176,-24],[0,47,-32]],
+        [[22,153,33],[0,-21,62]], [[22,153,-33],[0,-21,-62]],
+        [[-31,181,0],[0,75,0]], [[-97,158,0],[-56,0,0]]
       ]
     },
     leg:{
-      title:'腿部',caption:'驱动单元与连杆沿关节轴线错开，足端向下移出。可横向拖动模型查看内外两侧。',
-      pin:[77,111,57],lens:[68,86,54,50,9,247],size:292,turn:-17,duration:1.36,
+      lens:[68,86,54,50,9,247],size:292,turn:-17,duration:1.36,
       guides:[
         [[61,167,66],[0,0,80]], [[52,163,47],[0,0,-81]],
-        [[52,55,65],[0,0,65]], [[80,7,69],[0,-43,20]]
+        [[52,55,65],[0,0,55]], [[80,7,69],[0,-43,20]]
       ]
     },
     head:{
-      title:'头部',caption:'两侧耳件分开，面屏与上盖依次抬起，露出下壳和颈部连接件。',
-      pin:[134,223,17],lens:[122,224,0,62,18,132],size:212,turn:-38,duration:1.48,
+      lens:[122,224,0,62,18,132],size:212,turn:-38,duration:1.48,
       guides:[
         [[100,215,23],[0,0,64]], [[100,215,-23],[0,0,-64]],
         [[138,219,0],[24,66,0]], [[100,185,0],[0,-22,0]]
       ]
     },
     battery:{
-      title:'电源',caption:'镜头转向机身底部。电池沿下方移出，展示电池外壳与底部仓位的相对位置。',
-      pin:[-22,123,19],lens:[-10,113,0,93,-28,157],size:158,turn:24,duration:1.2,
-      guides:[ [[-42,120,17],[0,-90,0]], [[22,120,17],[0,-90,0]], [[-42,120,-17],[0,-90,0]], [[22,120,-17],[0,-90,0]] ]
+      lens:[-6,143,0,68,-21,207],size:232,turn:22,duration:1.2
     }
   };
-  const neutral='点击标记查看部件。横向拖动模型可调整角度，拖动进度条可查看展开和复原过程。';
-
   // A single lens in rig space. The camera lives independently of the active mesh
   // mask. All timings are seconds, so the same move can be run or scrubbed.
   const burst=u=>1-(1-u)**4*(1+4*u);
@@ -96,10 +224,10 @@
 
     lens[3]+=view.turn*coast;
     lens[5]=mix(lens[5],view.size,open);
-    if(target==='body'){lens[0]-=26*open;lens[2]-=13*open}
+    if(target==='body'){lens[0]-=12*open;lens[1]+=15*open;lens[4]+=10*coast}
     if(target==='leg')lens[1]-=9*open;
     if(target==='head'){lens[2]+=10*open;lens[4]-=6*coast}
-    if(target==='battery')lens[1]-=57*open;
+    if(target==='battery'){lens[1]-=33*open;lens[4]+=7*coast}
     const seconds=Math.max(0,elapsed-duration);
     const drift=ease(seconds/.58);
     const orbit=seconds*Math.PI*2/8.4;
@@ -107,7 +235,7 @@
     lens[4]+=drift*1.16*Math.sin(orbit*1.27);
     lens[1]+=drift*1.25*Math.sin(orbit*1.61);
     lens[5]*=1+drift*.009*Math.sin(orbit*.83);
-    const context=mix(1,target==='battery'?.022:0,step(t,.32,.99));
+    const context=1-step(t,.32,.99);
     return {key:target,lens,separation:u,retain:1,context,
       hover:drift*.014*Math.sin(orbit*1.57),guides:step(u,.09,.58),
       action:elapsed<release?(cross?'转场':'推进'):u<1?'展开':'特写'};
@@ -140,18 +268,24 @@
     };
   }
 
-  // These intervals are complete, welded components of hb-bf327b266-sirius.glb.
-  // [first, last, delta x/y/z in mm, start phase]. They do not cut faces.
+  // Complete, face-checked runs of the supplied GLB, including coincident
+  // interface edges at the shoulder bridge and the centre of the two halves.
+  // [first, last, delta X/Y/Z (mm), start phase]. No geometry is cut.
   const offsets = {
     '机身材质':[
-      [23121,42127,0,-66,0,.04],                         // battery
-      [128678,135820,0,37,-39,.18], [135821,143206,0,37,39,.18],
-      [114443,117227,-12,-28,0,.12], [143207,143922,0,-27,0,.11],
-      [143923,144792,29,0,0,.15], [214463,214593,0,58,0,.13],
-      [42128,47434,0,-28,0,.13],[47435,59299,0,-21,0,.09], // neck
+      [59300,59689,46,0,0,.09],                         // front insert
+      [117228,128677,10,63,0,.04],                      // front shoulder cowl
+      [128678,135820,0,47,-32,.1],[135821,143206,0,47,32,.1],
+      [144793,179722,0,-19,60,.21],[179723,214462,0,-19,-60,.21],
+      [214594,228834,-35,0,0,.16],                      // rear bulkhead
+      [114443,117227,-14,-46,0,.16],
+      [143207,143564,0,-51,30,.09],[143565,143922,0,-51,-30,.09],
+      [143923,144792,24,-41,0,.12],
+      [214463,214574,0,84,0,.08],[214575,214593,0,75,0,.10],
+      [42128,47434,0,-31,0,.13],[47435,59299,0,-14,0,.09],
       [79665,81766,0,0,-21,.03], [81767,84122,0,0,21,.03],
       [84123,85088,0,0,45,.06], [85089,85886,0,0,64,0],
-      [85887,100017,10,32,0,.22],                        // head upper
+      [85887,100017,10,32,0,.22],
       [100018,101096,0,0,-45,.06], [101097,101786,0,0,-64,0],
       [239225,239227,0,0,45,.06], [239228,239230,0,0,-45,.06],
       [2255,5145,0,0,23,.09], [5146,7842,0,-9,15,.18], [7843,12664,0,-43,20,.01]
@@ -160,45 +294,70 @@
     '耳朵灰白':[[0,6,0,0,45,.06],[7,13,0,0,-45,.06],[14,37,0,0,45,.06],[38,57,0,0,-45,.06]],
     '全身灯光':[
       [218,2363,0,0,64,0], [2364,4412,0,0,-64,0],
-      [4861,5224,0,0,-77,.08], [5225,6492,0,56,0,.12],[6493,7766,-49,0,0,.06]
+      [4861,5224,0,0,-77,.08], [5225,6492,0,88,0,.04],[6493,7766,-80,0,0,.03]
     ],
     '电机材质':[[83881,113033,0,0,-77,.08]],
     '腿部金属灰':[
       [0,4238,0,0,-50,.16], [4239,8294,0,0,-26,.18],
       [8295,10467,0,-9,-16,.18], [10468,12506,0,-22,15,.08],
-      [12507,14069,0,0,78,.01], [42048,47125,-49,0,0,.06]
+      [12507,14069,0,0,78,.01], [42048,47125,-56,0,0,.06]
     ],
-    'screen-face':[[0,3881,24,66,0,.11],[3882,4089,19,5,0,.13]],
-    '按钮橡胶':[[0,4863,0,56,0,.12],[4864,16948,-39,25,0,.04],[16949,19132,0,56,0,.12]],
-    '红色塑胶':[[0,468,0,0,78,.01],[1445,1496,0,0,27,.08],[1497,1592,0,0,-27,.08]],
+    'screen-face':[[0,3881,24,66,0,.11],[3882,4089,25,5,0,.13]],
+    '按钮橡胶':[[0,4863,0,65,0,.1],[4864,16948,-48,46,0,.04],[16949,19132,0,78,0,.08]],
+    '红色塑胶':[[0,468,0,0,78,.01],[1445,1496,12,0,84,.08],[1497,1592,12,0,-84,.08]],
     '铆钉':[[4404,8807,0,-9,53,.02],[19776,20135,0,-10,-30,.13],[20136,20495,0,0,-30,.13]],
-    '黑色六角螺钉':[[4352,4607,0,57,0,0],[4608,4863,0,37,-60,0],[4864,5119,0,37,60,0],
-      [5120,5375,0,57,0,0],[5376,5631,0,0,-45,0],[5632,5887,0,0,45,0],[5888,6143,0,-43,46,0]]
+    '黑色六角螺钉':[[4352,4607,0,83,14,0],[4608,4863,0,63,-62,0],[4864,5119,0,63,62,0],
+      [5120,5375,0,83,-14,0],[5376,5631,16,65,-41,0],[5632,5887,16,65,41,0],[5888,6143,0,-43,46,0]]
+  };
+
+  // A hip motor belongs to both studies. In the body it leaves the mount
+  // by a few mm. In the leg it travels the full length of the joint stack.
+  const mounts = {
+    '机身材质':[[0,2254,-14,18,22,.16],[112197,114442,-14,18,-22,.16]],
+    '电机材质':[[0,27333,-5,-4,7,.27],[27334,54473,-5,-4,-7,.27],
+      [54474,83880,8,-4,-7,.27],[83881,113033,8,-4,7,.27]],
+    '全身灯光':[[0,217,-5,-4,16,.17],[4413,4600,-5,-4,-16,.17],
+      [4601,4860,8,-4,-16,.17],[4861,5224,8,-4,16,.17]]
   };
 
   function prepareParts(r,progress,normalField,Vector3){
-    for(const part of r.parts.primitives){
-      const {mesh,solid,ghost,weights,battery}=part;
+    for(const {mesh,solid,ghost,weights,battery} of r.parts.primitives){
       const geo=mesh.geometry, count=geo.attributes.position.count;
-      const attr=new geo.attributes.detailFocus.constructor(new Float32Array(count*4),4);
-      // These meshes use a uniform positive world scale, with no axis rotation.
+      const Attribute=geo.attributes.detailFocus.constructor;
+      const attr=new Attribute(new Float32Array(count*4),4);
       const unit=.001/mesh.matrixWorld.elements[0];
-      for(const [first,last,x,y,z,delay] of offsets[solid.name]||[]){
-        for(let i=first;i<=last;i++) attr.setXYZW(i,x*unit,y*unit,z*unit,delay);
+      function travel(stream,rows,include){
+        for(const [first,last,x,y,z,delay] of rows){
+          if(last>=count)throw Error('The component map does not match this model');
+          for(let i=first;i<=last;i++){
+            stream.setXYZW(i,x*unit,y*unit,z*unit,delay);
+            if(include)weights.body[i]=1;
+          }
+        }
       }
-      // The fastener indices have interleaved seams. Select by rigid bone.
+      travel(attr,offsets[solid.name]||[],false);
+      // Fasteners have interleaved seams; their rigid bone is the reliable ID.
       if(solid.name==='黑色六角螺钉'){
-        for(let i=0;i<4352;i++) if(weights.leg[i]>.5) attr.setXYZW(i,0,0,83*unit,0);
+        for(let i=0;i<4352;i++){
+          if(weights.leg[i]>.5)attr.setXYZW(i,0,0,83*unit,0);
+          if(weights.body[i]>.5)attr.setXYZW(i,-12*unit,-45*unit,22*unit,0);
+        }
       }
-      // Show the lower shell in both the body and dedicated power study.
-      if(solid.name==='机身材质') for(let i=0;i<count;i++)if(battery[i])weights.body[i]=1;
-      // The original geometry has already been drawn and cached without travel.
-      // A fresh geometry guarantees the new attribute is bound before first draw.
       mesh.geometry=geo.clone();
+      const both=mounts[solid.name];
+      if(both){
+        const bodyTravel=attr.clone();
+        travel(bodyTravel,both,true);
+        mesh.geometry.setAttribute('bodyTravel',bodyTravel);
+      }
+      for(let i=0;i<count;i++){
+        if(battery[i])weights.body[i]=0;
+        // Keep the actual receiving shell over the pack. No head or legs.
+        if(weights.body[i]>.5&&solid.name!=='按钮橡胶')weights.battery[i]=1;
+      }
       mesh.geometry.setAttribute('travel',attr);
-      // Never subdivide the workbench: separation relies on the original vertex IDs.
       const {normal}=normalField(mesh,Vector3);
-      mesh.geometry.setAttribute('normal',new attr.constructor(normal,3));
+      mesh.geometry.setAttribute('normal',new Attribute(normal,3));
       geo.dispose();
       mesh.frustumCulled=false;
       ghost.color.copy(solid.color);
@@ -208,16 +367,22 @@
       ghost.transparent=true;
       solid.onBeforeCompile=shader=>{
         shader.uniforms.spread=progress;
-        shader.vertexShader='attribute vec4 travel; uniform vec3 spread;\n'+shader.vertexShader.replace(
+        const decl=both?'attribute vec4 bodyTravel;\n':'';
+        const route=both?'(spread.w>.5 ? bodyTravel : travel)':'travel';
+        shader.vertexShader=decl+'attribute vec4 travel; uniform vec4 spread;\n'+shader.vertexShader.replace(
           '#include <skinning_vertex>',
-          '#include <skinning_vertex>\nfloat delay = travel.w * 0.52;\n          float p = clamp((spread.x-delay)/(1.-delay),0.,1.);\n          float m = 1.-p;\n          float openPart = 1.-m*m*m*m*(1.+4.*p);\n          transformed += travel.xyz * openPart * spread.y * (1.+spread.z);'
+          '#include <skinning_vertex>\nvec4 path='+route+';\n'+
+          'float delay=path.w*.52;\n'+
+          'float p=clamp((spread.x-delay)/(1.-delay),0.,1.);\n'+
+          'float m=1.-p;\n'+
+          'float openPart=1.-m*m*m*m*(1.+4.*p);\n'+
+          'transformed+=path.xyz*openPart*spread.y*(1.+spread.z);'
         );
       };
-      solid.customProgramCacheKey=()=>'hb-component-splay-v2';
+      solid.customProgramCacheKey=()=>both?'hb-mount-v4':'hb-component-v4';
       solid.needsUpdate=true;
     }
   }
-
   function configureAssets(){
     // The bundled showcase resolves original GLB and face paths through this hook.
     if(globalThis.HBSiriusDraft)return;
@@ -235,61 +400,124 @@
     };
   }
 
+  function backdrop(api){
+    // A single scene-sized, sRGB backdrop. The light pools sit behind the
+    // model instead of tinting the screen, LEDs and machined highlights.
+    const canvas=document.createElement('canvas');
+    canvas.width=1152;canvas.height=864;
+    const ctx=canvas.getContext('2d');
+    const map=new api.CanvasTexture(canvas);
+    map.colorSpace=api.SRGBColorSpace;
+    return {map,paint(light,X,Y,rx,ry){
+      ctx.setTransform(canvas.width,0,0,canvas.height,0,0);
+      const field=ctx.createLinearGradient(0,0,.14,1);
+      field.addColorStop(0,light?'#f9fbfe':'#101116');
+      field.addColorStop(.61,light?'#e9edf3':'#191c23');
+      field.addColorStop(1,light?'#f3f5f8':'#08090d');
+      ctx.fillStyle=field;ctx.fillRect(0,0,1,1);
+      const glow=(x,y,w,h,c)=>{
+        ctx.save();ctx.translate(x,y);ctx.scale(w,h);
+        const fill=ctx.createRadialGradient(0,0,0,0,0,1);
+        fill.addColorStop(0,c);fill.addColorStop(.99,c.slice(0,7)+'00');
+        ctx.fillStyle=fill;ctx.fillRect(-1,-1,2,2);ctx.restore();
+      };
+      glow(X,Y-.09,rx*.86,ry*.81,light?'#fffffffe':'#576379aa');
+      glow(X+.19,Y-.32,.5,.59,light?'#e6edf8dc':'#3343566b');
+      glow(X-.18,Y+.04,.40,.73,light?'#f7f7ff88':'#411d2991');
+      glow(X+.06,Y+ry*.42,rx*.69,.13,light?'#b0bbc974':'#55535f57');
+      glow(.0,.93,.61,.85,light?'#eef0f380':'#010206bc');
+      map.needsUpdate=true;
+    }};
+  }
+  const rewind='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 10a8.5 8.5 0 1 0-.7 6M20.5 4.6V10H15"/></svg>';
+
   class SiriusExploded extends HTMLElement{
+    static get catalog(){return catalog}
+    static get labels(){return label}
+    static get intro(){return intro}
+
     connectedCallback(){
+      const root=document.documentElement;
       this.stopper=new AbortController();
       const events={signal:this.stopper.signal};
       const get=s=>this.querySelector(s);
+      const bench=this.hasAttribute('data-bench');
+      const args=new URLSearchParams(location.search);
+      const lines=args.get('lines')||'';
+      this.copies=Object.fromEntries(parts.map((key,i)=>[key,/^[1-5]{4}$/.test(lines)?Number(lines[i])-1:0]));
+      this.posterSrc=this.dataset.poster;
+      this.innerHTML=`
+        <div class="hb-x-stage">
+          <div class="hb-x-host"></div>
+          <div class="hb-x-shade" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="hb-x-poster"><img alt="" decoding="async" loading="lazy"></div>
+          <div class="hb-x-window" aria-hidden="true"></div>
+          <svg aria-hidden="true" class="hb-x-guides"></svg>
+          <div class="hb-x-copy" aria-live="polite" aria-atomic="true">
+            <div class="hb-x-kicker"></div>
+            <h3></h3><p></p>
+          </div>
+          <div class="hb-x-controls" role="group">
+            <div class="hb-x-parts">
+              ${parts.map(k=>'<button type="button" data-part="'+k+'" aria-pressed="false"></button>').join('')}
+            </div>
+            <button type="button" class="hb-x-reset" disabled>${rewind}</button>
+          </div>
+        </div>
+        ${bench?`<div class="hb-x-scrub">
+          <button type="button" class="hb-x-play" disabled>播放</button>
+          <input type="range" min="0" max="1000" step="1" value="0" aria-label="镜头与拆解进度" disabled>
+          <output>0%</output>
+          <span class="hb-x-badge" role="status">载入模型…</span>
+        </div>`:''}`;
       this.stage=get('.hb-x-stage');
+      this.frameBox=get('.hb-x-window');
+      this.poster=get('.hb-x-poster img');
+      this.poster.src=this.posterSrc;
+      this.shade=get('.hb-x-shade');
+      this.copy=get('.hb-x-copy');
+      this.kicker=get('.hb-x-kicker');
+      this.titleNode=get('.hb-x-copy h3');
+      this.textNode=get('.hb-x-copy p');
       this.range=get('input');
       this.out=get('output');
       this.play=get('.hb-x-play');
       this.reset=get('.hb-x-reset');
       this.badge=get('.hb-x-badge');
-      this.marks=get('.hb-x-marks');
-      this.plate=document.querySelector('#detail-reference img');
       this.guide=get('.hb-x-guides');
-      this.plateInitial=this.plate.getAttribute('src');
       this.buttons=[...get('.hb-x-parts').children];
       this.phase=0;
       this.pose=overview();
-      this.inView=true;
+      this.inView=false;
       this.yaw=0;
       this.selected=null;
+      this.bound=undefined;
+      this.fallback=false;
+      this.progress={value:new Float32Array(4)};
       this.reduced=matchMedia('(prefers-reduced-motion:reduce)');
-      this.progress={value:null};
-      this.marks.setAttribute('aria-hidden','true');
-      this.marks.inert=true;
-      this.buttons.forEach(button=>{
-        const key=button.dataset.part;
-        const pin=document.createElement('button');
-        pin.type='button';
-        pin.className='hb-x-pin';
-        pin.dataset.part=key;
-        pin.setAttribute('aria-label','拆解'+views[key].title);
-        pin.innerHTML='<span>'+views[key].title+'</span>';
-        this.marks.append(pin);
-        button.setAttribute('aria-pressed','false');
-      });
-      this.addEventListener('click',e=>{
-        const key=e.target.closest('[data-part]')?.dataset.part;
-        if(key)this.select(key);
-      },events);
+      this.prefs=()=>{
+        this.zh=(bench?this.dataset.language:root.lang||'en')?.startsWith('zh');
+        this.light=bench?this.dataset.tone==='light':root.dataset.theme!=='dev';
+        this.dataset.light=String(this.light);
+        this.setLabels();
+        this.setWords(this.wordKey===undefined?this.selected:this.wordKey);
+        if(this.rig){this.lightScene();this.fit()}
+      };
+      this.prefs();
+      this.prefsObserver=new MutationObserver(this.prefs);
+      this.prefsObserver.observe(bench?this:root,{attributes:true,attributeFilter:bench?['data-language','data-tone']:['lang','data-theme']});
+      this.buttons.forEach(button=>button.onclick=()=>this.select(button.dataset.part));
       this.reset.onclick=()=>this.select(null);
-      this.play.onclick=()=>{
+      if(this.play)this.play.onclick=()=>{
         if(this.running){this.halt();return}
         if(this.reduced.matches&&this.phase===1&&this.selected){this.select(null);return}
         if(!this.move||(!this.selected&&this.phase===1)){this.select('body');return}
         this.resume();
       };
-      this.range.oninput=()=>{
+      if(this.range)this.range.oninput=()=>{
         const value=Number(this.range.value)/1000;
         this.halt();
-        if(!this.move||(!this.selected&&this.phase===1)){
-          this.selected='body';
-          this.describe('body');
-          this.move=planMove(overview(),'body');
-        }
+        if(!this.move||(!this.selected&&this.phase===1))this.select('body',false);
         this.seek(this.selected?value:1-value);
       };
       this.addEventListener('keydown',e=>{
@@ -307,9 +535,62 @@
       document.addEventListener('visibilitychange',park,events);
       this.viewport=new IntersectionObserver(([e])=>{this.inView=e.isIntersecting;park()});
       this.viewport.observe(this.stage);
-      this.init();
+      if(!bench&&parts.includes(args.get('detail')))this.select(args.get('detail'));
+      if(bench)this.init();
+      else {
+        this.startup=new IntersectionObserver(([entry])=>{
+          if(!entry.isIntersecting)return;
+          this.startup.disconnect();this.init();
+        },{rootMargin:'700px 0px'});
+        this.startup.observe(this.stage);
+      }
+    }
+    setLabels(){
+      const zh=this.zh;
+      this.copy.lang=zh?'zh-CN':'en';
+      this.buttons.forEach(el=>{el.textContent=label[el.dataset.part][zh?1:0]});
+      this.querySelector('.hb-x-controls').setAttribute('aria-label',zh?'选择拆解部位':'Explore a component');
+      this.reset.title=zh?'回到整机':'Show the whole robot';
+      this.reset.setAttribute('aria-label',this.reset.title);
+      if(this.rig)this.setAlt();
+    }
+    setAlt(){
+      const part=this.bound?label[this.bound][this.zh?1:0]:'';
+      const alt=this.zh?(part?'Sirius '+part+'拆解视图':'Sirius 整机'):(part?'Sirius — '+part+' assembly':'Sirius robot dog');
+      if(this.rig)this.rig.canvas.setAttribute('aria-label',alt);
+      if(this.fallback)this.poster.alt=alt;
+    }
+    setWords(key){
+      const a=key?catalog[key][this.copies[key]]:intro;
+      const name=key?label[key][this.zh?1:0]:'Sirius';
+      this.wordKey=key;
+      this.kicker.textContent=key?'0'+(parts.indexOf(key)+1)+'   /   '+name:name;
+      this.titleNode.textContent=a[this.zh?2:0];
+      this.textNode.textContent=a[this.zh?3:1];
+    }
+    setOption(key,index){
+      if(!parts.includes(key)||!Number.isInteger(index)||!catalog[key][index])return;
+      this.copies[key]=index;
+      if(key!==this.selected){this.select(key);return}
+      if(key!==this.wordKey)return;
+      this.setWords(key);
+      if(!this.reduced.matches&&this.phase===1)this.copy.animate(
+        [{opacity:.15,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:285,easing:'ease-out'});
+    }
+    updateWords(elapsed){
+      const {target,release,from,copyStart}=this.move;
+      const arrival=target?release:this.move.duration*.54;
+      const start=arrival+(target ? .04 : 0);
+      const closing=elapsed<start;
+      const key=closing?from.display:target;
+      if(key!==this.wordKey)this.setWords(key);
+      const f=closing ? copyStart*(1-step(elapsed,0,Math.min(.185,start))) :
+        step(elapsed,start,Math.min(this.move.duration,start+(target ? .53 : .23)));
+      this.copy.style.opacity=String(f);
+      this.copy.style.translate='0 '+((1-f)*(closing?-6:10)).toFixed(2)+'px';
     }
     async init(){
+      const signal=this.stopper.signal;
       try{
         if(location.protocol==='file:')throw Error('Local image review');
         configureAssets();
@@ -317,136 +598,146 @@
           import(new URL(this.dataset.engine,document.baseURI).href),
           import(new URL(this.dataset.surface,document.baseURI).href)
         ]);
-        if(!this.isConnected)return;
+        if(signal.aborted)return;
         const rig=await api.mountReserveDetailShowcase(this.querySelector('.hb-x-host'),{
           autoplay:false,reducedMotion:false,preset:'body'
         });
-        if(!this.isConnected){rig.dispose();return}
+        if(signal.aborted){rig.dispose();return}
         this.rig=rig;
         this.vector=new api.Vector3();
         rig.resizeObserver.disconnect();
         rig.mobileQuery.removeEventListener('change',rig.onMobile);
         rig.floor.visible=false;
         rig.renderer.shadowMap.enabled=false;
-        rig.renderer.toneMappingExposure=1.26;
-        rig.scene.background.set(0x101319);
-        const rim=new api.DirectionalLight(0xffc0bc,2.2);
-        rim.position.set(-.38,.24,-.7);
-        const bounce=new api.DirectionalLight(0xc0d8ff,2.05);
-        bounce.position.set(-.45,-.88,.38);
-        rig.scene.add(rim,bounce);
-        this.progress.value=new api.Vector3();
+        this.backdrop=backdrop(api);
+        rig.scene.background=this.backdrop.map;
+        this.rim=new api.DirectionalLight(0xffc6be,1.9);
+        this.rim.position.set(-.38,.24,-.7);
+        this.bounce=new api.DirectionalLight(0xc0d6ff,1.56);
+        this.bounce.position.set(-.45,-.88,.38);
+        rig.scene.add(this.rim,this.bounce);
+        this.lightScene();
+        // Measure the actual resting socket in world space before applying
+        // any motion. Read the second endpoint off the travelling case.
+        const pack=rig.pack,box=pack.geometry.boundingBox;
+        pack.updateWorldMatrix(true,false);
+        const middle=box.getCenter(new api.Vector3());
+        this.socket=middle.clone();
+        // At X = -10 mm, Z = 0 the cast floor is 159 mm high. The
+        // battery's retaining lips extend 3 mm above that seated plane.
+        this.socket.y=box.max.y-.003;
+        this.socket.applyMatrix4(pack.matrixWorld);
+        this.caseTop=middle.clone();
+        this.caseTop.y=box.max.y;
         prepareParts(rig,this.progress,normalField,api.Vector3);
         this.usePart=cacheParts(rig);
         this.resize=new ResizeObserver(()=>this.fit());
         this.resize.observe(this.stage);
+        this.resize.observe(this.frameBox);
         this.interactions();
         this.bind(null);
-        this.badge.textContent='整机';
-        this.marks.inert=false;
-        this.marks.setAttribute('aria-hidden','false');
         this.fit();
         this.dataset.ready='true';
-        this.range.disabled=this.play.disabled=false;
+        if(this.badge)this.badge.textContent='整机';
+        if(this.range)this.range.disabled=this.play.disabled=false;
         if(this.selected)this.select(this.selected);
       }catch(error){
-        if(!this.isConnected)return;
-        if(location.protocol!=='file:') console.warn('Sirius model preview:',error.message);
+        if(signal.aborted)return;
+        if(location.protocol!=='file:')console.warn('Sirius model preview:',error.message);
         this.disposeRig();
         this.fallback=true;
+        this.dataset.fallback='true';
         this.select(this.selected);
-        this.querySelector('.hb-x-scrub').hidden=true;
+        const scrub=this.querySelector('.hb-x-scrub');
+        if(scrub)scrub.hidden=true;
       }
+    }
+    lightScene(){
+      const {light,rig}=this;
+      rig.renderer.toneMappingExposure=light?1.08:1.26;
+      this.bounce.intensity=light?1.29:1.76;
+      this.rim.intensity=light?1:1.91;
+      this.rim.color.setHex(light?0xf9f9ff:0xffc6be);
     }
     fit(){
       if(!this.rig)return;
       const {renderer,camera}=this.rig;
       const w=this.stage.clientWidth,h=this.stage.clientHeight;
-      if(!w||!h)return;
-      const dpr=Math.min(2,Math.max(1.5,devicePixelRatio||1),1920/w);
+      const area=this.frameBox,wx=area.offsetLeft,wy=area.offsetTop;
+      const mw=area.offsetWidth,mh=area.offsetHeight;
+      if(!w||!h||!mw||!mh)return;
+      const dpr=Math.min(2.5,Math.max(1.6,devicePixelRatio||1),2360/w);
       renderer.setSize(Math.floor(w*dpr),Math.floor(h*dpr),false);
-      camera.aspect=w/h;
+      // The framing rectangle is measured from the same CSS layout as the
+      // copy, so portrait, split-screen and wide shots share a single lens.
+      camera.setViewOffset(mw,mh,-wx,-wy,w,h);
+      this.backdrop.paint(this.light,(wx+mw*.5)/w,(wy+mh*.5)/h,mw/w,mh/h);
+      this.width=w;this.height=h;
       this.draw();
     }
     interactions(){
+      // No hotspots, hit testing or part changes on the picture. A horizontal
+      // drag still orbits and a vertical gesture scrolls the page normally.
       const canvas=this.rig.canvas;
-      canvas.style.cursor='grab';
       let grab=null;
       canvas.onpointerdown=e=>{
         if(!e.isPrimary||e.button!==0)return;
-        grab={x:e.clientX,y:e.clientY,yaw:this.yaw};
-        canvas.setPointerCapture(e.pointerId);
-        canvas.style.cursor='grabbing';
+        grab={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:this.yaw};
       };
       canvas.onpointermove=e=>{
-        if(!grab||!e.isPrimary)return;
+        if(!grab||e.pointerId!==grab.id)return;
         const dx=e.clientX-grab.x;
+        if(!canvas.hasPointerCapture(e.pointerId)){
+          if(Math.abs(dx)<5||Math.abs(dx)<Math.abs(e.clientY-grab.y))return;
+          canvas.setPointerCapture(e.pointerId);
+        }
         if(Math.abs(dx)>4){
-          this.yaw=grab.yaw+dx*165/this.stage.clientWidth;
+          this.yaw=grab.yaw+dx*150/this.frameBox.clientWidth;
           this.draw();
         }
       };
-      canvas.onpointerup=e=>{
-        if(!grab||!e.isPrimary)return;
-        if(Math.hypot(e.clientX-grab.x,e.clientY-grab.y)<6 && !this.marks.inert){
-          const bounds=this.stage.getBoundingClientRect();
-          const x=e.clientX-bounds.x,y=e.clientY-bounds.y;
-          const distances=Object.entries(views).map(([id,view])=>{
-            const p=this.project(view.pin);
-            return [id,Math.hypot(x-p[0],y-p[1])];
-          }).sort((a,b)=>a[1]-b[1]);
-          if(distances[0][1]<this.stage.clientHeight*.18)this.select(distances[0][0]);
-        }
-        grab=null;
-        canvas.style.cursor='grab';
-      };
-      canvas.onpointercancel=()=>{grab=null;canvas.style.cursor='grab'};
-    }
-    describe(key){
-      const group=views[key];
-      const button=this.buttons.find(el=>el.dataset.part===key);
-      this.buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-      this.plate.src=button?button.dataset.plate:this.plateInitial;
-      this.plate.alt=group?'Sirius · '+group.title+'结构参考':'Sirius · 机身内部结构';
-      document.querySelector('#detail-name').textContent=group?group.title:'选择一个部位';
-      document.querySelector('#detail-copy').textContent=group?group.caption:neutral;
-      this.reset.disabled=!key;
-      if(this.fallback){
-        this.querySelector('.hb-x-poster img').src=this.plate.src;
-        this.querySelector('.hb-x-poster').style.background='#fff';
-        this.badge.style.color='#1a1d24';
-        this.reset.style.cssText='background:#202329';
-        this.badge.textContent='静态参考 · 需 WebGL';
-        document.querySelector('#detail-copy').textContent='选择下面的部位可查看参考图。在线或本地服务器打开工作台，并启用 WebGL 后可查看三维拆解。';
-      }
+      canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{grab=null};
+      canvas.onpointerleave=e=>{if(!canvas.hasPointerCapture(e.pointerId))grab=null};
     }
     bind(key){
       if(this.bound===key)return;
       this.bound=key;
       this.usePart(key);
-      this.rig.canvas.setAttribute('aria-label',key?'Sirius '+views[key].title+'三维分解图':'Sirius 整机三维模型');
-      this.guide.innerHTML=key?views[key].guides.map(()=>'<line/>').join(''):'';
+      this.setAlt();
+      const n=key==='battery'?1:key?views[key].guides.length:0;
+      this.guide.innerHTML='<line/>'.repeat(n);
     }
-    select(key){
+    select(key,autoplay=true){
+      if(key!==null&&!parts.includes(key))return;
       this.selected=key;
-      this.describe(key);
-      if(!this.rig)return;
+      this.buttons.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.part===key)));
+      this.reset.disabled=!key;
+      this.dispatchEvent(new CustomEvent('sirius-part',{detail:{key}}));
+      if(!this.rig){
+        if(this.fallback){
+          this.poster.src=key?this.dataset[key]:this.posterSrc;
+          this.bound=key;this.setAlt();this.setWords(key);
+        }else if(!key)this.setWords(null);
+        return;
+      }
       let velocity;
       if(this.running&&this.elapsed>.008){
         const before=sample(this.move,this.elapsed-.008).lens;
         velocity=this.pose.lens.map((v,i)=>(v-before[i])/.008);
       }
       this.halt();
-      const from={...this.pose,lens:this.pose.lens.slice()};
+      const from={...this.pose,display:this.wordKey,lens:this.pose.lens.slice()};
       from.lens[3]+=this.yaw;
       this.yaw=0;
       this.move=planMove(from,key,velocity);
+      this.move.copyStart=Number(this.copy.style.opacity||1);
       this.elapsed=0;
       if(this.reduced.matches){this.seek(1);return}
       this.showFrame(0);
-      this.resume();
+      if(autoplay)this.resume();
     }
     setControls(){
+      if(!this.play)return;
       const label=this.running?'暂停':this.phase<1?(this.phase>0?'继续':'播放'):
         this.selected?(this.reduced.matches?'复原':'继续'):'播放';
       if(this.play.textContent!==label)this.play.textContent=label;
@@ -491,35 +782,39 @@
       this.pose=sample(this.move,elapsed);
       if(phase===1&&!this.selected)this.pose=overview();
       this.bind(this.pose.key);
-      const completed=this.selected?phase:1-phase;
-      const value=Math.round(completed*1000);
-      if(this.lastValue!==value){
-        this.range.value=value;
-        this.out.value=Math.round(completed*100)+'%';
-        this.range.setAttribute('aria-valuetext',this.out.value);
-        this.lastValue=value;
+      this.updateWords(elapsed);
+      if(this.range){
+        const completed=this.selected?phase:1-phase;
+        const value=Math.round(completed*1000);
+        if(this.lastValue!==value){
+          this.range.value=value;
+          this.out.value=Math.round(completed*100)+'%';
+          this.range.setAttribute('aria-valuetext',this.out.value);
+          this.lastValue=value;
+        }
+        const status=(this.bound?label[this.bound][1]+' · ':'')+this.pose.action;
+        if(this.badge.textContent!==status)this.badge.textContent=status;
       }
-      const hide=!!this.selected||phase<1;
-      if(this.marks.inert!==hide){
-        this.marks.setAttribute('aria-hidden',String(hide));
-        this.marks.inert=hide;
-      }
-      const label=(this.bound?views[this.bound].title+' · ':'')+this.pose.action;
-      if(this.badge.textContent!==label)this.badge.textContent=label;
       this.draw();
     }
     project(coords){
-      const p=this.vector.fromArray(coords).multiplyScalar(.001).project(this.rig.camera);
-      return [(1+p.x)*.5*this.stage.clientWidth,(1-p.y)*.5*this.stage.clientHeight];
+      const p=Array.isArray(coords)?this.vector.fromArray(coords).multiplyScalar(.001):this.vector.copy(coords);
+      p.project(this.rig.camera);
+      return [(1+p.x)*.5*this.width,(1-p.y)*.5*this.height];
+    }
+    line(i,a,b){
+      const [x1,y1]=this.project(a);
+      const [x2,y2]=this.project(b);
+      for(const [key,val] of Object.entries({x1,y1,x2,y2}))this.guide.children[i].setAttribute(key,val.toFixed(2));
     }
     draw(){
       const rig=this.rig;
-      if(!rig)return;
+      if(!rig||!this.width)return;
       const {camera,renderer,scene}=rig;
       const {lens,separation,retain,hover,context,guides}=this.pose;
       const power=this.bound==='battery';
       const spread=burst(separation)*retain*(1+hover);
-      this.progress.value.set(power?0:separation,retain,hover);
+      this.progress.value.set([power?0:separation,retain,hover,this.bound==='body'?1:0]);
       rig.battery.out.k=power?spread:0;
       rig.battery.apply();
       for(const {ghost} of rig.parts.primitives){
@@ -533,29 +828,43 @@
       camera.position.set(Math.cos(az)*Math.cos(el),Math.sin(el),Math.sin(az)*Math.cos(el)).multiplyScalar(distance).add(target);
       camera.lookAt(target);camera.updateProjectionMatrix();camera.updateMatrixWorld();
       renderer.render(scene,camera);
-      if(!this.marks.inert)for(const pin of this.marks.children){
-        const [left,top]=this.project(views[pin.dataset.part].pin);
-        pin.style.left=left+'px';pin.style.top=top+'px';
+      this.shade.style.opacity=String(context);
+      if(context>.01){
+        const feet=[[79,0,70],[79,0,-70],[-79,0,70],[-79,0,-70]];
+        feet.forEach((pos,i)=>{
+          const [x,y]=this.project(pos);
+          this.shade.children[i].style.transform='translate('+x+'px,'+y+'px)';
+        });
       }
-      this.guide.style.opacity=guides*.51;
-      if(this.bound&&guides>0)views[this.bound].guides.forEach(([a,delta],i)=>{
-        const [x1,y1]=this.project(a);
-        const [x2,y2]=this.project(a.map((d,n)=>d+delta[n]*spread));
-        for(const [key,val] of Object.entries({x1,y1,x2,y2}))this.guide.children[i].setAttribute(key,val.toFixed(2));
-      });
+      this.guide.style.opacity=guides*(power?.82:.49);
+      if(!this.bound||guides<=0)return;
+      if(power){
+        const end=this.vector.copy(this.caseTop).applyMatrix4(rig.pack.matrixWorld);
+        const gap=this.socket.y-end.y;
+        this.guide.style.opacity=guides*.83*step(gap,.007,.032);
+        // Copy before project() reuses the temporary vector.
+        this.line(0,this.socket,end.toArray().map(n=>n*1000));
+      }else{
+        views[this.bound].guides.forEach(([a,delta],i)=>{
+          this.line(i,a,a.map((d,n)=>d+delta[n]*spread));
+        });
+      }
     }
     disposeRig(){
-      this.viewport?.disconnect();
       this.resize?.disconnect();
       this.usePart=null;
       this.rig?.dispose();
+      this.backdrop?.map.dispose();
       this.rig=null;
     }
     disconnectedCallback(){
       this.halt();
       this.stopper.abort();
+      this.viewport.disconnect();
+      this.startup?.disconnect();
+      this.prefsObserver.disconnect();
       this.disposeRig();
     }
   }
-  customElements.define('sirius-exploded',SiriusExploded);
+  if(!customElements.get('sirius-exploded'))customElements.define('sirius-exploded',SiriusExploded);
 })();

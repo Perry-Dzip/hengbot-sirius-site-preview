@@ -1,6 +1,7 @@
 const home = document.body;
 const header = home.querySelector('header.fusion-header');
-const darkSurfaces = '.hb-prologue, .home-stack-scenes .home-stack-card:last-child, #home-discover, #home-signup, .home-footer-1107';
+// The prologue now follows the site appearance, like the header itself.
+const darkSurfaces = '.home-stack-scenes .home-stack-card:last-child, #home-discover, #home-signup, .home-footer-1107';
 
 if (home.dataset.page === 'home' && header) {
   const root = document.documentElement;

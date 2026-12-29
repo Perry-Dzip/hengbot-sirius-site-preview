@@ -7,8 +7,8 @@
 <title>Sirius · 官网选稿工作台</title>
 <link rel="icon" href="./theme-assets/hb-7947f2448-logo-black.png">
 <link rel="stylesheet" href="./theme-assets/hb-kit-scenes.css?v=ab8a7a7e6588">
-<link rel="stylesheet" href="./theme-assets/hb-exploded-view.css?v=38ba4b33645e">
-<script defer src="./theme-assets/hb-exploded-view.js?v=fdecf1c759a1"></script>
+<link rel="stylesheet" href="./theme-assets/hb-exploded-view.css?v=346bf97c4536">
+<link rel="stylesheet" href="./theme-assets/hb-studio-review.css?v=d864d9579b81">
 <style>
 @font-face{font-family:Plex;src:url(./theme-assets/hb-443628f52-IBMPlexSans.woff2) format("woff2");font-weight:100 700;font-display:swap}
 *{box-sizing:border-box}
@@ -74,6 +74,7 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <textarea id="output" readonly aria-label="选稿结果"></textarea>
 <div class="row"><button id="download">下载清单</button><button id="copy" class="primary">复制选稿结果</button></div></dialog>
 <dialog id="scene-zoom" aria-label="查看大图"></dialog>
+<script src="./theme-assets/hb-exploded-view.js?v=98fa888f062f"></script>
 <script src="./theme-assets/hb-scene-choices.js?v=494795138f13"></script>
 <script src="./theme-assets/hb-scene-review.js?v=42eac756e54d"></script>
 <script>
@@ -111,7 +112,7 @@ for(const g of info){
   votes[g.key]={index:Number.isInteger(v.index)&&(v.index===-1||g.items[v.index])?v.index:(g.released??-1),note:typeof v.note==='string'?v.note:''};
 }
 const current=Object.fromEntries(info.map(g=>[g.key,votes[g.key].index>=0?votes[g.key].index:(g.preview??g.released??0)]));
-const fromUrl=()=>[...keys,'approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
+const fromUrl=()=>[...keys,'heroes','display','approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
 let active=fromUrl();
 // Direct links may be open in separate tabs. Merge untouched groups before saving.
 function refreshVotes(keep){
@@ -131,9 +132,9 @@ function save(){
   $('#saved').textContent=storage?'已保存在本机':'请复制清单保存';
 }
 function tabs(){
-  const count=keys.filter(k=>votes[k].index>=0).length;
-  $('#count').textContent=count+' / '+keys.length;
-  $('#tabs').innerHTML=[...info,{key:'approved',title:'已定稿'}].map(({key,title})=>
+  const count=keys.filter(k=>votes[k].index>=0).length+detailIds.filter(k=>lineVotes[k].index>=0).length;
+  $('#count').textContent=count+' / '+(keys.length+detailIds.length);
+  $('#tabs').innerHTML=[...info.slice(0,4),{key:'heroes',title:'<span class=hb-hero-prefix>首页 </span>Hero'},{key:'display',title:'大屏预览'},...info.slice(4),{key:'approved',title:'已定稿'}].map(({key,title})=>
     `<button data-tab="${key}" aria-pressed="${key===active}">${title}${votes[key]?.index>=0?'<i>✓</i>':''}</button>`).join('');
 }
 function show(key){
@@ -190,56 +191,405 @@ const detailFiles={
  '/behaviours/faces/face_focused_curiouslookaround2_brief__v0000.gif': './theme-assets/hb-a223dafb0-face_focused_curiouslookaround2_brief__v0000.gif',
  '/behaviours/faces/face_calm_wink_brief__v0001.gif':'./theme-assets/hb-49e86c917-face_calm_wink_brief__v0001.gif'
 };
+const explodedElement=customElements.get('sirius-exploded');
+const lineBook=explodedElement.catalog,partLabels=explodedElement.labels;
+const detailIds=Object.keys(lineBook);
+const lineKey=k=>storeKey+'.lines.'+k;
+const lineVotes={};
+function readLine(k){
+  let o;
+  try{o=JSON.parse(localStorage.getItem(lineKey(k)))}catch{storage=false}
+  lineVotes[k]={index:Number.isInteger(o?.index)&&lineBook[k][o.index]?o.index:-1,
+    note:typeof o?.note==='string'?o.note:''};
+}
+detailIds.forEach(readLine);
+function saveLine(k){
+  try{localStorage.setItem(lineKey(k),JSON.stringify(lineVotes[k]));storage=true}catch{storage=false}
+  $('#saved').textContent=storage?'已保存在本机':'请复制清单保存';
+}
+function lineSummary(){
+  return detailIds.map(k=>{
+    const {index,note}=lineVotes[k],a=lineBook[k][index];
+    return partLabels[k][1]+'文案 · '+(a?num(index)+' '+a[0]+'\n'+a[1]+'\n'+a[2]+' '+a[3]:'待定')+
+      (note.trim()?'\n'+note.trim():'');
+  }).join('\n\n');
+}
 function renderExploded(view){
   const vote=votes.exploded;
-  view.innerHTML=`<div class="row"><h1>部件拆解<span>Every detail has purpose.</span></h1><span class="sub">互动预览</span></div>
+  view.innerHTML=`<div class="row hb-x-header"><h1>部件拆解<span>Every detail has purpose.</span></h1>
+      <div class="tools"><button id="detail-language">中文</button><button id="detail-theme">浅色</button>
+      <a id="detail-page" target="_blank" rel="noopener">在预购页查看 ↗</a></div></div>
     <div class="layout hb-x-layout">
-      <sirius-exploded data-surface="./theme-assets/hb-sirius-surface.js?v=7a30a7f700be" data-engine="./theme-assets/hb-d8f6484fe-showcase.js?v=1201aa3625b4">
-        <div class="hb-x-stage">
-          <div class="hb-x-host"></div>
-          <div class="hb-x-poster"><img width="620" height="490" src="./theme-assets/hb-home-glance-poster.webp" alt="Sirius"></div>
-          <svg aria-hidden="true" class="hb-x-guides"></svg>
-          <div class="hb-x-marks"></div>
-          <div class="hb-x-badge" role="status">载入三维模型…</div>
-          <button class="hb-x-reset" type="button" disabled>回到整机</button>
+      <div class="hb-x-monitor">
+        <sirius-exploded data-bench data-language="en" data-tone="dark"
+          data-surface="./theme-assets/hb-sirius-surface.js?v=7a30a7f700be"
+          data-engine="./theme-assets/hb-d8f6484fe-showcase.js?v=1201aa3625b4"
+          data-body="./theme-assets/hb-engineering-1223-body.webp"
+          data-leg="./theme-assets/hb-engineering-1223-leg.webp"
+          data-head="./theme-assets/hb-engineering-1223-head.webp"
+          data-battery="./theme-assets/hb-kit-compare-battery.webp"
+          data-poster="./theme-assets/hb-home-glance-poster.webp"></sirius-exploded>
+        <p class="note">点画面下方的部位切换镜头，再点一次重播。横向拖动可调整视角。选稿与预览分开保存。</p>
+        <div class="hb-x-motion-actions">
+          <button id="detail-reference" type="button"><img alt="Sirius 机身结构参考" src="./theme-assets/hb-engineering-1223-torso.webp"><span>结构参考图 ↗</span></button>
+          <button id="choose"></button>
         </div>
-        <div class="hb-x-parts" role="group" aria-label="查看部件">
-          <button type="button" data-part="body" data-plate="./theme-assets/hb-engineering-1223-body.webp">机身</button>
-          <button type="button" data-part="leg" data-plate="./theme-assets/hb-engineering-1223-leg.webp">腿部</button>
-          <button type="button" data-part="head" data-plate="./theme-assets/hb-engineering-1223-head.webp">头部</button>
-          <button type="button" data-part="battery" data-plate="./theme-assets/hb-kit-compare-battery.webp">电源</button>
-        </div>
-        <div class="hb-x-scrub">
-          <button type="button" class="hb-x-play" disabled>播放</button>
-          <input type="range" min="0" max="1000" step="1" value="0" aria-label="镜头与拆解进度" disabled>
-          <output>0%</output>
-        </div>
-      </sirius-exploded>
+        <label>动效意见（选填）<textarea id="comment" rows="2" maxlength="1500" placeholder="记录镜头、分离幅度或节奏的调整意见"></textarea></label>
+      </div>
       <section class="hb-x-notes">
-        <h2 id="detail-name">选择一个部位</h2>
-        <p id="detail-copy">点选部位，镜头会推近并展开零件。切换部位时先合拢，再转向下一处。重复点选可重播，拖动进度条可逐步查看。</p>
-        <button id="detail-reference" type="button" aria-label="放大参考图"><img alt="Sirius 机身内部结构" src="./theme-assets/hb-engineering-1223-torso.webp"><span>结构参考图 ↗</span></button>
-        <div class="action"><button class="primary" id="choose"></button><button id="next">查看清单</button></div>
-        <label>修改意见（选填）<textarea id="comment" rows="2" maxlength="1500" placeholder="记录镜头、分离幅度或节奏的调整意见"></textarea></label>
-        <p class="meta">三维演示仅展示模型已有部件。内部细节见参考图，拆分方向为动画示意。</p>
+        <div class="row"><h2 id="detail-name"></h2><button class="hb-x-all" id="detail-all">五稿同看</button></div>
+        <div class="hb-x-subnav" aria-label="切换文案组">${detailIds.map(k=>'<button data-study="'+k+'">'+partLabels[k][1]+'</button>').join('')}</div>
+        <div class="hb-x-options"></div>
+        <div class="action"><button id="choose-line" class="primary"></button><button id="next">查看清单</button></div>
+        <label><span id="note-for"></span><textarea id="line-note" rows="2" maxlength="1500" placeholder="单独记录这一组的文字修改"></textarea></label>
+        <p class="meta" id="line-count"></p>
       </section>
     </div>`;
-  const update=()=>{$('#choose').textContent=vote.index===0?'取消选定':'选定这版动效'};
-  update();
+  const scene=$('sirius-exploded');
+  let part='body';
+  const testing=Object.fromEntries(detailIds.map(k=>[k,Math.max(0,lineVotes[k].index)]));
+  Object.assign(scene.copies,testing);
+  const reference=$('#detail-reference img');
+  function update(){
+    const picked=lineVotes[part].index, test=testing[part], cn=partLabels[part][1];
+    $('#detail-name').textContent=cn+'文案';
+    $('#line-count').textContent='已选 '+detailIds.filter(k=>lineVotes[k].index>=0).length+' / 4 组　·　'+(picked>=0?cn+'已选 '+num(picked):cn+'待定');
+    $('#choose-line').textContent=(picked===test?'取消选定':'选定 '+cn+' '+num(test));
+    $('#choose').textContent=vote.index===0?'取消选定动效':'选定这版动效';
+    $('#note-for').textContent=cn+'文案意见（选填）';
+    $('#line-note').value=lineVotes[part].note;
+    $('#detail-language').textContent=scene.dataset.language==='en'?'中文':'English';
+    $('#detail-theme').textContent=scene.dataset.tone==='dark'?'浅色':'深色';
+    const args=new URLSearchParams({lang:scene.dataset.language,detail:part,
+      lines:detailIds.map(k=>testing[k]+1).join('')});
+    $('#detail-page').href=pages+'pre-order.html?'+args+'#design-title';
+    view.querySelectorAll('[data-study]').forEach(btn=>{
+      btn.setAttribute('aria-pressed',String(btn.dataset.study===part));
+      btn.dataset.chosen=String(lineVotes[btn.dataset.study].index>=0);
+    });
+    const zh=scene.dataset.language==='zh';
+    $('.hb-x-options').innerHTML=lineBook[part].map((lines,i)=>`
+      <button data-option="${i}" aria-pressed="${i===test}" aria-label="预览 ${num(i)} ${lines[0]}${picked===i?'，已选定':''}">
+        <span class="no">${num(i)}</span><span><b>${lines[zh?2:0]}</b><small>${lines[zh?0:2]}</small></span>
+        <span class="check">${picked===i?'✓':''}</span>
+      </button>`).join('');
+  }
+  function preview(i){
+    testing[part]=i;scene.setOption(part,i);update();
+    if(matchMedia('(max-width:760px)').matches)scene.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+  }
+  scene.addEventListener('sirius-part',e=>{
+    const k=e.detail.key;
+    reference.src=k?scene.dataset[k]:assets+'engineering-1223-torso.webp';
+    reference.alt='Sirius '+(k?partLabels[k][1]:'机身')+'结构参考';
+    if(k)part=k;
+    update();
+  });
+  view.querySelectorAll('[data-study]').forEach(el=>el.onclick=()=>{
+    scene.select(el.dataset.study);
+    if(matchMedia('(max-width:760px)').matches)scene.scrollIntoView({block:'center'});
+  });
+  $('.hb-x-options').onclick=e=>{
+    const btn=e.target.closest('[data-option]');
+    if(!btn)return;
+    preview(+btn.dataset.option);
+    $('[data-option="'+testing[part]+'"]').focus({preventScroll:true});
+  };
+  $('#detail-all').onclick=()=>{
+    const gallery=$('.gallery');
+    gallery.classList.remove('four');
+    $('#compareTitle').textContent=partLabels[part][1]+'文案 · 五稿同看';
+    gallery.innerHTML='<div class="hb-x-sheet">'+lineBook[part].map(([h,d,z,b],i)=>`
+      <article><small>${num(i)}${i===lineVotes[part].index?' · 已选':''}</small>
+        <div lang="en"><b>${h}</b><p>${d}</p></div><div><b>${z}</b><p>${b}</p></div>
+        <button data-preview-line="${i}">预览</button></article>`).join('')+'</div>';
+    gallery.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+      $('#compare').close();preview(+btn.dataset.previewLine);
+    });
+    $('#compare').showModal();
+  };
+  $('#detail-language').onclick=()=>{scene.dataset.language=scene.dataset.language==='en'?'zh':'en';update()};
+  $('#detail-theme').onclick=()=>{scene.dataset.tone=scene.dataset.tone==='light'?'dark':'light';update()};
+  $('#choose-line').onclick=()=>{
+    lineVotes[part].index=lineVotes[part].index===testing[part]?-1:testing[part];
+    saveLine(part);tabs();update();
+  };
+  $('#line-note').oninput=e=>{lineVotes[part].note=e.target.value;saveLine(part)};
   $('#choose').onclick=()=>{vote.index=vote.index===0?-1:0;save();tabs();update()};
   $('#comment').value=vote.note;
   $('#comment').oninput=e=>{vote.note=e.target.value;save()};
   $('#next').onclick=summary;
   $('#detail-reference').onclick=()=>{
-    const image=$('#detail-reference img').cloneNode();
-    $('#compareTitle').textContent=image.alt;
-    $('.gallery').replaceChildren(image);
-    $('#compare').showModal();
+    $('#compareTitle').textContent=reference.alt;
+    $('.gallery').replaceChildren(reference.cloneNode());$('#compare').showModal();
   };
+  const onChange=e=>{
+    const key=detailIds.find(k=>lineKey(k)===e.key);
+    if(key){readLine(key);tabs();update()}
+  };
+  window.addEventListener('storage',onChange,{signal:scene.stopper.signal});
+  update();
 }
+
+// The very same poster and film encodes as the two production Hero scenes.
+const studioClips={
+  "wide": [
+    [
+      "./theme-assets/hb-home-prologue-side-wide-hq.webp?v=e71d97eac82d",
+      "./theme-assets/hb-home-prologue-angle-wide-hq.webp?v=b0ddaa636d64",
+      "./theme-assets/hb-home-prologue-side-enter-wide-hq.mp4?v=881f166c4c14",
+      "./theme-assets/hb-home-prologue-angle-enter-wide-hq.mp4?v=3bb6c1ca05dc",
+      "./theme-assets/hb-home-prologue-angle-hold-wide-hq.mp4?v=ac6862d4eed5",
+      "./theme-assets/hb-home-prologue-angle-return-wide-hq.mp4?v=cb756839c33c"
+    ],
+    [
+      "./theme-assets/hb-home-prologue-light-side-wide-hq.webp?v=342545475600",
+      "./theme-assets/hb-home-prologue-light-angle-wide-hq.webp?v=f7bd29e5dde5",
+      "./theme-assets/hb-home-prologue-light-side-enter-wide-hq.mp4?v=06856db5329c",
+      "./theme-assets/hb-home-prologue-light-angle-enter-wide-hq.mp4?v=9cc8e928ccb8",
+      "./theme-assets/hb-home-prologue-light-angle-hold-wide-hq.mp4?v=fc5c5698aa80",
+      "./theme-assets/hb-home-prologue-light-angle-return-wide-hq.mp4?v=e2d44d32cfb3"
+    ]
+  ],
+  "portrait": [
+    [
+      "./theme-assets/hb-home-prologue-side-portrait-hq.webp?v=2f89e3a711ca",
+      "./theme-assets/hb-home-prologue-angle-portrait-hq.webp?v=afb0389fa6ea",
+      "./theme-assets/hb-home-prologue-side-enter-portrait-hq.mp4?v=ea6bc29a0444",
+      "./theme-assets/hb-home-prologue-angle-enter-portrait-hq.mp4?v=f416113a4ebf",
+      "./theme-assets/hb-home-prologue-angle-hold-portrait-hq.mp4?v=008b4e9367f0",
+      "./theme-assets/hb-home-prologue-angle-return-portrait-hq.mp4?v=3c7f3e4b1151"
+    ],
+    [
+      "./theme-assets/hb-home-prologue-light-side-portrait-hq.webp?v=fbc582663e52",
+      "./theme-assets/hb-home-prologue-light-angle-portrait-hq.webp?v=3c39c79e1082",
+      "./theme-assets/hb-home-prologue-light-side-enter-portrait-hq.mp4?v=6a3f36416add",
+      "./theme-assets/hb-home-prologue-light-angle-enter-portrait-hq.mp4?v=d8447589c751",
+      "./theme-assets/hb-home-prologue-light-angle-hold-portrait-hq.mp4?v=989a4c1254b4",
+      "./theme-assets/hb-home-prologue-light-angle-return-portrait-hq.mp4?v=ea2274b9fd77"
+    ]
+  ]
+};
+function renderHeroes(view){
+  view.innerHTML=`<div class="row hb-hero-row"><h1>首页 Hero<span>同一机位 · 两种布光</span></h1>
+    <div class="tools"><button data-fmt="wide">横屏</button><button data-fmt="portrait">手机</button>
+    <a href="${pages}index.html" target="_blank" rel="noopener">在首页查看 ↗</a></div></div>
+    <div class="hb-hero-pair">${['暗棚','白棚'].map(look=>`
+      <figure><div><video muted playsinline preload="none" hidden></video><img alt="Sirius · ${look}"></div>
+      <figcaption><b>${look}</b><a target="_blank" rel="noopener">看原尺寸 ↗</a></figcaption></figure>`).join('')}</div>
+    <div class="hb-hero-nav">
+      <button data-shot="0">01　侧颜</button><button data-shot="1">02　神态</button>
+      <button id="reel" class="primary">同步播放</button>
+    </div>
+    <p class="meta hb-hero-help">两组共用同一黑色机身。对照面屏反光、肩部金属和外壳的接缝阴影。播放时可暂停，逐帧比较同一动作。</p>
+    <input id="film-cursor" type="range" min="0" max="327" value="67" step="1" aria-label="双影棚播放进度">`;
+  const pair=$('.hb-hero-pair'),players=[...pair.querySelectorAll('video')],cursor=$('#film-cursor');
+  const btn=$('#reel'), spans=[68,58,144,58], fps=[60,60,30,60];
+  cursor.max=String(spans.reduce((a,b)=>a+b,0)-1);
+  let fmt=matchMedia('(max-width:650px)').matches?'portrait':'wide', shot=0;
+  let cut=-1,playing=false,request=0,pending;
+  function requestClear(){
+    ++request;
+    pending?.abort();
+    playing=false;players.forEach(video=>video.pause());
+    btn.textContent=cut<0?'同步播放':'继续播放';
+  }
+  function select(n){
+    shot=n;cut=-1;requestClear();
+    pair.dataset.fmt=fmt;
+    view.querySelectorAll('button[data-fmt]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.fmt===fmt)));
+    view.querySelectorAll('[data-shot]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.shot)===n)));
+    cursor.value=n===0?67:125;
+    pair.querySelectorAll('figure').forEach((fig,i)=>{
+      const src=studioClips[fmt][i][n];
+      players[i].hidden=true;
+      fig.querySelector('a').href=src;
+      const image=fig.querySelector('img');image.src=src;image.hidden=false;
+    });
+  }
+  const start=i=>spans.slice(0,i).reduce((a,b)=>a+b,0);
+  async function position(i,frame,resume){
+    requestClear();
+    const id=request;
+    pending=new AbortController();
+    const {signal}=pending;
+    playing=resume;btn.textContent=resume?'暂停':'继续播放';
+    if(cut!==i){
+      cut=i;
+      players.forEach((v,j)=>{
+        const url=studioClips[fmt][j][i+2];v.preload='auto';v.muted=true;v.src=url;v.load();
+        v.closest('figure').querySelector('a').href=url;
+      });
+    }
+    try{
+      await Promise.all(players.map(async v=>{
+        const wait=event=>new Promise((ok,no)=>{
+          function done(){
+            v.removeEventListener(event,ready);
+            v.removeEventListener('error',fail);
+            signal.removeEventListener('abort',cancel);
+          }
+          function ready(){done();ok()}
+          function fail(){done();no(Error('Film unavailable'))}
+          function cancel(){done();no(signal.reason)}
+          v.addEventListener(event,ready);
+          v.addEventListener('error',fail);
+          signal.addEventListener('abort',cancel,{once:true});
+        });
+        if(!v.readyState)await wait('loadedmetadata');
+        if(signal.aborted)return;
+        const at=frame/fps[i];
+        if(Math.abs(v.currentTime-at)>.0005)v.currentTime=at;
+        if(v.seeking)await wait('seeked');
+        if(v.readyState<2)await wait('loadeddata');
+      }));
+      if(id!==request||!pair.isConnected)return;
+      for(const v of players){v.hidden=false;v.parentNode.querySelector('img').hidden=true}
+      view.querySelectorAll('[data-shot]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.shot)===(i===1||i===2?1:0))));
+      if(resume){
+        await Promise.all(players.map(v=>v.play()));
+        const tick=()=>{
+          if(id!==request||!pair.isConnected||!playing)return;
+          const [a,b]=players;
+          if(Math.abs(a.currentTime-b.currentTime)>.095&&!b.seeking)b.currentTime=a.currentTime;
+          cursor.value=start(i)+Math.min(spans[i]-1,Math.round(a.currentTime*fps[i]));
+          if(a.ended){
+            if(i===3)select(0);else position(i+1,0,true);
+          }else requestAnimationFrame(tick);
+        };
+        tick();
+      }
+    }catch{if(request===id&&pair.isConnected)select(shot)}
+  }
+  view.querySelectorAll('button[data-fmt]').forEach(el=>el.onclick=()=>{fmt=el.dataset.fmt;select(shot)});
+  view.querySelectorAll('[data-shot]').forEach(el=>el.onclick=()=>select(Number(el.dataset.shot)));
+  cursor.oninput=()=>{
+    const n=cursor.valueAsNumber,i=spans.findIndex((size,j)=>n<start(j)+size);
+    position(i,n-start(i),false);
+  };
+  btn.onclick=()=>{
+    if(playing){requestClear();return}
+    const i=cut<0?(shot===0?0:2):cut;
+    position(i,cut<0?0:Math.max(0,cursor.valueAsNumber-start(i)),true);
+  };
+  pair.addEventListener('close',requestClear,{once:true});
+  select(0);
+}
+
+// A single live page scaled down to fit the reviewer’s window. Swap only the
+// proportional rules, leaving its camera, current pose and interaction intact.
+function renderDisplay(view){
+  const sizes=[[1920,1080],[2560,1440],[3440,1440],[3840,2160]];
+  const scenes=[
+    ['control','遥控'],['recover','起身'],['people','识别'],['gesture','手势'],
+    ['grow','记忆'],['together','陪伴'],['routine','动作编排'],['battery','电池'],
+    ['inside','腿部结构'],['joints','关节编辑'],['ways','玩法'],['screen','表情'],
+    ['voice','对话'],['balance','平衡'],['specs','产品规格'],['box','套装'],['faq','常见问题'],['hero','开场']
+  ];
+  view.innerHTML=`<div class="row hb-display-head"><h1>SIRIUS<span>大屏预览</span></h1>
+    <div class="tools"><label>章节 <select aria-label="预览章节">${scenes.map(([id,text])=>'<option value="'+id+'">'+text+'</option>').join('')}</select></label>
+    <a target="_blank" rel="noopener">在原页查看 ↗</a></div></div>
+    <div class="hb-display-toolbar">
+      <div role="group" aria-label="预览窗口尺寸">${sizes.map(([w,h],i)=>'<button data-size="'+i+'">'+w+' × '+h+'</button>').join('')}</div>
+      <div role="group" aria-label="排版版本"><button data-scale="old">调整前</button><button data-scale="new">调整后</button></div>
+    </div>
+    <div class="hb-display-box">
+      <div class="hb-display-frame">
+        <iframe title="Sirius 大屏实景预览" inert tabindex="-1" referrerpolicy="same-origin"></iframe>
+        <span class="hb-display-wait">正在载入 SIRIUS…</span>
+      </div>
+    </div>
+    <p class="hb-display-meta"><output aria-live="polite"></output><span>按浏览器可用区域等比缩小。切换前后保留同一镜头。</span></p>`;
+  const box=$('.hb-display-box'),wrap=$('.hb-display-frame'),frame=wrap.querySelector('iframe');
+  const mode=$('.hb-display-head select'),visit=$('.hb-display-head a'),meter=$('.hb-display-meta output');
+  const wait=$('.hb-display-wait');
+  let index=1,adjusted=true,loaded=false,timer=0,settled=0;
+  const id=()=>mode.value;
+  const self=new URL(pages+'sirius.html',location.href);
+  self.searchParams.set('lang','en');
+  if(location.protocol==='file:'){
+    wait.textContent='请在网页工作台打开此预览。'; visit.href=pages+'workbench.html#display'; visit.textContent='打开网页工作台 ↗';return;
+  }
+  const updateLink=()=>{visit.href=self.href+'#'+id()};
+  function scaleToFit(){
+    const [w,h]=sizes[index];
+    const k=Math.min(box.clientWidth/w,Math.max(290,innerHeight-Math.max(0,box.getBoundingClientRect().top)-68)/h,1);
+    wrap.style.width=(w*k)+'px';wrap.style.height=(h*k)+'px';
+    frame.style.transform='scale('+k+')';
+  }
+  const observer=new ResizeObserver(scaleToFit);observer.observe(box);
+  window.addEventListener('resize',scaleToFit);
+  function setVersion(){
+    for(const button of view.querySelectorAll('[data-scale]')){
+      button.setAttribute('aria-pressed',String(adjusted===(button.dataset.scale==='new')));
+    }
+    if(!loaded)return;
+    const doc=frame.contentDocument;
+    const style=doc.querySelector('[data-sirius-proportions]');
+    if(style?.sheet)style.sheet.disabled=!adjusted;
+    const part=doc.getElementById(id());
+    const title=part?.querySelector('.headline,.display');
+    const body=part?.querySelector('.body,.lede,dd,li,summary');
+    const px=el=>Math.round(frame.contentWindow.getComputedStyle(el).fontSize.replace('px','')*(el.currentCSSZoom||1))+' px';
+    meter.textContent=[sizes[index].join(' × '),title&&'标题 '+px(title),body&&'正文 '+px(body)].filter(Boolean).join('　');
+  }
+  function center(){
+    if(!loaded||!frame.isConnected)return;
+    const win=frame.contentWindow,d=frame.contentDocument;
+    const scene=d.getElementById(id());if(!scene)return;
+    const rect=scene.getBoundingClientRect();
+    const offset=scene.classList.contains('flow-section')?
+      Math.min(0,(rect.height-win.innerHeight)*.5):Math.max(0,rect.height-win.innerHeight)*.36;
+    win.scrollTo({top:rect.top+win.scrollY+offset,behavior:'instant'});
+  }
+  function go(){
+    updateLink();setVersion();
+    clearTimeout(timer);clearTimeout(settled);
+    if(!loaded)return;
+    center();
+    timer=setTimeout(()=>{center();setVersion()},190);
+    settled=setTimeout(()=>{
+      if(!frame.isConnected)return;
+      center();setVersion();wait.hidden=true;
+    },940);
+  }
+  function resize(i){
+    index=i;
+    const [w,h]=sizes[i];
+    frame.width=w;frame.height=h;
+    for(const button of view.querySelectorAll('[data-size]'))button.setAttribute('aria-pressed',String(Number(button.dataset.size)===index));
+    scaleToFit();go();
+  }
+  frame.onload=()=>{
+    if(!frame.isConnected)return;
+    if(!frame.contentDocument?.getElementById('top')){
+      wait.textContent='此窗口无法显示，请点「在原页查看」。';return;
+    }
+    loaded=true;
+    frame.contentDocument.documentElement.style.scrollbarWidth='none';
+    scaleToFit();
+    go();
+  };
+  view.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>resize(+b.dataset.size));
+  view.querySelectorAll('[data-scale]').forEach(b=>b.onclick=()=>{adjusted=b.dataset.scale==='new';setVersion();
+    if(frame.contentDocument?.getElementById(id())?.classList.contains('flow-section'))center()});
+  mode.onchange=go;
+  box.addEventListener('close',()=>{
+    window.removeEventListener('resize',scaleToFit);
+    observer.disconnect();clearTimeout(timer);clearTimeout(settled);
+    frame.onload=null;frame.remove();
+  },{once:true});
+  resize(index);frame.src=self.href;
+}
+
 function render(){
   tabs();
   const view=$('#view');
+  view.querySelector('.hb-display-box')?.dispatchEvent(new Event('close'));
+  view.querySelector('.hb-hero-pair')?.dispatchEvent(new Event('close'));
+  view.querySelectorAll('.hb-hero-pair video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});
+  if(active==='display'){renderDisplay(view);return}
+  if(active==='heroes'){renderHeroes(view);return}
   const scene=photoGroups.find(g=>g.key===active);
   if(scene){sceneReview.showGroup(view,scene);return}
   if(active==='exploded'){renderExploded(view);return}
@@ -294,7 +644,7 @@ function summary(){
   $('#output').value='Sirius 官网选稿\n\n'+info.map(g=>{
     const {index,note}=votes[g.key];
     return g.title+' · '+(index<0?'待定':choiceLabel(g.items[index],index))+(note.trim()?'\n'+note.trim():'');
-  }).join('\n\n');
+  }).join('\n\n')+'\n\n'+lineSummary();
   $('#copy').textContent='复制选稿结果';$('#summary').showModal();
 }
 $('#results').onclick=summary;

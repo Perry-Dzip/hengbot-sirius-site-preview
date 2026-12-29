@@ -112,7 +112,7 @@ import { createSpring } from "./hb-b665df3ac-spring-motion.js";
       const hero = document.getElementById('overview');
       const bottom = parseFloat(getComputedStyle(sticky).bottom) || 0;
       const shortcutTop = innerHeight - bottom - sticky.offsetHeight;
-      const controls = document.querySelectorAll('.reserve-detail-presets, .v7-capability-controls');
+      const controls = document.querySelectorAll('.reserve-detail-presets, .v7-capability-controls, sirius-exploded .hb-x-controls, sirius-exploded .hb-x-copy');
       const coversChoices = Array.from(controls).some(control => {
         const { top, bottom: end } = control.getBoundingClientRect();
         return end > shortcutTop - 12 && top < innerHeight;
