@@ -1,6 +1,6 @@
 import { bindSpringScroll, installSpringPress, reducedMotion } from "./hb-b665df3ac-spring-motion.js";
 installSpringPress();
-const commerceReady=import("./hb-bc44a1a92-reserve-v7-commerce.js?v=c836cf1665ad");
+const commerceReady=import("./hb-bc44a1a92-reserve-v7-commerce.js?v=2a9df44f9b54");
 commerceReady.then(()=>window.ReserveV7Commerce?.setLanguage(lang)).catch(error=>console.error('Commerce preview unavailable',error));
 
 const root=document.documentElement;

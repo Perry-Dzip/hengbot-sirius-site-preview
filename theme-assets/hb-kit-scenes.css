@@ -76,11 +76,31 @@
 .v7-kit-art-products[data-kit-art="04"] .v7-kit-art-dock { top:58%; left:80%; width:15%; height:32%; }
 .v7-kit-art--essentials [data-kit-art="04"]::after {
   background:
-    radial-gradient(ellipse 6% 3.5% at 70% 40%,#1a253233,transparent),
-    radial-gradient(ellipse 6% 3.5% at 89% 54%,#1a253233,transparent),
-    radial-gradient(ellipse 8% 3.5% at 72% 87%,#1a253248,transparent),
-    radial-gradient(ellipse 9% 4% at 87.5% 90%,#1a253248,transparent);
+    radial-gradient(ellipse 6% 3.5% at 70% 40%,var(--pad-contact,#1a253233),transparent),
+    radial-gradient(ellipse 6% 3.5% at 89% 54%,var(--pad-contact,#1a253233),transparent),
+    radial-gradient(ellipse 8% 3.5% at 72% 87%,var(--base-contact,#1a253248),transparent),
+    radial-gradient(ellipse 9% 4% at 87.5% 90%,var(--base-contact,#1a253248),transparent),
+    radial-gradient(ellipse 34% 62% at 80% 56%,var(--kit-fill,transparent),transparent);
 }
 .v7-kit-art-products[data-kit-art="04"] img:not(.v7-kit-art-sirius) {
   filter:drop-shadow(.45cqw 1cqw 1cqw #18253724);
+}
+
+/* Preserve the workbench's 04 crop. In the night studio, put the soft
+   light behind the silhouette and keep contact shadows on the floor. */
+html[data-appearance="dark"] #v7-kits [data-kit-art="04"] {
+  --pad-contact:#04060994;
+  --base-contact:#040609d9;
+  --kit-fill:#acb9d362;
+  background:
+    radial-gradient(ellipse 58% 70% at calc(var(--neck) + 7%) 53%, #aab8d06e, transparent),
+    radial-gradient(ellipse 74% 110% at 100% 112%, #6e354229, transparent),
+    linear-gradient(158deg, #282c34, #161920 66%, #101218);
+  box-shadow: inset 0 1px 0 #ffffff17, inset 0 0 0 1px #ffffff08;
+}
+html[data-appearance="dark"] #v7-kits [data-kit-art="04"]::before {
+  background: radial-gradient(ellipse 39% 22% at var(--neck) 101%, #07080bdd, transparent);
+}
+html[data-appearance="dark"] #v7-kits [data-kit-art="04"] img:not(.v7-kit-art-sirius) {
+  filter: brightness(1.1) drop-shadow(.35cqw .8cqw .8cqw #02030670);
 }
