@@ -15,7 +15,7 @@
   const views = {
     body: {
       title:'机身',caption:'上盖向两侧展开，尾部和背脊饰板抬起，电池从下方分离。',
-      pin:[-31,185,4],lens:[0,158,0,109,34,236],size:285,turn:20,
+      pin:[-31,185,4],lens:[-10,158,0,109,34,239],size:258,turn:21,duration:1.46,
       guides:[
         [[-67,176,24],[0,37,39]], [[-67,176,-24],[0,37,-39]],
         [[-28,183,0],[0,56,0]], [[-105,153,0],[-49,0,0]], [[-10,120,0],[0,-66,0]]
@@ -23,7 +23,7 @@
     },
     leg:{
       title:'腿部',caption:'驱动单元与连杆沿关节轴线错开，足端向下移出。可横向拖动模型查看内外两侧。',
-      pin:[77,111,57],lens:[68,77,54,50,9,240],size:315,turn:-16,
+      pin:[77,111,57],lens:[68,86,54,50,9,247],size:292,turn:-17,duration:1.36,
       guides:[
         [[61,167,66],[0,0,80]], [[52,163,47],[0,0,-81]],
         [[52,55,65],[0,0,65]], [[80,7,69],[0,-43,20]]
@@ -31,7 +31,7 @@
     },
     head:{
       title:'头部',caption:'两侧耳件分开，面屏与上盖依次抬起，露出下壳和颈部连接件。',
-      pin:[134,223,17],lens:[122,224,0,62,18,132],size:231,turn:-42,
+      pin:[134,223,17],lens:[122,224,0,62,18,132],size:212,turn:-38,duration:1.48,
       guides:[
         [[100,215,23],[0,0,64]], [[100,215,-23],[0,0,-64]],
         [[138,219,0],[24,66,0]], [[100,185,0],[0,-22,0]]
@@ -39,11 +39,106 @@
     },
     battery:{
       title:'电源',caption:'镜头转向机身底部。电池沿下方移出，展示电池外壳与底部仓位的相对位置。',
-      pin:[-22,123,19],lens:[-10,113,0,93,-28,157],size:205,turn:22,
+      pin:[-22,123,19],lens:[-10,113,0,93,-28,157],size:158,turn:24,duration:1.2,
       guides:[ [[-42,120,17],[0,-90,0]], [[22,120,17],[0,-90,0]], [[-42,120,-17],[0,-90,0]], [[22,120,-17],[0,-90,0]] ]
     }
   };
   const neutral='点击标记查看部件。横向拖动模型可调整角度，拖动进度条可查看展开和复原过程。';
+
+  // A single lens in rig space. The camera lives independently of the active mesh
+  // mask. All timings are seconds, so the same move can be run or scrubbed.
+  const burst=u=>1-(1-u)**4*(1+4*u);
+  const flight=t=>{ const u=clamp(t);return u*u*(6+u*(-8+3*u)) };
+  const near=(angle,origin)=>origin+((angle-origin+180)%360+360)%360-180;
+  const overview=()=>({key:null,lens:wide.slice(),separation:0,retain:1,hover:0,context:1,guides:0,action:'整机'});
+  function planMove(from, target, velocity){
+    const old=from.key && views[from.key];
+    const amount=burst(from.separation)*from.retain;
+    const close=old ? .294*Math.sqrt(Math.max(0,amount))+.15*(1-from.context) : 0;
+    const dest=target?views[target].lens.slice():wide.slice();
+    dest[3]=near(dest[3],from.lens[3]);
+    const angle=Math.hypot(dest[3]-from.lens[3],dest[4]-from.lens[4]);
+    const cross=old&&target&&from.key!==target;
+    const travel=(cross?.53:.445)+Math.min(.24,angle*.00185);
+    const depart=close*.72;
+    const release=depart+travel*.92;
+    const duration=target?release+views[target].duration:depart+travel;
+    return {from,target,dest,close,depart,travel,release,duration,cross,velocity};
+  }
+
+  function sample(move,elapsed){
+    const {from,target,dest,close,depart,travel,release,duration,cross}=move;
+    const t=clamp((elapsed-depart)/travel);
+    const k=cross?ease(t):flight(t);
+    const lens=dest.map((v,i)=>mix(from.lens[i],v,k));
+    // Logarithmic framing gives equal perceived speed at either end. Truck back
+    // only enough to clear the next joint, never return to a preset wide shot.
+    const bridge=cross?Math.sin(Math.PI*k):0;
+    lens[5]=Math.exp(mix(Math.log(from.lens[5]),Math.log(dest[5]),k))*(1+.27*bridge);
+    lens[4]+=4.2*bridge;
+    // Preserve the live lens velocity through a retarget, then ease into
+    // the new spline. Never replay clicks from an obsolete camera pose.
+    if(move.velocity && elapsed<.19){
+      const carry=elapsed*(1-elapsed/.19)**3;
+      for(let i=0;i<6;i++)lens[i]+=move.velocity[i]*carry;
+    }
+    if(close && elapsed<close){
+      const r=elapsed/close;
+      const keep=1-ease(r);
+      return {...from,lens,context:mix(from.context,1,step(r,.31,1)),
+        retain:from.retain*keep,guides:from.guides*(1-step(r,0,.56)),action:'合拢'};
+    }
+    if(!target)return {...overview(),lens,action:t<1?'回到整机':'整机'};
+    const view=views[target];
+    const u=clamp((elapsed-release)/view.duration);
+    const open=burst(u);
+    const coast=1-(1-u)**3*(1+3*u);
+
+    lens[3]+=view.turn*coast;
+    lens[5]=mix(lens[5],view.size,open);
+    if(target==='body'){lens[0]-=26*open;lens[2]-=13*open}
+    if(target==='leg')lens[1]-=9*open;
+    if(target==='head'){lens[2]+=10*open;lens[4]-=6*coast}
+    if(target==='battery')lens[1]-=57*open;
+    const seconds=Math.max(0,elapsed-duration);
+    const drift=ease(seconds/.58);
+    const orbit=seconds*Math.PI*2/8.4;
+    lens[3]+=drift*(2.85*Math.sin(orbit)+.55*Math.sin(orbit*1.74));
+    lens[4]+=drift*1.16*Math.sin(orbit*1.27);
+    lens[1]+=drift*1.25*Math.sin(orbit*1.61);
+    lens[5]*=1+drift*.009*Math.sin(orbit*.83);
+    const context=mix(1,target==='battery'?.022:0,step(t,.32,.99));
+    return {key:target,lens,separation:u,retain:1,context,
+      hover:drift*.014*Math.sin(orbit*1.57),guides:step(u,.09,.58),
+      action:elapsed<release?(cross?'转场':'推进'):u<1?'展开':'特写'};
+  }
+
+  // Partition once while the poster is still covering the canvas. Switching
+  // parts then only swaps index buffers and the battery boundary is unchanged.
+  function cacheParts(r){
+    const parts=r.parts.primitives;
+    for(const {mesh,indices} of parts) {
+      const g=mesh.geometry;
+      g.clearGroups();g.addGroup(0,indices.length,0);
+    }
+    const table=new Map();
+    function store(key){
+      table.set(key,parts.map(({mesh})=>{
+        const g=mesh.geometry;
+        return {indices:g.index.array.slice(),groups:g.groups.slice()};
+      }));
+    }
+    store(null);
+    for(const key of Object.keys(views)){r.parts.set(key);store(key)}
+    return key=>{
+      const rows=table.get(key);
+      for(const [i,{mesh}] of parts.entries()){
+        const g=mesh.geometry;
+        g.index.array.set(rows[i].indices);g.index.needsUpdate=true;
+        g.groups=rows[i].groups;
+      }
+    };
+  }
 
   // These intervals are complete, welded components of hb-bf327b266-sirius.glb.
   // [first, last, delta x/y/z in mm, start phase]. They do not cut faces.
@@ -81,7 +176,7 @@
       [5120,5375,0,57,0,0],[5376,5631,0,0,-45,0],[5632,5887,0,0,45,0],[5888,6143,0,-43,46,0]]
   };
 
-  function prepareParts(r,progress){
+  function prepareParts(r,progress,normalField,Vector3){
     for(const part of r.parts.primitives){
       const {mesh,solid,ghost,weights,battery}=part;
       const geo=mesh.geometry, count=geo.attributes.position.count;
@@ -101,19 +196,24 @@
       // A fresh geometry guarantees the new attribute is bound before first draw.
       mesh.geometry=geo.clone();
       mesh.geometry.setAttribute('travel',attr);
+      // Never subdivide the workbench: separation relies on the original vertex IDs.
+      const {normal}=normalField(mesh,Vector3);
+      mesh.geometry.setAttribute('normal',new attr.constructor(normal,3));
       geo.dispose();
       mesh.frustumCulled=false;
       ghost.color.copy(solid.color);
-      ghost.depthWrite=false;
+      ghost.emissive.copy(solid.emissive);
+      ghost.emissiveIntensity=solid.emissiveIntensity;
+      ghost.depthWrite=true;
       ghost.transparent=true;
       solid.onBeforeCompile=shader=>{
         shader.uniforms.spread=progress;
-        shader.vertexShader='attribute vec4 travel; uniform float spread;\n'+shader.vertexShader.replace(
+        shader.vertexShader='attribute vec4 travel; uniform vec3 spread;\n'+shader.vertexShader.replace(
           '#include <skinning_vertex>',
-          '#include <skinning_vertex>\ntransformed += travel.xyz * smoothstep(travel.w,1.,spread);'
+          '#include <skinning_vertex>\nfloat delay = travel.w * 0.52;\n          float p = clamp((spread.x-delay)/(1.-delay),0.,1.);\n          float m = 1.-p;\n          float openPart = 1.-m*m*m*m*(1.+4.*p);\n          transformed += travel.xyz * openPart * spread.y * (1.+spread.z);'
         );
       };
-      solid.customProgramCacheKey=()=>'hb-component-splay-v1';
+      solid.customProgramCacheKey=()=>'hb-component-splay-v2';
       solid.needsUpdate=true;
     }
   }
@@ -152,11 +252,14 @@
       this.plateInitial=this.plate.getAttribute('src');
       this.buttons=[...get('.hb-x-parts').children];
       this.phase=0;
+      this.pose=overview();
+      this.inView=true;
       this.yaw=0;
       this.selected=null;
       this.reduced=matchMedia('(prefers-reduced-motion:reduce)');
-      this.progress={value:0};
+      this.progress={value:null};
       this.marks.setAttribute('aria-hidden','true');
+      this.marks.inert=true;
       this.buttons.forEach(button=>{
         const key=button.dataset.part;
         const pin=document.createElement('button');
@@ -175,29 +278,45 @@
       this.reset.onclick=()=>this.select(null);
       this.play.onclick=()=>{
         if(this.running){this.halt();return}
-        if(!this.selected){this.select('body');return}
-        if(this.phase>=1){this.select(this.selected);return}
-        this.tween(1);
+        if(this.reduced.matches&&this.phase===1&&this.selected){this.select(null);return}
+        if(!this.move||(!this.selected&&this.phase===1)){this.select('body');return}
+        this.resume();
       };
       this.range.oninput=()=>{
-        this.halt();
         const value=Number(this.range.value)/1000;
-        if(!this.selected)this.bind('body');
-        this.seek(value);
+        this.halt();
+        if(!this.move||(!this.selected&&this.phase===1)){
+          this.selected='body';
+          this.describe('body');
+          this.move=planMove(overview(),'body');
+        }
+        this.seek(this.selected?value:1-value);
       };
       this.addEventListener('keydown',e=>{
         if(e.key==='Escape'&&this.selected)this.select(null);
       },events);
       this.reduced.addEventListener('change',()=>{
-        if(this.running&&this.reduced.matches){this.halt();this.seek(1)}
+        if(this.reduced.matches&&this.move){this.halt();this.seek(1)}
+        this.setControls();
       },events);
+      const park=()=>{
+        cancelAnimationFrame(this.anim);
+        this.anim=0;this.previousTime=null;
+        this.schedule();
+      };
+      document.addEventListener('visibilitychange',park,events);
+      this.viewport=new IntersectionObserver(([e])=>{this.inView=e.isIntersecting;park()});
+      this.viewport.observe(this.stage);
       this.init();
     }
     async init(){
       try{
         if(location.protocol==='file:')throw Error('Local image review');
         configureAssets();
-        const api=await import(new URL(this.dataset.engine,document.baseURI).href);
+        const [api,{normalField}]=await Promise.all([
+          import(new URL(this.dataset.engine,document.baseURI).href),
+          import(new URL(this.dataset.surface,document.baseURI).href)
+        ]);
         if(!this.isConnected)return;
         const rig=await api.mountReserveDetailShowcase(this.querySelector('.hb-x-host'),{
           autoplay:false,reducedMotion:false,preset:'body'
@@ -216,15 +335,20 @@
         const bounce=new api.DirectionalLight(0xc0d8ff,2.05);
         bounce.position.set(-.45,-.88,.38);
         rig.scene.add(rim,bounce);
-        prepareParts(rig,this.progress);
+        this.progress.value=new api.Vector3();
+        prepareParts(rig,this.progress,normalField,api.Vector3);
+        this.usePart=cacheParts(rig);
         this.resize=new ResizeObserver(()=>this.fit());
         this.resize.observe(this.stage);
         this.interactions();
-        this.bind(this.selected);
+        this.bind(null);
+        this.badge.textContent='整机';
+        this.marks.inert=false;
+        this.marks.setAttribute('aria-hidden','false');
         this.fit();
         this.dataset.ready='true';
         this.range.disabled=this.play.disabled=false;
-        if(this.selected)this.tween(1);
+        if(this.selected)this.select(this.selected);
       }catch(error){
         if(!this.isConnected)return;
         if(location.protocol!=='file:') console.warn('Sirius model preview:',error.message);
@@ -264,7 +388,7 @@
       };
       canvas.onpointerup=e=>{
         if(!grab||!e.isPrimary)return;
-        if(Math.hypot(e.clientX-grab.x,e.clientY-grab.y)<6 && this.phase<.08){
+        if(Math.hypot(e.clientX-grab.x,e.clientY-grab.y)<6 && !this.marks.inert){
           const bounds=this.stage.getBoundingClientRect();
           const x=e.clientX-bounds.x,y=e.clientY-bounds.y;
           const distances=Object.entries(views).map(([id,view])=>{
@@ -297,74 +421,92 @@
       }
     }
     bind(key){
-      this.selected=key;
-      this.describe(key);
-      const r=this.rig;
-      if(!r)return;
-      if(key){
-        r.parts.set(key);
-      }else{
-        for(const {mesh,indices} of r.parts.primitives){
-          mesh.geometry.clearGroups();
-          mesh.geometry.addGroup(0,indices.length,0);
-        }
-      }
-      r.canvas.setAttribute('aria-label',key?'Sirius '+views[key].title+'三维分解图':'Sirius 整机三维模型');
+      if(this.bound===key)return;
+      this.bound=key;
+      this.usePart(key);
+      this.rig.canvas.setAttribute('aria-label',key?'Sirius '+views[key].title+'三维分解图':'Sirius 整机三维模型');
       this.guide.innerHTML=key?views[key].guides.map(()=>'<line/>').join(''):'';
-      this.badge.textContent=key?views[key].title+' · '+(this.reduced.matches?'拆解':'聚焦'):'整机';
-      this.seek(0);
     }
     select(key){
-      if(!this.rig){
-        this.selected=key;
-        this.describe(key);
-        return;
+      this.selected=key;
+      this.describe(key);
+      if(!this.rig)return;
+      let velocity;
+      if(this.running&&this.elapsed>.008){
+        const before=sample(this.move,this.elapsed-.008).lens;
+        velocity=this.pose.lens.map((v,i)=>(v-before[i])/.008);
       }
       this.halt();
-      const begin=()=>{
-        this.yaw=0;
-        this.bind(key);
-        if(key)this.tween(1);
-      };
-      if(this.phase>0)this.tween(0,begin,Math.max(250,this.phase*830));
-      else begin();
+      const from={...this.pose,lens:this.pose.lens.slice()};
+      from.lens[3]+=this.yaw;
+      this.yaw=0;
+      this.move=planMove(from,key,velocity);
+      this.elapsed=0;
+      if(this.reduced.matches){this.seek(1);return}
+      this.showFrame(0);
+      this.resume();
+    }
+    setControls(){
+      const label=this.running?'暂停':this.phase<1?(this.phase>0?'继续':'播放'):
+        this.selected?(this.reduced.matches?'复原':'继续'):'播放';
+      if(this.play.textContent!==label)this.play.textContent=label;
     }
     halt(){
       cancelAnimationFrame(this.anim);
-      this.running=false;
-      this.play.textContent=this.phase>=1?'重播':this.phase>0?'继续':'播放';
+      this.anim=0;this.running=false;this.previousTime=null;
+      this.setControls();
     }
+    schedule(){
+      if(!this.running||document.hidden||!this.inView||this.anim)return;
+      this.anim=requestAnimationFrame(this.frame);
+    }
+    resume(){
+      if(this.reduced.matches){this.seek(1);return}
+      this.running=true;this.previousTime=null;
+      this.setControls();
+      this.schedule();
+    }
+    frame=now=>{
+      this.anim=0;
+      if(!this.running||!this.rig)return;
+      const floating=this.elapsed>=this.move.duration;
+      if(this.previousTime!=null){
+        const delta=(now-this.previousTime)*.001;
+        if(floating&&delta<.032){this.schedule();return}
+        this.elapsed+=Math.min(.085,delta);
+      }
+      this.previousTime=now;
+      this.showFrame(this.elapsed);
+      if(this.phase===1&&!this.selected)this.halt();
+      else this.schedule();
+    };
     seek(phase){
-      this.phase=phase;
-      this.range.value=Math.round(phase*1000);
-      this.out.value=Math.round(phase*100)+'%';
-      this.range.setAttribute('aria-valuetext',this.out.value);
-      this.marks.setAttribute('aria-hidden',String(phase>.04));
-      this.marks.inert=phase>.04;
-      if(this.selected){
-        const label=views[this.selected].title+' · '+(phase<.36?'聚焦':'拆解');
-        if(this.badge.textContent!==label)this.badge.textContent=label;
-      }
-      this.draw();
-      if(!this.running)this.play.textContent=phase===1?'重播':phase>0?'继续':'播放';
+      if(!this.move)return;
+      this.elapsed=clamp(phase)*this.move.duration;
+      this.showFrame(this.elapsed);
+      this.setControls();
     }
-    tween(goal,then,duration){
-      const start=this.phase;
-      const span=duration||Math.max(150,2350*Math.abs(goal-start));
-      if(this.reduced.matches){
-        this.seek(goal);then?.();return;
+    showFrame(elapsed){
+      const phase=this.phase=clamp(elapsed/this.move.duration);
+      this.pose=sample(this.move,elapsed);
+      if(phase===1&&!this.selected)this.pose=overview();
+      this.bind(this.pose.key);
+      const completed=this.selected?phase:1-phase;
+      const value=Math.round(completed*1000);
+      if(this.lastValue!==value){
+        this.range.value=value;
+        this.out.value=Math.round(completed*100)+'%';
+        this.range.setAttribute('aria-valuetext',this.out.value);
+        this.lastValue=value;
       }
-      this.running=true;
-      this.play.textContent='暂停';
-      let begin;
-      const frame=now=>{
-        begin??=now;
-        const t=Math.min(1,(now-begin)/span);
-        this.seek(mix(start,goal,t));
-        if(t<1)this.anim=requestAnimationFrame(frame);
-        else{this.halt();then?.()}
-      };
-      this.anim=requestAnimationFrame(frame);
+      const hide=!!this.selected||phase<1;
+      if(this.marks.inert!==hide){
+        this.marks.setAttribute('aria-hidden',String(hide));
+        this.marks.inert=hide;
+      }
+      const label=(this.bound?views[this.bound].title+' · ':'')+this.pose.action;
+      if(this.badge.textContent!==label)this.badge.textContent=label;
+      this.draw();
     }
     project(coords){
       const p=this.vector.fromArray(coords).multiplyScalar(.001).project(this.rig.camera);
@@ -374,53 +516,38 @@
       const rig=this.rig;
       if(!rig)return;
       const {camera,renderer,scene}=rig;
-      const view=views[this.selected];
-      const t=this.phase,focus=step(t,0,.43),spread=step(t,.36,1);
-      this.progress.value=this.selected==='battery'?0:clamp((t-.36)/.64);
-      const power=this.selected==='battery';
+      const {lens,separation,retain,hover,context,guides}=this.pose;
+      const power=this.bound==='battery';
+      const spread=burst(separation)*retain*(1+hover);
+      this.progress.value.set(power?0:separation,retain,hover);
       rig.battery.out.k=power?spread:0;
       rig.battery.apply();
-      if(this.selected){
-        for(const {ghost} of rig.parts.primitives){
-          ghost.opacity=mix(1,power ? .049 : 0,step(t,.04,.4));
-          ghost.depthWrite=focus<.6;
-          ghost.visible=ghost.opacity>0;
-        }
+      for(const {ghost} of rig.parts.primitives){
+        ghost.opacity=context;ghost.visible=context>.001;
       }
-      let [x,y,z,az,el,height]=wide;
-      if(view){
-        [x,y,z,az,el,height]=wide.map((v,i)=>mix(v,view.lens[i],focus));
-        az+=view.turn*spread;
-        height=mix(height,view.size,spread);
-        // Reframe the centre of the separated parts as the silhouette changes.
-        if(this.selected==='body'){x-=25*spread;z-=9*spread}
-        if(this.selected==='head'){z+=10*spread;el-=6*spread}
-        if(power)y-=55*spread;
-      }
-      az=(az+this.yaw)*rad;
-      el*=rad;
-      const framing=Math.max(1,1.26/camera.aspect);
+      let [x,y,z,az,el,height]=lens;
+      az=(az+this.yaw)*rad;el*=rad;
+      const framing=Math.max(1,1.255/camera.aspect);
       const distance=height*.001*framing*.5/Math.tan(camera.fov*.5*rad);
       const target=this.vector.set(x*.001,y*.001,z*.001);
       camera.position.set(Math.cos(az)*Math.cos(el),Math.sin(el),Math.sin(az)*Math.cos(el)).multiplyScalar(distance).add(target);
-      camera.lookAt(target);
-      camera.updateProjectionMatrix();
-      camera.updateMatrixWorld();
+      camera.lookAt(target);camera.updateProjectionMatrix();camera.updateMatrixWorld();
       renderer.render(scene,camera);
-      if(t<=.04)for(const pin of this.marks.children){
+      if(!this.marks.inert)for(const pin of this.marks.children){
         const [left,top]=this.project(views[pin.dataset.part].pin);
-        pin.style.left=left+'px';
-        pin.style.top=top+'px';
+        pin.style.left=left+'px';pin.style.top=top+'px';
       }
-      this.guide.style.opacity=step(t,.51,.93)*.54;
-      if(view&&t>.51)view.guides.forEach(([a,delta],i)=>{
+      this.guide.style.opacity=guides*.51;
+      if(this.bound&&guides>0)views[this.bound].guides.forEach(([a,delta],i)=>{
         const [x1,y1]=this.project(a);
         const [x2,y2]=this.project(a.map((d,n)=>d+delta[n]*spread));
-        for(const [key,v] of Object.entries({x1,y1,x2,y2}))this.guide.children[i].setAttribute(key,v);
+        for(const [key,val] of Object.entries({x1,y1,x2,y2}))this.guide.children[i].setAttribute(key,val.toFixed(2));
       });
     }
     disposeRig(){
+      this.viewport?.disconnect();
       this.resize?.disconnect();
+      this.usePart=null;
       this.rig?.dispose();
       this.rig=null;
     }

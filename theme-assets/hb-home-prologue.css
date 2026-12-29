@@ -91,17 +91,20 @@
   .hb-prologue-copy--traits,.hb-prologue.is-enhanced .hb-prologue-copy--traits {
     top:auto; bottom:calc(11.5svh + env(safe-area-inset-bottom)); transform:none; gap:10px; max-width:86%;
   }
-  .hb-prologue:not(.is-enhanced) .hb-prologue-copy--lead { bottom:calc(var(--prologue-still-height)*.16 + env(safe-area-inset-bottom)) }
+  .hb-prologue:not(.is-enhanced) .hb-prologue-copy--lead { bottom:calc(var(--prologue-still-height)*1.16 + env(safe-area-inset-bottom)) }
   .hb-prologue:not(.is-enhanced) .hb-prologue-copy--traits { bottom:calc(var(--prologue-still-height)*.1 + env(safe-area-inset-bottom)) }
   .hb-prologue-copy h2 { font-size:clamp(30px,8.15vw,54px); max-width:15ch; text-wrap:pretty }
   .hb-prologue-copy h3 { font-size:clamp(22px,5.7vw,35px) }
   .hb-prologue-copy p { margin-top:3px }
-  .hb-prologue.is-enhanced .hb-prologue-stage::before {
-    content:""; position:absolute; inset:54% 0 0; z-index:1; pointer-events:none;
-    background:linear-gradient(180deg,transparent,#050507bb 47%,#050507e6);
-    opacity:0; transition:opacity .4s;
+  /* Anchor the entire move to the muzzle, even on tall phone screens. */
+  .hb-prologue-frame img,.hb-prologue-media video { object-position:23% center }
+  /* Paint after the active video and below the copy, including the two static panels. */
+  .hb-prologue:not(.is-enhanced) .hb-prologue-frame { position:relative }
+  .hb-prologue.is-enhanced .hb-prologue-media::after,
+  .hb-prologue:not(.is-enhanced) .hb-prologue-frame::after {
+    content:""; position:absolute; inset:45% 0 0; z-index:1; pointer-events:none;
+    background:linear-gradient(180deg,transparent,#05050730 20%,#050507b5 49%,#050507de 94%);
   }
-  .hb-prologue.is-enhanced:is([data-visible-scene="1"],[data-visible-scene="2"]) .hb-prologue-stage::before { opacity:1 }
 }
 @media (max-height:530px) and (orientation:landscape) {
   .hb-prologue-copy--traits { gap:8px }

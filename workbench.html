@@ -8,7 +8,7 @@
 <link rel="icon" href="./theme-assets/hb-7947f2448-logo-black.png">
 <link rel="stylesheet" href="./theme-assets/hb-kit-scenes.css?v=ab8a7a7e6588">
 <link rel="stylesheet" href="./theme-assets/hb-exploded-view.css?v=38ba4b33645e">
-<script defer src="./theme-assets/hb-exploded-view.js?v=71df6d877606"></script>
+<script defer src="./theme-assets/hb-exploded-view.js?v=fdecf1c759a1"></script>
 <style>
 @font-face{font-family:Plex;src:url(./theme-assets/hb-443628f52-IBMPlexSans.woff2) format("woff2");font-weight:100 700;font-display:swap}
 *{box-sizing:border-box}
@@ -194,7 +194,7 @@ function renderExploded(view){
   const vote=votes.exploded;
   view.innerHTML=`<div class="row"><h1>部件拆解<span>Every detail has purpose.</span></h1><span class="sub">互动预览</span></div>
     <div class="layout hb-x-layout">
-      <sirius-exploded data-engine="./theme-assets/hb-d8f6484fe-showcase.js?v=1201aa3625b4">
+      <sirius-exploded data-surface="./theme-assets/hb-sirius-surface.js?v=7a30a7f700be" data-engine="./theme-assets/hb-d8f6484fe-showcase.js?v=1201aa3625b4">
         <div class="hb-x-stage">
           <div class="hb-x-host"></div>
           <div class="hb-x-poster"><img width="620" height="490" src="./theme-assets/hb-home-glance-poster.webp" alt="Sirius"></div>
@@ -217,7 +217,7 @@ function renderExploded(view){
       </sirius-exploded>
       <section class="hb-x-notes">
         <h2 id="detail-name">选择一个部位</h2>
-        <p id="detail-copy">点模型上的标记或下方按钮，镜头会推近并展开部件。拖动进度条可以逐步查看或复原。</p>
+        <p id="detail-copy">点选部位，镜头会推近并展开零件。切换部位时先合拢，再转向下一处。重复点选可重播，拖动进度条可逐步查看。</p>
         <button id="detail-reference" type="button" aria-label="放大参考图"><img alt="Sirius 机身内部结构" src="./theme-assets/hb-engineering-1223-torso.webp"><span>结构参考图 ↗</span></button>
         <div class="action"><button class="primary" id="choose"></button><button id="next">查看清单</button></div>
         <label>修改意见（选填）<textarea id="comment" rows="2" maxlength="1500" placeholder="记录镜头、分离幅度或节奏的调整意见"></textarea></label>
