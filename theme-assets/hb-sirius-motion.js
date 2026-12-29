@@ -56,6 +56,19 @@ function focusPhoneApps({story, face}) {
   }, original.exact);
 }
 
+// Only the end of the 3D story plays the bow. Keep the camera still
+// as the specs slide over it, including when scrolling back up.
+function frameSignoff(story) {
+  if (!document.getElementById('farewell')) return;
+  const frame = {target:[.018, .125, 0], az:24, el:10, dist:1.02, ox:0, oy:-.035, fov:30, hbFramed:true};
+  const fullBody = () => {
+    frame.dist = Math.max(1.02, .62 * innerHeight / innerWidth);
+    return frame;
+  };
+  story.setDynamic('reserve', fullBody);
+  story.setDynamic('specs', fullBody);
+}
+
 // The player interpolates the returned shot with both adjacent chapters.
 const clamp = x => Math.min(1, Math.max(0, x));
 function smooth(a, b, x) {
@@ -69,6 +82,7 @@ const reduced = () => still.matches || document.documentElement.dataset.reduce =
 export function headShot(ctx, platform, from, blend) {
   const chapter = document.getElementById('chip');
   frameDisplay(ctx);
+  frameSignoff(ctx.story);
   // The player registers its app camera after building the chapter behaviours.
   queueMicrotask(() => focusPhoneApps(ctx));
   finishPackage(platform);
@@ -139,7 +153,8 @@ function mountReadingMotion() {
   }, {rootMargin: '15% 0px'});
 
   function register(section, layer, heading, flow) {
-    frames.set(section, { layer, heading, flow, lift: 0 });
+    const productCopy = flow && !!section.closest('#box, #reserve');
+    frames.set(section, {layer, heading, flow, productCopy, lift:0});
     layer.classList.add(flow ? 'hb-flow-text' : 'hb-sticky-text');
     watch.observe(section);
   }
@@ -173,7 +188,9 @@ function mountReadingMotion() {
       const remaining = rect.bottom - layer.offsetHeight;
       let out, liftLimit = 9;
       if (flow) {
-        out = smooth(14, Math.min(114, H * .14), clearance);
+        // Static product details stay readable up to the header on short screens.
+        out = frame.productCopy ? smooth(-16, 10, clearance)
+          : smooth(14, Math.min(114, H * .14), clearance);
       } else {
         const room = clamp((clearance - Math.min(remaining, 0) - 38) / H);
         liftLimit = clamp((clearance - 12) / 22) * 22;

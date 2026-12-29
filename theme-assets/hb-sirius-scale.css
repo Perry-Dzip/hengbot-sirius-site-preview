@@ -75,11 +75,6 @@
   html[data-style] body #top #joints .joints {bottom:6.5%}
   html[data-style] body #top #joints .part-guidance {padding:calc(14 * var(--story-u)) calc(19 * var(--story-u));width:calc(217 * var(--story-u)); max-width:23vw}
   html[data-style] body #top #joints .part-guidance > * {zoom:var(--story-zoom)}
-  html[data-style] body #top #reserve .reserve {
-    max-width:min(74vw, calc(560 * var(--story-u)));width:auto;
-    padding:calc(30 * var(--story-u)) calc(44 * var(--story-u));
-  }
-
   /* The static specs, box and FAQ have a 1160 px content cap. Keep their
      image columns and text at the scale of the preceding split chapters. */
   html[data-style] body #top :is(#specs,#box,#faq) .wrap {zoom:var(--story-zoom)}
@@ -108,10 +103,8 @@
   html[data-style] body #top #touch .headline { font-size: calc(43 * var(--story-u)) }
   html[data-style] body #top :is(#move,#touch,#daily,#world,#screen) .body,
   html[data-style] body #top .senses-heading .body { font-size: calc(15 * var(--story-u)) }
-  html[data-style] body #top :is(#diary,#screen) :is(.annotation-diary-copy,.annotation-face-heading) .headline,
-  html[data-style] body #top #reserve .reserve .display { font-size: calc(50 * var(--story-u)) }
-  html[data-style] body #top #diary .annotation-diary-copy > :is(.body,button),
-  html[data-style] body #top #reserve .reserve :is(.lede,.btn-row) { zoom:var(--story-zoom) }
+  html[data-style] body #top :is(#diary,#screen) :is(.annotation-diary-copy,.annotation-face-heading) .headline { font-size: calc(50 * var(--story-u)) }
+  html[data-style] body #top #diary .annotation-diary-copy > :is(.body,button) { zoom:var(--story-zoom) }
 }
 
 @media (max-width:859px) {

@@ -1,0 +1,217 @@
+/* The sheet covers the last 3D scene. No second sticky stage under the kits. */
+html.no-webgl #top #farewell { display:none }
+#top .hb-kit-closing {
+  background:var(--design-bg);
+  display:flow-root;
+  position:relative;
+}
+/* Keep the model hidden even below the comparison at the feedback links. */
+body:is([data-active-scene="box"],[data-active-scene="faq"]) :is(#stage, .stage-poster) { visibility:hidden }
+html[data-style] body:is([data-active-scene="box"],[data-active-scene="faq"]) .fusion-header {
+  background:color-mix(in srgb, var(--design-bg) 97%, transparent);
+}
+html[data-style] body #top #box .headline { max-width:none; text-wrap:balance }
+html[data-style] body #top #box .box-content img { border-radius:var(--design-radius, 16px) }
+html[data-style] body #top #reserve {
+  padding-block:clamp(128px, 13svh, 180px) clamp(48px, 6svh, 110px);
+  color:var(--design-ink);
+  background:var(--design-bg);
+}
+html[data-style] body #top #reserve .wrap {
+  zoom:var(--story-zoom, 1);
+  width:min(80%, 960px);
+  margin-inline:auto;
+}
+html[data-style] body #top #reserve .headline {
+  margin:0 auto clamp(28px, 4vw, 52px);
+  max-width:none;
+  text-align:center;
+  text-wrap:balance;
+}
+#top #reserve .hb-kit-pair {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,3vw,40px);
+}
+#top #reserve .hb-offer {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+#top #reserve .hb-offer-heading {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 10px;
+  align-items:baseline;
+  justify-content:space-between;
+  padding-block:12px 0;
+}
+#top #reserve .hb-offer-heading h3,
+#top #reserve .hb-offer-heading strong {
+  color:inherit;
+  margin:0;
+  font-weight:500;
+  line-height:1.2;
+  letter-spacing:-.03em;
+  font-size:clamp(24px,2.3vw,30px);
+}
+#top #reserve .hb-offer-heading strong {
+  font-size:clamp(20px,2.1vw,25px);
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+}
+#top #reserve .hb-offer p,
+#top #box .hb-included h3 {
+  color:inherit;
+  margin:18px 0 10px;
+  font-size:17px;
+  line-height:1.4;
+  font-weight:500;
+}
+#top #box .hb-included h3 {
+  margin-top:0;
+  font-size:clamp(22px,2.3vw,30px);
+  letter-spacing:-.025em;
+}
+#top #reserve .hb-offer ul,
+#top #box .hb-included ul {
+  display:grid;
+  padding:0;
+  margin:0 0 25px;
+  gap:.48em;
+  font-size:16px;
+  line-height:1.42;
+  list-style:none;
+}
+#top #box .hb-included ul { margin-bottom:18px }
+#top #reserve .hb-offer li,
+#top #box .hb-included li {
+  position:relative;
+  margin:0;
+  padding:0 0 0 1.1em;
+  font-size:inherit;
+  font-weight:400;
+  line-height:inherit;
+  color:inherit;
+  opacity:.87;
+}
+#top #reserve .hb-offer li::before,
+#top #box .hb-included li::before {
+  content:"";
+  position:absolute;
+  left:.1em;
+  top:.6em;
+  width:.27em;
+  height:.27em;
+  border-radius:50%;
+  background:currentColor;
+  opacity:.55;
+}
+#top #box .hb-included p {
+  margin:0 0 22px;
+  font-size:16px;
+  line-height:1.48;
+  max-width:39ch;
+  color:inherit;
+}
+#top #box .box-content figure { margin:0 }
+#top #reserve .hb-offer-note,
+#top #box figcaption {
+  font-size:14px;
+  font-weight:400;
+  line-height:1.5;
+  color:inherit;
+  opacity:.72;
+  text-wrap:pretty;
+  text-align:center;
+  margin:12px 0 0;
+}
+#top #reserve .hb-offer-note { margin:32px auto 0 }
+html[data-style] body #top :is(#box,#reserve) .btn.hb-kit-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.72em;
+  font-size:15px;
+  font-weight:500;
+  line-height:1.3;
+  padding:12px 23px;
+  min-height:46px;
+  border:none;
+  border-radius:99px;
+  color:#fff;
+  background:linear-gradient(150deg, #da002e, #b20126);
+  text-decoration:none;
+  box-shadow:0 5px 16px #be002522,inset 0 1px 1px #ffffff4d;
+  transition:filter .22s,box-shadow .22s;
+}
+html[data-style] body #top #reserve .btn.hb-kit-link {
+  align-self:flex-start;
+  margin-top:auto;
+}
+html[data-style] body #top :is(#box,#reserve) .btn.hb-kit-link::after {
+  content:"";
+  width:.43em;
+  height:.43em;
+  rotate:45deg;
+  border:solid currentColor;
+  border-width:1.5px 1.5px 0 0;
+}
+html[data-style] body #top :is(#box,#reserve) .btn.hb-kit-link:hover {
+  filter:brightness(1.1);
+  box-shadow:0 6px 20px #be002536;
+}
+html[data-style] body #top :is(#box,#reserve) .btn.hb-kit-link:focus-visible {
+  outline:2px solid var(--design-ink);
+  outline-offset:4px;
+}
+@media (max-width:859px) {
+  html[data-style] body #top #reserve { padding-top:max(168px, 19svh) }
+  html[data-style] body #top #reserve .wrap { width:89% }
+  /* Park audio next to the chapter rail, clear of both kit links. */
+  html[data-style] body:is([data-active-scene="box"],[data-active-scene="faq"]) .play-audio-control {
+    top:82px;
+    bottom:auto;
+    right:max(5px, env(safe-area-inset-right));
+  }
+  body:is([data-active-scene="box"],[data-active-scene="faq"]) .rail {
+    background:color-mix(in srgb, var(--design-bg) 88%, transparent);
+    backdrop-filter:blur(12px);
+    border-radius:24px;
+  }
+  html[data-style] body #top #box .box-content { gap:28px }
+  #top #reserve .hb-offer ul { font-size:15px }
+}
+@media (max-width:610px) {
+  #top #reserve .hb-kit-pair { gap:clamp(12px,4vw,20px) }
+  #top #reserve .hb-offer-heading { flex-direction:column; padding-top:6px }
+  #top #reserve .hb-offer-heading h3 { font-size:clamp(20px,5.55vw,24px) }
+  #top #reserve .hb-offer-heading strong { font-size:19px }
+  #top #reserve .hb-offer p { font-size:15px; text-wrap:balance; min-height:2.8em }
+  #top #reserve .hb-offer ul { font-size:14px; gap:.8em }
+  #top #reserve .hb-offer li { padding-left:.82em }
+  @supports (grid-template-rows:subgrid) {
+    #top #reserve .hb-offer {
+      display:grid;
+      grid-template-rows:subgrid;
+      grid-row:span 7;
+      row-gap:0;
+    }
+    #top #reserve .hb-offer p { min-height:0 }
+    #top #reserve .hb-offer ul {
+      grid-template-rows:subgrid;
+      grid-row:span 3;
+      row-gap:0;
+      margin-bottom:14px;
+    }
+    #top #reserve .hb-offer li { padding-bottom:10px }
+  }
+  #top #reserve .hb-offer-note,#top #box figcaption { font-size:13px }
+  #top #reserve .hb-offer-note { text-wrap:balance; margin-top:25px }
+  html[data-style] body #top #reserve .btn.hb-kit-link { width:100%; padding-inline:6px; font-size:clamp(13px,3.5vw,15px) }
+}
+@media (max-width:355px) {
+  html[data-style] body:is([data-active-scene="box"],[data-active-scene="faq"]) .rail { left:46% }
+
+  html[data-style] body #top #reserve .btn.hb-kit-link::after { display:none }
+}

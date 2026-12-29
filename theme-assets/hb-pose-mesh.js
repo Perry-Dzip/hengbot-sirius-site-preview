@@ -1,115 +1,27 @@
-// A light retopology of the Sirius GLB, in millimetres relative to its bind
-// bones. This viewport only reads the live rig. The original controller owns
-// motion, interpolation, bounds, keyframe storage and playback.
+// The pose window reuses the body, joint transforms, visor texture and hit
+// volumes already loaded by the full-size player. It owns only its GL resources.
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const legNames = { FL:'Front left', FR:'Front right', RL:'Rear left', RR:'Rear right' };
 const axes = { Head:['headYaw','headPitch'], Body:['roll','height'], Leg:['hip','knee'] };
 
-function topology({body, head, neck, legs}) {
-  const jade = [82,200,178], aqua = [101,189,221], lemon = [226,214,111];
-  const blue = [117,147,218], lilac = [178,142,217], coral = [230,126,142];
-  const peach = [249,174,112], mint = [160,218,149], steel = [157,183,210];
-  const glass = [33,45,65], light = [145,252,255];
-  const groups = [];
-  let part;
-  const group = (id, bone) => {
-    part = {id, bone, points:[], faces:[], projected:[]};
-    groups.push(part);
-  };
-  const vertex = v => {
-    part.projected.push([0,0,0]);
-    return part.points.push(v)-1;
-  };
-  const face = (color, a,b,c,d) => part.faces.push({color, corners:[a,b,c,d]});
-  const round = Array.from({length:8}, (_,i)=>[Math.cos(i*Math.PI/4), Math.sin(i*Math.PI/4)]);
-  const bevel = [[1,.56],[.72,1],[-.72,1],[-1,.56],[-1,-.56],[-.72,-1],[.72,-1],[1,-.56]];
-  // Join successive rings with quads. Each ring is a station, half widths
-  // and two optional offsets in the local transverse plane.
-  function shell(axis, colors, rings, profile=round) {
-    let prev;
-    for (const [index,[u,width,height,dx=0,dy=0]] of rings.entries()) {
-      const loop = profile.map(([x,y]) => {
-        const a = x*width+dx, b = y*height+dy;
-        return vertex(axis===0?[u,a,b]:axis===1?[a,u,b]:[a,b,u]);
-      });
-      if (prev) {
-        const color=colors[(index-1)%colors.length];
-        for(let i=0;i<loop.length;i++) {
-          const j=(i+1)%loop.length;
-          face(color,prev[i],prev[j],loop[j],loop[i]);
-        }
-      }
-      if (!prev || index===rings.length-1) {
-        const center = vertex(axis===0?[u,dx,dy]:axis===1?[dx,u,dy]:[dx,dy,u]);
-        for(let i=0;i<loop.length;i+=2) face(colors[prev?colors.length-1:0],
-          loop[i],loop[i+1],loop[(i+2)%loop.length],center);
-      }
-      prev=loop;
-    }
-  }
-
-  group('Body',body);
-  shell(0,[blue,blue,lilac,lilac,jade,jade,aqua,aqua,jade,jade,blue,blue,steel],[
-    [-98,13,12,0,-5],[-90,23,29,0,-5],[-78,27,37,0,-9],[-62,27,34,0,-12],
-    [-47,25,30,0,-12],[-32,23,26,0,-13],[-12,22,24,0,-15],[9,23,24,0,-18],
-    [30,25,28,0,-18],[52,26,36,0,-15],[72,27,40,0,-14],[90,26,36,0,-17],
-    [105,21,25,0,-18],[119,9,9,0,-15]
-  ],bevel);
-  shell(2,[lilac],[[13,7,6,-78],[26,5,5,-87],[39,5,5,-98],[51,8,7,-103],
-    [62,8,7,-102],[69,4,4,-101]]);
-  group('Head',neck);
-  shell(1,[aqua,jade,steel],[[-1,17,19],[7,18,18],[17,15,14],[30,13,10]]);
-  group('Head',head);
-  shell(1,[coral,coral,coral,peach,peach,peach,coral],[
-    [-14,16,13,0,-16],[-6,24,20,0,-17],[6,26,22,0,-19],[20,26,21,0,-21],
-    [34,24,17,0,-19],[48,23,12,0,-14],[59,22,9,0,-11],[67,17,5,0,-9]
-  ],bevel);
-  // Angled display, matching the head shell rather than the camera.
-  const screen = (x,y) => vertex([x,y,-56+y*.57]);
-  for (let y=16;y<56;y+=10) for (let x=-20;x<20;x+=10)
-    face(glass,screen(x,y),screen(x+10,y),screen(x+10,y+10),screen(x,y+10));
-  for(const side of [-1,1]) {
-    const x=side*10;
-    shell(1,[light],[[29,2,2,x,-40],[32,4,2,x,-39],[37,4,2,x,-36],[40,2,2,x,-34]]);
-    shell(2,[coral,lilac,lilac],[
-      [-62,2,3,side*23,-18],[-48,3,7,side*24,-12],[-32,4,12,side*25,-4],[-19,5,14,side*24,1]
-    ],bevel);
-    shell(0,[peach,lemon],[[side*23,13,13,0,-18],[side*28,13,13,0,-18],[side*31,9,9,0,-18]]);
-  }
-
-  for (const [id,l] of Object.entries(legs)) {
-    const s = id.endsWith('R') ? 1 : -1;
-    group(id,l.hip);
-    shell(1,[blue,aqua,blue],[[-12,18,18,-10*s],[2,19,19,-10*s],[14,16,16,-10*s],[23,12,14,-11*s]]);
-    group(id,l.upper);
-    shell(1,[mint,mint,mint],[[-5,9,8],[10,8,8],[31,6,6,0,4],[56,5,5]],bevel);
-    group(id,l.auxLower);
-    shell(1,[lilac,lilac,blue,blue,lilac],[
-      [-9,7,10,6*s,-9],[1,10,17,7*s,-9],[16,9,16,7*s,-8],[34,7,13,6*s,-4],
-      [53,6,9,5*s],[66,5,6,4*s]
-    ],bevel);
-    shell(0,[peach,coral,peach],[
-      [s*9,14,14,7,-10],[s*16,16,16,7,-10],[s*19,14,14,7,-10],[s*21,10,10,7,-10]
-    ]);
-    group(id,l.lower);
-    shell(1,[mint,jade,jade,mint],[[-20,5,5],[-2,8,8],[15,7,6],[36,6,6,0,-3],[56,6,8,0,-3]],bevel);
-    group(id,l.foot);
-    shell(1,[steel,lemon,lemon],[[0,5,5],[14,4,4,0,2],[32,4,4,0,3],[52,4,4]]);
-    group(id,l.tip);
-    shell(1,[coral,peach,coral],[[-8,4,4],[-4,8,8],[4,8,8],[8,4,4]]);
-  }
-  return groups;
-}
-
-// A depth-tested, flat-shaded quad mesh. UV edge distances leave the
-// triangulation diagonals invisible, including across narrow moving links.
 function makeViewport(canvas, model) {
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,depth:true});
-  if (!gl) return null;
-  const groups=topology(model);
-  const vertices=new Float32Array(groups.reduce((n,g)=>n+g.faces.length,0)*6*8);
+  if(!gl)return null;
+  const {screen}=model.meshes;
+  const {bones,boneInverses}=screen.skeleton;
+  const partOf=bone=>{
+    if(bone===model.head||bone===model.neck)return 'Head';
+    for (const [key,list] of Object.entries(model.legs))if(Object.values(list).includes(bone))return key;
+    // The skin also has linkage and motor bones outside the control rig.
+    const leg = /^(?:MotorArm|ParallelogramEnd|IK_Foot)0([01])([LR])$/.exec(bone.name);
+    if(leg)return (leg[1]==='0'?'F':'R')+leg[2];
+    return 'Body';
+  };
+  const ids=bones.map(partOf);
+  const areas=model.hitAreas.map(({bone,box})=>({bone,box,id:partOf(bone)}));
+  const material={shell:0,ears:0,lights:1,motors:2,legMetal:2,screen:3,earsLight:4,redPlastic:1,rubber:4,screws:4,rivets:2};
   const program=gl.createProgram();
-  function shader(type,source) {
+  function shader(type,source){
     const s=gl.createShader(type);
     gl.shaderSource(s,source);
     gl.compileShader(s);
@@ -118,130 +30,238 @@ function makeViewport(canvas, model) {
   }
   shader(gl.VERTEX_SHADER,`#version 300 es
     layout(location=0) in vec3 pos;
-    layout(location=1) in vec3 tint;
-    layout(location=2) in vec2 uv;
-    out vec3 shade;
-    out vec2 grid;
+    layout(location=1) in vec3 normal;
+    layout(location=2) in float bone;
+    layout(location=3) in vec2 uv;
+    uniform mat4 skin[${bones.length}];
+    uniform mat3 view;
+    uniform vec3 scale;
+    uniform vec3 center;
+    out vec3 n;
+    out float selected;
+    out vec2 lcd;
     void main(){
-      gl_Position=vec4(pos,1.);
-      shade=tint;
-      grid=uv;
+      mat4 m=skin[int(bone)];
+      vec3 p=(m*vec4(pos,1.)).xyz;
+      gl_Position=vec4((view*(p-center))*scale,1.);
+      n=normalize(view*mat3(m)*normal);
+      selected=m[0].w;
+      lcd=uv;
     }`);
   shader(gl.FRAGMENT_SHADER,`#version 300 es
     precision highp float;
-    in vec3 shade;
-    in vec2 grid;
+    in vec3 n;
+    in vec2 lcd;
+    in float selected;
+    uniform int finish;
+    uniform sampler2D face;
     out vec4 color;
-    uniform float lineWidth;
     void main(){
-      vec2 edge=min(grid,1.-grid)/max(fwidth(grid),vec2(.0001));
-      float wire=1.-smoothstep(.0,lineWidth,min(edge.x,edge.y));
-      color=vec4(mix(shade,vec3(.06,.065,.085),wire*.74),1.);
+      vec3 N=normalize(n);
+      if(N.z<0.)N=-N;
+      vec3 R=reflect(vec3(0.,0.,-1.),N);
+      float rim=pow(1.-N.z,3.);
+      float fill=clamp(.48+.52*dot(N,normalize(vec3(-.55,.86,.38))),0.,1.);
+      float soft=pow(max(0.,dot(R,normalize(vec3(-.43,.8,.65)))),8.);
+      float strip=smoothstep(.79,.94,abs(dot(R,normalize(vec3(.83,.74,.17)))));
+      float edge=smoothstep(.86,1.,-R.z);
+      vec3 base=mix(vec3(.105,.13,.165), vec3(.54,.62,.71),float(finish==2));
+      if(finish==4)base=vec3(.105,.112,.122);
+      vec3 c=base*(.6+fill*.62)+vec3(.27,.285,.3)*(soft+strip*.56);
+      c+=vec3(.68,.77,.93)*(.22*rim+.19*edge);
+      float focus=clamp(selected,0.,1.);
+      c+=vec3(.08,.21,.29)*focus*(.43+fill*.45+rim);
+      c+=vec3(.23,.83,1.)*(.65*rim+.16)*max(selected-1.,0.);
+      if(finish==1)c=vec3(.98,.26,.25)*(.71+fill*.36);
+      if(finish==3){
+        vec3 display=texture(face,lcd).rgb;
+        c=vec3(.009,.018,.036)+display*1.24+vec3(.12,.175,.21)*(soft+rim+.12*strip);
+      }
+      color=vec4(c,1.);
     }`);
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER,vertices.byteLength,gl.DYNAMIC_DRAW);
-  for(const [i,n,offset] of [[0,3,0],[1,3,12],[2,2,24]]) {
-    gl.vertexAttribPointer(i,n,gl.FLOAT,false,32,offset);
-    gl.enableVertexAttribArray(i);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)){
+    console.warn('Sirius pose viewport',gl.getProgramInfoLog(program));
+    gl.deleteProgram(program);
+    return null;
   }
+  gl.useProgram(program);
+  const uniforms=Object.fromEntries(['skin[0]','view','scale','center','finish'].map(key=>[key,gl.getUniformLocation(program,key)]));
   gl.enable(gl.DEPTH_TEST);
-  const lineWidth=gl.getUniformLocation(program,'lineWidth');
-  const corners = [0,1,2,2,3,0];
-  let width=0,height=0,azimuth=.52,elevation=.31,scale=1;
+  // Attach the native quantized buffers directly. Each rigid shell piece
+  // belongs to one joint. Rivets use their dominant joint.
+  const typeOf=a=>a instanceof Uint16Array ? gl.UNSIGNED_SHORT :
+    a instanceof Uint8Array ? gl.UNSIGNED_BYTE : a instanceof Int8Array ? gl.BYTE :
+    a instanceof Int16Array ? gl.SHORT : a instanceof Uint32Array ? gl.UNSIGNED_INT : gl.FLOAT;
+  const buffers=[];
+  function upload(target,data){
+    const buffer=gl.createBuffer();
+    buffers.push(buffer);
+    gl.bindBuffer(target,buffer);
+    gl.bufferData(target,data,gl.STATIC_DRAW);
+  }
+  const draws=Object.entries(model.meshes).map(([name,{geometry:g}])=>{
+    const vao=gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const attach=(location,a)=>{
+      const array=a.isInterleavedBufferAttribute?a.data.array:a.array;
+      const stride=a.isInterleavedBufferAttribute?a.data.stride:a.itemSize;
+      const offset=a.isInterleavedBufferAttribute?a.offset:0;
+      upload(gl.ARRAY_BUFFER,array);
+      gl.enableVertexAttribArray(location);
+      gl.vertexAttribPointer(location,location===2?1:a.itemSize,typeOf(array),
+        a.normalized,stride*array.BYTES_PER_ELEMENT,offset*array.BYTES_PER_ELEMENT);
+    };
+    attach(0,g.attributes.position);
+    attach(1,g.attributes.normal);
+    const {skinIndex,skinWeight}=g.attributes;
+    if(name==='rivets'){
+      const rigid=new Uint8Array(skinIndex.count);
+      const components=['getX','getY','getZ','getW'];
+      for(let i=0;i<rigid.length;i++){
+        let best='getX';
+        for(const key of components)if(skinWeight[key](i)>skinWeight[best](i))best=key;
+        rigid[i]=skinIndex[best](i);
+      }
+      attach(2,{array:rigid,itemSize:1,normalized:false});
+    }else attach(2,skinIndex);
+    if(name==='screen')attach(3,g.attributes.uv);
+    upload(gl.ELEMENT_ARRAY_BUFFER,g.index.array);
+    return {vao,count:g.index.count,type:typeOf(g.index.array),finish:material[name]??0};
+  });
+  gl.bindVertexArray(null);
+  const display=gl.createTexture();
+  const visor=document.createElement('canvas');
+  visor.width=192;visor.height=306;
+  const ctx=visor.getContext('2d');
+  gl.bindTexture(gl.TEXTURE_2D,display);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,visor.width,visor.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  const matrices=new Float32Array(bones.length*16);
+  const world=screen.matrixWorld.clone();
+  const center=model.body.position.clone().set(.012,.127,0);
+  const view=new Float32Array(9);
+  const [side,up,front,corner,point]=Array.from({length:5},()=>center.clone());
+  const ray=model.hitRay.clone(),local=ray.clone();
+  const home=.91;
+  let width=0,height=0,azimuth=home,elevation=.25,scale=1,version=-1;
   function resize(){
-    width=canvas.clientWidth;
-    height=canvas.clientHeight;
-    const pixelRatio=Math.min(devicePixelRatio||1,2);
-    canvas.width=Math.round(width*pixelRatio);
-    canvas.height=Math.round(height*pixelRatio);
+    width=canvas.clientWidth;height=canvas.clientHeight;
+    const pixelRatio=clamp(devicePixelRatio||1,1.6,2.25);
+    canvas.width=Math.round(width*pixelRatio);canvas.height=Math.round(height*pixelRatio);
     gl.viewport(0,0,canvas.width,canvas.height);
-    gl.uniform1f(lineWidth,pixelRatio*clamp(height*.0032,.51,.87));
-    scale=Math.min(width/331,height/316);
   }
   function draw(active,hover) {
-    if(!width||!height)return;
+    if(!width||!height||gl.isContextLost())return;
     const ca=Math.cos(azimuth),sa=Math.sin(azimuth);
     const ce=Math.cos(elevation),se=Math.sin(elevation);
-    let cursor=0,fit=1;
-    for (const {bone,points,projected} of groups) {
-      const m=bone.matrixWorld.elements;
-      for(let i=0;i<points.length;i++) {
-        const [a,b,c]=points[i],v=projected[i];
-        const x=a*m[0]+b*m[4]+c*m[8]+m[12]*1000-11;
-        const y=a*m[1]+b*m[5]+c*m[9]+m[13]*1000-125;
-        const z=a*m[2]+b*m[6]+c*m[10]+m[14]*1000;
-        const d=x*sa+z*ca;
-        v[0]=(x*ca-z*sa)*scale;
-        v[1]=(y*ce-d*se)*scale;
-        v[2]=(y*se+d*ce)*scale;
-        fit=Math.max(fit,Math.abs(v[0])/(width*.465),Math.abs(v[1])/(height*.465));
+    side.set(ca,0,-sa);up.set(-sa*se,ce,-ca*se);front.set(sa*ce,se,ca*ce);
+    view.set([side.x,up.x,front.x,side.y,up.y,front.y,side.z,up.z,front.z]);
+    // Fit transformed bounds, leaving breathing space at the paws and ears.
+    scale=Math.min(width/.335,height/.311);
+    for(const {bone,box:{min,max}} of areas){
+      for(let i=0;i<8;i++){
+        corner.set(i&1?min.x:max.x,i&2?min.y:max.y,i&4?min.z:max.z);
+        corner.applyMatrix4(bone.matrixWorld).sub(center);
+        scale=Math.min(scale,width*.47/Math.abs(side.dot(corner)),height*.473/Math.abs(up.dot(corner)));
       }
     }
-    for (const {id,projected,faces} of groups) {
-      if(fit>1)for(const v of projected){v[0]/=fit;v[1]/=fit;v[2]/=fit}
-      const gain=(id===active?1.08:.95)*(id===hover?1.16:1);
-      for(const face of faces) {
-        const {corners:idx,color}=face;
-        const a=projected[idx[0]],b=projected[idx[1]],d=projected[idx[3]];
-        const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2];
-        const vx=d[0]-a[0], vy=d[1]-a[1], vz=d[2]-a[2];
-        const x=uy*vz-uz*vy, y=uz*vx-ux*vz, z=ux*vy-uy*vx;
-        const lit=Math.max(0,(-.4*x+.76*y+.52*z)*Math.sign(z)/(Math.hypot(x,y,z)||1));
-        const f=(.65+.49*lit)*gain/255;
-        for(const k of corners) {
-          const v=projected[idx[k]];
-          vertices[cursor++]=v[0]*2/width;
-          vertices[cursor++]=v[1]*2/height;
-          vertices[cursor++]=-v[2]/height;
-          vertices[cursor++]=color[0]*f;
-          vertices[cursor++]=color[1]*f;
-          vertices[cursor++]=color[2]*f;
-          vertices[cursor++]=k===1||k===2?1:0;
-          vertices[cursor++]=k>1?1:0;
-        }
-      }
+    for(let i=0;i<bones.length;i++){
+      world.multiplyMatrices(bones[i].matrixWorld,boneInverses[i]).multiply(screen.bindMatrix);
+      world.toArray(matrices,16*i);
+      // Use the unused bottom row for the active/hover tint in this view only.
+      matrices[i*16+3]=ids[i]===hover?2:ids[i]===active?1:0;
     }
+    const map=screen.material.emissiveMap;
+    if(map?.image && map.version!==version){
+      version=map.version;
+      ctx.drawImage(map.image,0,0,visor.width,visor.height);
+      gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,visor);
+    }
+    gl.uniformMatrix4fv(uniforms['skin[0]'],false,matrices);
+    gl.uniformMatrix3fv(uniforms.view,false,view);
+    gl.uniform3f(uniforms.scale,2*scale/width,2*scale/height,-3);
+    gl.uniform3f(uniforms.center,center.x,center.y,center.z);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.bufferSubData(gl.ARRAY_BUFFER,0,vertices);
-    gl.drawArrays(gl.TRIANGLES,0,cursor/8);
+    for(const {vao,count,type,finish} of draws){
+      gl.uniform1i(uniforms.finish,finish);
+      gl.bindVertexArray(vao);
+      gl.drawElements(gl.TRIANGLES,count,type,0);
+    }
+    gl.bindVertexArray(null);
   }
-  // Test only on pointer activity. Small moving links have extra picking
-  // distance for touch, and depth resolves overlap between the four legs.
+  // Reuse the real model's joint-local hit volumes in the inset's orthographic
+  // camera. A near miss is allowed for fingertips only after testing direct hits.
+  const bounds=areas[0].box.clone();
   function pick(event) {
     const rect=canvas.getBoundingClientRect();
-    const x=(event.clientX-rect.left)*width/rect.width-width/2;
-    const y=height/2-(event.clientY-rect.top)*height/rect.height;
-    let score=event.pointerType==='touch'?21:11, winner=null;
-    for (const {id,faces,projected} of groups) for(const {corners} of faces) {
-      let positive=false, negative=false, dist=Infinity, depth=0;
-      for(let i=0;i<4;i++){
-        const a=projected[corners[i]], b=projected[corners[(i+1)%4]];
-        const dx=b[0]-a[0],dy=b[1]-a[1],px=x-a[0],py=y-a[1];
-        const det=dx*py-dy*px;
-        if(det>0)positive=true;
-        if(det<0)negative=true;
-        const t=clamp((dx*px+dy*py)/(dx*dx+dy*dy||1),0,1);
-        const h=px-t*dx,v=py-t*dy;
-        dist=Math.min(dist,h*h+v*v);
-        depth+=a[2];
+    const x=((event.clientX-rect.left)/rect.width-.5)*width/scale;
+    const y=(.5-(event.clientY-rect.top)/rect.height)*height/scale;
+    ray.origin.copy(center).addScaledVector(side,x).addScaledVector(up,y).addScaledVector(front,.45);
+    ray.direction.copy(front).negate();
+    for(const pad of [0,(event.pointerType==='touch'?14:6)/scale]){
+      let nearest=Infinity,winner=null;
+      for(const {bone,box,id} of areas){
+        local.copy(ray).applyMatrix4(world.copy(bone.matrixWorld).invert());
+        if(!local.intersectBox(bounds.copy(box).expandByScalar(pad),point))continue;
+        const depth=point.applyMatrix4(bone.matrixWorld).distanceToSquared(ray.origin);
+        if(depth<nearest){nearest=depth;winner=id}
       }
-      const rank=(positive&&negative?Math.sqrt(dist):0)-depth/(height*2);
-      if(rank<score){score=rank;winner=id}
+      if(winner)return winner;
     }
-    return winner;
+    return null;
   }
-  return {draw, pick, resize, orbit(dx,dy){
+  function dispose(){
+    for(const b of buffers)gl.deleteBuffer(b);
+    for(const {vao} of draws)gl.deleteVertexArray(vao);
+    gl.deleteTexture(display);
+    gl.deleteProgram(program);
+  }
+  return {draw,pick,resize,dispose,orbit(dx,dy){
     azimuth+=dx*.012;
     elevation=clamp(elevation+dy*.008,-.2,.9);
-  }, reset(){azimuth=.52;elevation=.31}};
+  },reset(){azimuth=home;elevation=.25}};
+}
+
+// The visor is in front of the head pivot. Use a point just below the eyes
+// on its glass and a point on the rotating leg cover. The canvas itself
+// is translated and scaled responsively, so use its real viewport rectangle.
+function attachLeader(section,{model,stage,story,motion}){
+  const guide=section.querySelector('[data-part-guide]');
+  const leader=document.querySelector('.part-leader');
+  const canvas=stage.renderer.domElement;
+  if(!leader||!guide||!canvas)return;
+  const point=model.head.position.clone();
+  leader.classList.add('pose-target');
+  stage.onFrame(()=>{
+    if(story.active?.id!=='dev-joints'||leader.hidden)return;
+    const selected=document.body.dataset.selectedPart;
+    if(selected==='Head'){
+      // LCD center ≈ (0, 42.6, -30.3) mm, shifted 7 mm down the sloped glass.
+      model.head.localToWorld(point.set(0,.0484,-.0263));
+    }else if(selected==='Leg'){
+      const leg=motion.hbPose?.state.leg||section.querySelector('[data-joint-leg][aria-checked=true]')?.dataset.jointLeg||'FR';
+      const limb=model.legs[leg];
+      limb.auxLower.localToWorld(point.set(leg.endsWith('R') ? .011 : -.011,.036,-.004));
+    }else model.body.localToWorld(point.set(-.01,-.006,.005));
+    point.project(stage.camera);
+    const rect=canvas.getBoundingClientRect(),label=guide.getBoundingClientRect();
+    const x=rect.left+(point.x+1)*rect.width*.5,y=rect.top+(1-point.y)*rect.height*.5;
+    const dx=(label.left+label.width*.5<x?label.right:label.left)-x;
+    const dy=label.top+label.height*.5-y;
+    leader.style.left=x+'px';leader.style.top=y+'px';
+    leader.style.width=Math.hypot(dx,dy)+'px';
+    leader.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
+  });
 }
 
 export function mountPoseMesh(context) {
   const section=document.querySelector('#joints');
   if(!section)return;
+  attachLeader(section,context);
   // Defer allocating a second WebGL context until the editor is nearby.
   const observer=new IntersectionObserver(entries=>{
     if(!entries.some(entry=>entry.isIntersecting))return;
@@ -272,7 +292,7 @@ function connect(section,{model,stage,story,motion}) {
     <span class="pose-tip">Drag a part to pose</span>`;
   const canvas=holder.querySelector('canvas');
   const label=holder.querySelector('.pose-name');
-  const viewport=makeViewport(canvas,model);
+  let viewport=makeViewport(canvas,model);
   if(!viewport)return; // The original controls remain available without a second context.
   panel.prepend(holder);
   panel.classList.add('hb-mesh');
@@ -299,6 +319,8 @@ function connect(section,{model,stage,story,motion}) {
   const frameKeys=Object.keys(inputs).concat('leg');
   const copyPose=(from,to)=>{for(const key of frameKeys)to[key]=from[key]};
   const legButton=id=>find('[data-joint-leg="'+id+'"]');
+  // The right foreleg is closest to the camera from the editor's opening angle.
+  if(!frames.length && state.leg==='FL' && !rig.playing)legButton('FR').click();
   function describe() {
     const onLeg=part()==='Leg';
     label.hidden=onLeg;
@@ -429,10 +451,21 @@ function connect(section,{model,stage,story,motion}) {
   canvas.addEventListener('lostpointercapture',()=>{drag=null;highlight(null)});
   canvas.addEventListener('pointerleave',()=>{if(!drag)highlight(null)});
   const resize=()=>{viewport.resize();dirty=true};
-  new ResizeObserver(resize).observe(canvas);
+  const observer=new ResizeObserver(resize);
+  observer.observe(canvas);
+  window.addEventListener('pagehide',event=>{
+    if(!event.persisted){observer.disconnect();viewport.dispose()}
+  });
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();
     panel.classList.add('pose-unavailable');
+  });
+  canvas.addEventListener('webglcontextrestored',()=>{
+    const restored=makeViewport(canvas,model);
+    if(!restored)return;
+    viewport=restored;
+    panel.classList.remove('pose-unavailable');
+    resize();
   });
   resize();
   viewFrames();
