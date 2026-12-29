@@ -60,6 +60,7 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 @media(max-width:910px){header,main{width:calc(100% - 40px)}.layout{grid-template-columns:minmax(0,1fr) minmax(302px,40%);gap:20px}.option{grid-template-columns:72px 1fr 14px;gap:9px;padding:10px}.option b{font-size:14px}.option small{font-size:12px}h1 span{display:block;margin:0}.approved{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){header,main{width:calc(100% - 32px)}header{height:64px}.brand{font-size:15px;gap:7px}.brand img{width:35px}.end small,nav>.sub{display:none}.end button{font-size:13px;padding:7px 10px}nav{margin-bottom:16px}#tabs{width:100%;justify-content:space-between;gap:0}#tabs button{font-size:14px;padding:12px 0}#tabs button i{margin-left:2px}.layout,.gallery,.approved{grid-template-columns:100%;gap:8px}.approved{gap:25px}.controls{font-size:12px}.option{grid-template-columns:94px 1fr 17px;min-height:83px}.option img.thumb{aspect-ratio:1.52}.option small{font-size:13px}h1,h2{font-size:18px}.row{margin-bottom:10px}.note{margin:0 0 10px;padding:0;border:0}.art.motion{aspect-ratio:1.62}.art strong{font-size:23px}.gallery article{margin-bottom:18px}dialog{padding:16px}.tools{gap:5px}.tools button{padding:6px}.gallery .art{margin-top:4px}.controls .end{gap:5px}}
 </style>
+<link rel="stylesheet" href="./theme-assets/hb-scene-review.css?v=f6577e3f8cf2">
 </head>
 <body>
 <header><div class="brand"><img src="./theme-assets/hb-7947f2448-logo-black.png" alt="Hengbot">Sirius 选稿工作台</div><div class="end"><small id="saved" role="status"></small><button id="results" class="primary">选稿清单 <span id="count"></span></button></div></header>
@@ -72,6 +73,9 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <p class="sub">选择只保存在当前浏览器。复制这份清单发回对话，即可按选稿更新页面。</p>
 <textarea id="output" readonly aria-label="选稿结果"></textarea>
 <div class="row"><button id="download">下载清单</button><button id="copy" class="primary">复制选稿结果</button></div></dialog>
+<dialog id="scene-zoom" aria-label="查看大图"></dialog>
+<script src="./theme-assets/hb-scene-choices.js?v=494795138f13"></script>
+<script src="./theme-assets/hb-scene-review.js?v=42eac756e54d"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -95,6 +99,8 @@ const info=[
 ];
 const approved=[["budgie","鹦鹉初见","D","I’ve made a friend.","Small, yellow, and very interested in my nose."],["bench","电子工作台","默认","Meet your lab partner.","Slide the pliers over and make a little room for Sirius."],["rally","小车挑战赛","B","Paws and wheels.","One starting line."],["nap","午后小睡","B","Eyes closed.","Side by side."],["dance","街舞倒立","A","Show-off.","One handstand and suddenly it’s a dance battle."],["pack","打印与打包","C","From spool to doorstep.","One last fold of tissue paper and the little green pot is on its way."]];
 const num=i=>String(i+1).padStart(2,'0');
+const photoGroups=typeof sceneChoices==='undefined'||typeof sceneReview==='undefined'?[]:sceneChoices;
+info.push(...photoGroups);
 const keys=info.map(group=>group.key);
 // A new review round starts from the two approved takes, preserving the prior ballot separately.
 const storeKey='hb-sirius-workbench-20261228-r2';
@@ -107,7 +113,20 @@ for(const g of info){
 const current=Object.fromEntries(info.map(g=>[g.key,votes[g.key].index>=0?votes[g.key].index:(g.preview??g.released??0)]));
 const fromUrl=()=>[...keys,'approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
 let active=fromUrl();
+// Direct links may be open in separate tabs. Merge untouched groups before saving.
+function refreshVotes(keep){
+  let latest;
+  try{latest=JSON.parse(localStorage.getItem(storeKey))||{}}catch{return}
+  for(const g of info){
+    const v=latest[g.key];
+    if(g.key===keep||!v||!Number.isInteger(v.index)||(v.index!==-1&&!g.items[v.index]))continue;
+    if(v.index>=0&&v.index!==votes[g.key].index)current[g.key]=v.index;
+    Object.assign(votes[g.key],{index:v.index,note:typeof v.note==='string'?v.note:''});
+  }
+}
+window.addEventListener('storage',e=>{if(e.key===storeKey){refreshVotes(active);tabs()}});
 function save(){
+  refreshVotes(active);
   try{localStorage.setItem(storeKey,JSON.stringify(votes));storage=true}catch{storage=false}
   $('#saved').textContent=storage?'已保存在本机':'请复制清单保存';
 }
@@ -138,7 +157,7 @@ function film(key,i,ext='webp'){
 }
 const target=(key,i)=>{
   const args=new URLSearchParams({from:'sirius',lang:'en'});
-  for(const k of keys)if(k!=='exploded'&&votes[k].index>=0)args.set(k,num(votes[k].index));
+  for(const k of ['autonomy','bionic','kit-art'])if(votes[k].index>=0)args.set(k,num(votes[k].index));
   args.set(key,num(i));
   return pages+'pre-order.html?'+args+(key==='kit-art'?'#v7-kits':'#reserve-features');
 };
@@ -221,6 +240,8 @@ function renderExploded(view){
 function render(){
   tabs();
   const view=$('#view');
+  const scene=photoGroups.find(g=>g.key===active);
+  if(scene){sceneReview.showGroup(view,scene);return}
   if(active==='exploded'){renderExploded(view);return}
   if(active==='approved'){
     view.innerHTML=`<div class="row"><h1>已定稿<span>预购页三组动效 · 首页图 2 至 7</span></h1><a href="${pages}index.html#home-stack-title" target="_blank" rel="noopener">首页 ↗</a></div>
@@ -267,10 +288,12 @@ function render(){
     $('#compare').showModal();
   };
 }
+function choiceLabel(item,i){return Array.isArray(item)?num(i)+' '+item[0]:item.id+' '+item.title}
 function summary(){
+  refreshVotes(active);
   $('#output').value='Sirius 官网选稿\n\n'+info.map(g=>{
     const {index,note}=votes[g.key];
-    return g.title+' · '+(index<0?'待定':num(index)+' '+g.items[index][0])+(note.trim()?'\n'+note.trim():'');
+    return g.title+' · '+(index<0?'待定':choiceLabel(g.items[index],index))+(note.trim()?'\n'+note.trim():'');
   }).join('\n\n');
   $('#copy').textContent='复制选稿结果';$('#summary').showModal();
 }
@@ -300,7 +323,10 @@ document.addEventListener('click',event=>{
   }
 });
 function focusTab(){$('[data-tab="'+active+'"]').focus({preventScroll:true})}
-window.onpopstate=()=>{active=fromUrl();render()};
+window.onpopstate=()=>{
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  active=fromUrl();render();
+};
 render();
 </script>
 </body>
