@@ -52,8 +52,8 @@
       const choice = url.searchParams.get(key === 'ai' ? 'ai-pose' : key);
       if (key === 'ai' && /^0[1-5]$/.test(choice)) {
         const name = 'hb-ai-pose-' + choice;
-        poster.dataset.featureGif = poster.src.replace('hb-feature-ai-06.webp', name + '.webp');
-        poster.src = poster.src.replace('hb-feature-ai-06.webp', name + '-still.webp');
+        poster.dataset.featureGif = poster.src.replace('hb-hd-ai.webp', name + '.webp');
+        poster.src = poster.src.replace('hb-hd-ai.webp', name + '-still.webp');
       } else if (/^0[12]$/.test(choice) && poster.hasAttribute('data-poster-' + choice)) {
         // The approved take is in the markup. Review links use their own
         // versioned URLs so resizing the eyes never serves a stale GIF.
@@ -289,25 +289,8 @@
     const row=e.target.closest('.hb-questions details');
     if (row) row.open=true;
   });
-  // Keep native details usable without scripts. Reserve one answer's height so
-  // the page end stays put. Additional answers can still grow the column.
+  // Animate native disclosures only when motion is enabled.
   const slides = new WeakMap();
-
-  function sizeQuestions() {
-    const list = document.querySelector('.hb-questions');
-    if (!list) return;
-    const headings = list.querySelectorAll('summary');
-    const closed = [...headings].reduce((sum, el) => sum + el.getBoundingClientRect().height +
-      parseFloat(getComputedStyle(el.parentElement).borderTopWidth), 0);
-    const measure = document.createElement('div');
-    measure.style.cssText = 'position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none';
-    measure.setAttribute('aria-hidden', 'true');
-    list.querySelectorAll('details > .hb-answer').forEach(el => measure.append(el.cloneNode(true)));
-    list.append(measure);
-    const space = Math.max(0, ...Array.from(measure.children, el => el.getBoundingClientRect().height));
-    measure.remove();
-    list.style.minBlockSize = Math.ceil(closed + space + 1) + 'px';
-  }
   function showAnswer(row, opening) {
     const answer = row.querySelector('.hb-answer');
     if (!answer) return;
@@ -343,16 +326,6 @@
     const row = summary.parentElement;
     showAnswer(row, !row.open || row.hasAttribute('data-closing'));
   });
-  sizeQuestions();
-  document.fonts?.ready.then(sizeQuestions);
-  let sizeFrame;
-  function scheduleSize() {
-    cancelAnimationFrame(sizeFrame);
-    sizeFrame = requestAnimationFrame(sizeQuestions);
-  }
-  window.addEventListener('resize', scheduleSize);
-  window.addEventListener('v7:language', scheduleSize);
-  document.addEventListener('shopify:section:load', scheduleSize);
   function openAnchor() {
     const key=location.hash.slice(1);
     const old = {'deposit-rules':'reserve-faq','deposit-accessories':'v7-kits','voucher':'reserve-faq','reserve':'overview'};

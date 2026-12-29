@@ -7,6 +7,8 @@
 <title>Sirius · 官网选稿工作台</title>
 <link rel="icon" href="./theme-assets/hb-7947f2448-logo-black.png">
 <link rel="stylesheet" href="./theme-assets/hb-kit-scenes.css?v=ab8a7a7e6588">
+<link rel="stylesheet" href="./theme-assets/hb-exploded-view.css?v=38ba4b33645e">
+<script defer src="./theme-assets/hb-exploded-view.js?v=71df6d877606"></script>
 <style>
 @font-face{font-family:Plex;src:url(./theme-assets/hb-443628f52-IBMPlexSans.woff2) format("woff2");font-weight:100 700;font-display:swap}
 *{box-sizing:border-box}
@@ -88,7 +90,8 @@ const info=[
   ['整机浅底','完整站姿配浅灰底。两套机身等大，右侧单列额外配件。'],
   ['整套开箱','沿用购买区的整套照片，直接对照包装和随箱物品。'],
   ['深色特写','用深底收住头部裁切，手柄、电池和充电座分格陈列。'],
-  ['浅底头部特写','01 + 03 合稿。头部等大，配件自然落在浅灰底上。']]}
+  ['浅底头部特写','01 + 03 合稿。头部等大，配件自然落在浅灰底上。']]},
+ {key:'exploded',title:'部件拆解',items:[['聚焦与分解','选择机身、前腿、头部或电源，查看组件分离。']]}
 ];
 const approved=[["budgie","鹦鹉初见","D","I’ve made a friend.","Small, yellow, and very interested in my nose."],["bench","电子工作台","默认","Meet your lab partner.","Slide the pliers over and make a little room for Sirius."],["rally","小车挑战赛","B","Paws and wheels.","One starting line."],["nap","午后小睡","B","Eyes closed.","Side by side."],["dance","街舞倒立","A","Show-off.","One handstand and suddenly it’s a dance battle."],["pack","打印与打包","C","From spool to doorstep.","One last fold of tissue paper and the little green pot is on its way."]];
 const num=i=>String(i+1).padStart(2,'0');
@@ -127,14 +130,14 @@ function product(id,i){
   return `<div class="v7-kit-art v7-kit-art--${id}"><div class="v7-kit-art-products" data-kit-art="${num(i)}">${art}</div></div>`;
 }
 const pair=i=>`<div class="pair"><div>${product('starter',i)}<b>Starter</b></div><div>${product('essentials',i)}<b>Essentials</b></div></div>`;
-const filmVersions={"hb-feature-ai-06.gif": "3c1dbd9fda23", "hb-feature-ai-06.webp": "aa75cbf23fbe", "hb-feature-autonomy-01.gif": "613bfcb5cfc6", "hb-feature-autonomy-01.webp": "f9ce51dcf4cf", "hb-feature-autonomy-02.gif": "1c955ada1a27", "hb-feature-autonomy-02.webp": "b90c6bff3962", "hb-feature-autonomy-03.gif": "be36464b72cf", "hb-feature-autonomy-03.webp": "36c71a047cbb", "hb-feature-bionic-01.gif": "7b3f79775545", "hb-feature-bionic-01.webp": "82a0bed270b6", "hb-feature-bionic-02.gif": "6ab7c1d5374c", "hb-feature-bionic-02.webp": "e25c404002e9", "hb-feature-bionic-03.gif": "c3c2d8bd48a6", "hb-feature-bionic-03.webp": "6ae85dbbb718", "hb-feature-custom.gif": "bb2df8b3810c", "hb-feature-custom.webp": "b7ebc45ba128", "hb-feature-memory.gif": "34c3f4147397", "hb-feature-memory.webp": "5d004bbbdf7f", "hb-feature-senses.gif": "5eac028627db", "hb-feature-senses.webp": "4b957ca69b1f"};
+const filmVersions={"hb-feature-autonomy-01.gif": "613bfcb5cfc6", "hb-feature-autonomy-01.webp": "f9ce51dcf4cf", "hb-feature-autonomy-02.gif": "1c955ada1a27", "hb-feature-autonomy-02.webp": "b90c6bff3962", "hb-feature-bionic-01.gif": "7b3f79775545", "hb-feature-bionic-01.webp": "82a0bed270b6", "hb-feature-bionic-02.gif": "6ab7c1d5374c", "hb-feature-bionic-02.webp": "e25c404002e9", "hb-hd-ai-loop.webp": "ce48fdc74021", "hb-hd-ai.webp": "c81c9987363e", "hb-hd-autonomy-loop.webp": "7b2fb7a375a3", "hb-hd-autonomy.webp": "c4af2f2bafd2", "hb-hd-bionic-loop.webp": "665cd5969c0f", "hb-hd-bionic.webp": "1892cde69a0f", "hb-hd-custom-loop.webp": "94f1478b1f99", "hb-hd-custom.webp": "38ab7716dc9a", "hb-hd-memory-loop.webp": "7f1a4f395225", "hb-hd-memory.webp": "0ec8795e27f4", "hb-hd-senses-loop.webp": "c36d9c69efcf", "hb-hd-senses.webp": "1d6107927700"};
 function film(key,i,ext='webp'){
-  const name='hb-feature-'+key+'-'+num(i)+'.'+ext;
+  const name=i===2 ? 'hb-hd-'+key+(ext==='gif'?'-loop':'')+'.webp' : 'hb-feature-'+key+'-'+num(i)+'.'+ext;
   return './theme-assets/'+name+(filmVersions[name]?'?v='+filmVersions[name]:'');
 }
 const target=(key,i)=>{
   const args=new URLSearchParams({from:'sirius',lang:'en'});
-  for(const k of keys)if(votes[k].index>=0)args.set(k,num(votes[k].index));
+  for(const k of keys)if(k!=='exploded'&&votes[k].index>=0)args.set(k,num(votes[k].index));
   args.set(key,num(i));
   return pages+'pre-order.html?'+args+(key==='kit-art'?'#v7-kits':'#reserve-features');
 };
@@ -157,9 +160,67 @@ function playback(button,key,i){
   button.onkeydown=e=>{if(e.key==='Escape'){pin=false;set(false)}};
   img.onerror=()=>{if(playing){set(false);pin=false;if(label)label.textContent='重试播放'}};
 }
+// Keep the demonstration and its assets on the workbench only.
+const detailFiles={
+ '/models/sirius.glb': './theme-assets/hb-bf327b266-sirius.glb',
+ '/models/battery-case.json': './theme-assets/hb-6c1cda317-battery-case.json',
+ '/behaviours/motion.glb': './theme-assets/hb-0b3ceb2e9-motion.glb',
+ '/assets/character/jumps/native-selected.json': './theme-assets/hb-085f732a5-native-selected.json',
+ '/behaviours/faces/face_generic_idle_idle__v0000.gif': './theme-assets/hb-3a765e3fe-face_generic_idle_idle__v0000.gif',
+ '/behaviours/faces/face_focused_curiouslookaround2_brief__v0000.gif': './theme-assets/hb-a223dafb0-face_focused_curiouslookaround2_brief__v0000.gif',
+ '/behaviours/faces/face_calm_wink_brief__v0001.gif':'./theme-assets/hb-49e86c917-face_calm_wink_brief__v0001.gif'
+};
+function renderExploded(view){
+  const vote=votes.exploded;
+  view.innerHTML=`<div class="row"><h1>部件拆解<span>Every detail has purpose.</span></h1><span class="sub">互动预览</span></div>
+    <div class="layout hb-x-layout">
+      <sirius-exploded data-engine="./theme-assets/hb-d8f6484fe-showcase.js?v=1201aa3625b4">
+        <div class="hb-x-stage">
+          <div class="hb-x-host"></div>
+          <div class="hb-x-poster"><img width="620" height="490" src="./theme-assets/hb-home-glance-poster.webp" alt="Sirius"></div>
+          <svg aria-hidden="true" class="hb-x-guides"></svg>
+          <div class="hb-x-marks"></div>
+          <div class="hb-x-badge" role="status">载入三维模型…</div>
+          <button class="hb-x-reset" type="button" disabled>回到整机</button>
+        </div>
+        <div class="hb-x-parts" role="group" aria-label="查看部件">
+          <button type="button" data-part="body" data-plate="./theme-assets/hb-engineering-1223-body.webp">机身</button>
+          <button type="button" data-part="leg" data-plate="./theme-assets/hb-engineering-1223-leg.webp">腿部</button>
+          <button type="button" data-part="head" data-plate="./theme-assets/hb-engineering-1223-head.webp">头部</button>
+          <button type="button" data-part="battery" data-plate="./theme-assets/hb-kit-compare-battery.webp">电源</button>
+        </div>
+        <div class="hb-x-scrub">
+          <button type="button" class="hb-x-play" disabled>播放</button>
+          <input type="range" min="0" max="1000" step="1" value="0" aria-label="镜头与拆解进度" disabled>
+          <output>0%</output>
+        </div>
+      </sirius-exploded>
+      <section class="hb-x-notes">
+        <h2 id="detail-name">选择一个部位</h2>
+        <p id="detail-copy">点模型上的标记或下方按钮，镜头会推近并展开部件。拖动进度条可以逐步查看或复原。</p>
+        <button id="detail-reference" type="button" aria-label="放大参考图"><img alt="Sirius 机身内部结构" src="./theme-assets/hb-engineering-1223-torso.webp"><span>结构参考图 ↗</span></button>
+        <div class="action"><button class="primary" id="choose"></button><button id="next">查看清单</button></div>
+        <label>修改意见（选填）<textarea id="comment" rows="2" maxlength="1500" placeholder="记录镜头、分离幅度或节奏的调整意见"></textarea></label>
+        <p class="meta">三维演示仅展示模型已有部件。内部细节见参考图，拆分方向为动画示意。</p>
+      </section>
+    </div>`;
+  const update=()=>{$('#choose').textContent=vote.index===0?'取消选定':'选定这版动效'};
+  update();
+  $('#choose').onclick=()=>{vote.index=vote.index===0?-1:0;save();tabs();update()};
+  $('#comment').value=vote.note;
+  $('#comment').oninput=e=>{vote.note=e.target.value;save()};
+  $('#next').onclick=summary;
+  $('#detail-reference').onclick=()=>{
+    const image=$('#detail-reference img').cloneNode();
+    $('#compareTitle').textContent=image.alt;
+    $('.gallery').replaceChildren(image);
+    $('#compare').showModal();
+  };
+}
 function render(){
   tabs();
   const view=$('#view');
+  if(active==='exploded'){renderExploded(view);return}
   if(active==='approved'){
     view.innerHTML=`<div class="row"><h1>已定稿<span>预购页三组动效 · 首页图 2 至 7</span></h1><a href="${pages}index.html#home-stack-title" target="_blank" rel="noopener">首页 ↗</a></div>
     <div class="approved">${[

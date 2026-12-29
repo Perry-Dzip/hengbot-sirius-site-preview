@@ -66,17 +66,6 @@
   mask-image: linear-gradient(transparent 18%, #000 64%);
 }
 
-/* GIF only has binary alpha. Match the rendered contact shadows to the
-   studio surface, including in dark appearance, then dim both together. */
-.v7-companion :is(.feature-autonomy,.feature-bionic):has([data-feature-gif]) {
-  --feature-panel: #e5eaf2;
-  --reserve-text: #1e242d;
-  --reserve-muted: #4f5b6a;
-  background: var(--feature-panel);
-}
-html[data-appearance="dark"] .v7-companion :is(.feature-autonomy,.feature-bionic):has([data-feature-gif]) {
-  filter: brightness(.8);
-}
 .v7-companion .feature-ai .reserve-feature-render { inset: 5% 0 0; }
 .v7-companion .feature-ai .reserve-feature-render img {
   object-fit: cover;

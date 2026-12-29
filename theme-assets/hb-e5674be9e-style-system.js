@@ -7,7 +7,6 @@
   // Official Lucide 0.468.0 palette / arrow-up-right, under the existing MIT license.
   const styleIcon='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>';
   const appearanceSvg = dark => `<svg data-appearance-icon class="appearance-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${dark ? '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'}</svg>`;
-  const exploreIcon='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
   const STYLE_KEY = 'sirius:visual-style';
   const APPEARANCE_KEY = 'sirius:appearance';
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -94,17 +93,6 @@
         trigger.innerHTML=styleIcon+'<span class="header-sr-only" data-style-current>Studio</span>';
         trigger.setAttribute('aria-label','Style Switch');
       }
-      if(!header.querySelector('.header-explore')){
-        const explore=document.createElement('a');explore.className='header-explore';
-        const product=document.documentElement.dataset.hbView === "sirius";
-        explore.href=product?"./":"./?view=sirius#hero";
-        explore.setAttribute('aria-label',product?'Explore HENGBOT home':'Explore Sirius');
-        explore.innerHTML='<span>Explore</span>'+exploreIcon;header.querySelector('.site-nav')?.append(explore);
-      }
-      // One centered link group; the red purchase action always closes the toolbar.
-      const nav=header.querySelector('.site-nav');
-      const explore=header.querySelector('.header-explore');
-      if(nav&&explore)nav.append(explore);
       header.querySelectorAll('[data-reduce-motion]').forEach(button=>button.remove());
       let controls=header.querySelector('.header-controls');
       if(!controls){controls=document.createElement('div');controls.className='header-controls';header.append(controls);}
@@ -128,10 +116,6 @@
         menuButton.type = 'button';
         menuButton.setAttribute('aria-label', 'Menu');
         menuButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-      }
-      if(mobile&&!mobile.querySelector('[data-mobile-explore]')&&explore){
-        const mobileExplore=explore.cloneNode(true);mobileExplore.className='mobile-explore';mobileExplore.dataset.mobileExplore='';
-        mobile.insertBefore(mobileExplore,mobile.querySelector('a[href*=pre-order]'));
       }
       const preferences = document.createElement('div');
       preferences.className = 'header-mobile-preferences';

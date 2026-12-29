@@ -1,4 +1,4 @@
-import {commerceConfig,kits,commonBox} from "./hb-e947cba40-reserve-v7-config.js";
+import {commerceConfig,kits,boxContents} from "./hb-e947cba40-reserve-v7-config.js?v=e3f9a7528395";
 import {specs} from "./hb-fc782e0d6-reserve-copy.js";
 
 const specsByKey=new Map(specs.map(spec=>[spec.key,spec]));
@@ -7,7 +7,7 @@ const specGroups=[
  {label:{en:'Motion',zh:'关节与运动'},keys:['degrees-of-freedom','motors','leg-length','x-axis','y-axis']},
  {label:{en:'Power',zh:'电池与充电'},keys:['battery','charging-time','runtime','pd-charging']},
  {label:{en:'Vision & sensing',zh:'视觉与感知'},keys:['camera','video','display','display-resolution','sensors']},
- {label:{en:'Audio & connectivity',zh:'音频、存储与连接'},keys:['microphones','speaker','built-in-storage','connectivity']},
+ {label:{en:'Audio & data',zh:'音频、存储与连接'},keys:['microphones','speaker','built-in-storage','connectivity']},
 ];
 
 const params=new URLSearchParams(location.search);
@@ -36,29 +36,22 @@ function sharedSpec(key){
 
 function boxStatus(included,extra=false){
  const check='<svg class="v7-box-mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10 3.5 3.5 7.5-7"/></svg>';
- const slash='<span class="v7-box-mark" aria-hidden="true">/</span>';
+ const dash='<span class="v7-box-mark" aria-hidden="true">—</span>';
  const status=included?t('In this kit','此套装包含'):t('Not in this kit','此套装不含');
- return `<td class="v7-spec-box-status${extra?' v7-spec-box-status--extra':''}">${included?check:slash}<span class="v7-box-status-text">${status}</span></td>`;
+ return `<td class="v7-spec-box-status${extra?' v7-spec-box-status--extra':''}">${included?check:dash}<span class="v7-box-status-text">${status}</span></td>`;
 }
 
 function kitInclusions(){
- const commonCells=kits.map(()=>boxStatus(true)).join('');
- const shared=commonBox.map(item=>[value(item),commonCells]);
- const extras=[
-  [t('Gamepad · black or white','手柄 · 黑色或白色'),'controller'],
-  [t('Charging dock','充电仓'),'chargingDock'],
-  [t('Extra battery × 1','额外电池 × 1'),'extraBattery'],
- ];
- return [...shared,...extras.map(([label,field])=>[label,kits.map(kit=>{
-  const included=kit[field];
-  return boxStatus(included,included&&kit.id==='essentials'&&!kits.some(other=>other.id!==kit.id&&other[field]));
- }).join('')])];
+ return boxContents.map(({label,option})=>[value(label),kits.map(kit=>{
+  const included=!option || kit[option];
+  return boxStatus(included,option && included);
+ }).join('')]);
 }
 
 function comparisonBody(){
  const groups=[
-  ...specGroups.map(group=>({label:value(group.label),rows:group.keys.map(sharedSpec)})),
   {label:t('In the box','包装与配件'),rows:kitInclusions(),id:'versions'},
+  ...specGroups.map(group=>({label:value(group.label),rows:group.keys.map(sharedSpec)})),
   {label:t('Support','售后'),rows:[sharedSpec('warranty')]},
  ];
  let rowOffset=0;

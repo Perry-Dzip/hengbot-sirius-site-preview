@@ -1,4 +1,4 @@
-import "./hb-bc44a1a92-reserve-v7-commerce.js";
+import "./hb-bc44a1a92-reserve-v7-commerce.js?v=c836cf1665ad";
 import { bindDragX, clamp, createSpring, reducedMotion, rubberBand } from "./hb-b665df3ac-spring-motion.js";
 function mountGallery(gallery, controller) {
   const slides=[...gallery.querySelectorAll('[data-gallery-slide]')];

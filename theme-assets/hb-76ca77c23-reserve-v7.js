@@ -1,6 +1,6 @@
 import { bindSpringScroll, installSpringPress, reducedMotion } from "./hb-b665df3ac-spring-motion.js";
 installSpringPress();
-const commerceReady=import("./hb-bc44a1a92-reserve-v7-commerce.js?v=f47573418b7c");
+const commerceReady=import("./hb-bc44a1a92-reserve-v7-commerce.js?v=c836cf1665ad");
 commerceReady.then(()=>window.ReserveV7Commerce?.setLanguage(lang)).catch(error=>console.error('Commerce preview unavailable',error));
 
 const root=document.documentElement;
@@ -21,10 +21,20 @@ function setLanguage(value){
 }
 setLanguage(lang);
 const directory='/assets/reserve-v7/';
+function studioLighting(video){
+ const data=video.dataset;
+ if(!data.nightPoster)return false;
+ data.dayPoster??=video.getAttribute('poster');
+ const dark=root.dataset.appearance==='dark';
+ const frame=dark?data.nightPoster:data.dayPoster;
+ if(video.getAttribute('poster')!==frame)video.setAttribute('poster',frame);
+ return dark;
+}
 function prepareFilm(video,force=false){
+ const night=studioLighting(video);
  const mobileSource=mobile.matches&&video.dataset.filmMobileSrc;
- const source=mobileSource||video.dataset.filmSrc;
- const variant=mobileSource?'fixed-mobile':source?'fixed':mobile.matches?'mobile':'desktop';
+ const source=night?video.dataset.nightFilm:mobileSource||video.dataset.filmSrc;
+ const variant=night?'night':mobileSource?'fixed-mobile':source?'fixed':mobile.matches?'mobile':'desktop';
  const key=video.dataset.film;
  const poster=mobileSource?video.dataset.filmMobilePoster:video.dataset.filmDesktopPoster;
  if(poster&&video.getAttribute('poster')!==poster)video.setAttribute('poster',poster);
@@ -38,6 +48,7 @@ function prepareFilm(video,force=false){
 }
 const videos=new Map();
 function mountFilms(scope) {
+ scope.querySelectorAll('video[data-night-poster]:not([data-film])').forEach(studioLighting);
  for(const video of scope.querySelectorAll('video[data-film]')){
   if(videos.has(video))continue;
   const controller=new AbortController();
@@ -80,6 +91,16 @@ const cardFilmObserver=new IntersectionObserver(updateFilmVisibility,{threshold:
 mountFilms(document);
 function updateMedia(force=false){for(const video of videos.keys()){prepareFilm(video,force);playVisible(video)}}
 mobile.addEventListener('change',()=>updateMedia());reduced.addEventListener('change',()=>{updateMedia(true);scheduleScroll()});
+new MutationObserver(()=>{
+ document.querySelectorAll('video[data-night-poster]:not([data-film])').forEach(studioLighting);
+ for(const video of videos.keys()){
+  if(!video.dataset.nightFilm)continue;
+  const time=video.currentTime;
+  prepareFilm(video);
+  playVisible(video);
+  if(time>0&&video.hasAttribute('src'))video.currentTime=time;
+ }
+}).observe(root,{attributes:true,attributeFilter:['data-appearance']});
 new MutationObserver(()=>updateMedia(true)).observe(root,{attributes:true,attributeFilter:['data-reduce']});
 document.addEventListener('visibilitychange',()=>{
  for(const video of videos.keys())document.hidden?video.pause():playVisible(video);
