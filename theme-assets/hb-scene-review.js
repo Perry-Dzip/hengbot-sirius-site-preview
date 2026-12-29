@@ -8,20 +8,25 @@ const sceneReview = (() => {
   const pair = () => `<div class="scene-modes" role="group" aria-label="画面比例">
     <button data-display="desktop" aria-pressed="${mode==='desktop'}">${desktop}桌面</button>
     <button data-display="mobile" aria-pressed="${mode==='mobile'}">${phone}手机</button></div>`;
+  const escapeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   function photo(x, m) {
     const pos = m === 'mobile' ? x.objectPosition : '50% 50%';
-    return `<img src="./theme-assets/${x[m]}" alt="${m==='thumbnail'?'':x.alt}" style="object-position:${pos}">`;
+    return `<img src="./theme-assets/${x[m]}" alt="${m==='thumbnail'?'':escapeText(x.alt)}" style="object-position:${pos}">`;
   }
   function frame(x, j) {
-    return `<button class="scene-frame" data-open="${j}" data-format="${mode}" aria-label="放大 ${x.id} ${x.title}">
+    return `<button class="scene-frame" data-open="${j}" data-format="${mode}" aria-label="放大 ${x.id} ${escapeText(x.title)}">
       ${photo(x, mode)}<span>${expand}</span></button>`;
   }
-  const caption = x => `<span class="no">${x.id}</span>${x.title}`;
+  const caption = x => `<span class="no">${x.id}</span>${escapeText(x.title)}`;
   function toggleMode(root, refresh) {
     root.querySelector('.scene-modes').onclick = e => {
       const value = e.target.closest('[data-display]')?.dataset.display;
       if (!value || value === mode) return;
       mode = value;
+      // The retouch view keeps its toolbar while replacing just the two images.
+      for (const button of root.querySelectorAll('.scene-modes [data-display]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.display === mode));
+      }
       refresh();
       root.querySelector('[data-display="'+mode+'"]').focus({preventScroll:true});
     };
@@ -87,12 +92,14 @@ const sceneReview = (() => {
     },{once:true});
     dialog.showModal();
   }
-  function showGroup(view, group) {
+  function showGroup(view, group, revisionKey) {
     const key=group.key, i=current[key], x=group.items[i], choice=votes[key];
     const next=keys[keys.indexOf(key)+1];
     view.innerHTML = `<div class="scene-layout">
       <section class="scene-main" aria-label="场景预览">
-        <div class="row"><h1>${group.title}</h1>${pair()}</div>
+        <div class="row scene-top"><h1>${group.title}</h1>
+          ${revisionKey?`<a class="retouch-link" href="#${revisionKey}">精修对比 <span aria-hidden="true">→</span></a>`:''}
+          ${pair()}</div>
         ${frame(x,i)}
         <div class="scene-caption">
           <h2 aria-live="polite">${caption(x)}</h2>
@@ -122,5 +129,5 @@ const sceneReview = (() => {
     $('#next').onclick=()=>next?show(next):summary();
     $('#compareBtn').onclick=()=>compare(group);
   }
-  return {showGroup};
+  return {showGroup, pair, frame, photo, caption, toggleMode, connectFrames, escapeText};
 })();

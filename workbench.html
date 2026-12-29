@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Sirius · 官网选稿工作台</title>
 <link rel="icon" href="./theme-assets/hb-7947f2448-logo-black.png">
-<link rel="stylesheet" href="./theme-assets/hb-kit-scenes.css?v=2ad4cff49ee1">
+<link rel="stylesheet" href="./theme-assets/hb-kit-scenes.css?v=42f447b9b598">
 <link rel="stylesheet" href="./theme-assets/hb-exploded-view.css?v=4c88e140b6ea">
 <link rel="stylesheet" href="./theme-assets/hb-studio-review.css?v=84cc67ce0e22">
 <style>
@@ -61,6 +61,7 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 @media(max-width:720px){header,main{width:calc(100% - 32px)}header{height:64px}.brand{font-size:15px;gap:7px}.brand img{width:35px}.end small,nav>.sub{display:none}.end button{font-size:13px;padding:7px 10px}nav{margin-bottom:16px}#tabs{width:100%;justify-content:space-between;gap:0}#tabs button{font-size:14px;padding:12px 0}#tabs button i{margin-left:2px}.layout,.gallery,.approved{grid-template-columns:100%;gap:8px}.approved{gap:25px}.controls{font-size:12px}.option{grid-template-columns:94px 1fr 17px;min-height:83px}.option img.thumb{aspect-ratio:1.52}.option small{font-size:13px}h1,h2{font-size:18px}.row{margin-bottom:10px}.note{margin:0 0 10px;padding:0;border:0}.art.motion{aspect-ratio:1.62}.art strong{font-size:23px}.gallery article{margin-bottom:18px}dialog{padding:16px}.tools{gap:5px}.tools button{padding:6px}.gallery .art{margin-top:4px}.controls .end{gap:5px}}
 </style>
 <link rel="stylesheet" href="./theme-assets/hb-scene-review.css?v=f6577e3f8cf2">
+<link rel="stylesheet" href="./theme-assets/hb-scene-retouch.css?v=94f90c777763">
 </head>
 <body>
 <header><div class="brand"><img src="./theme-assets/hb-7947f2448-logo-black.png" alt="Hengbot">Sirius 选稿工作台</div><div class="end"><small id="saved" role="status"></small><button id="results" class="primary">选稿清单 <span id="count"></span></button></div></header>
@@ -76,7 +77,9 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <dialog id="scene-zoom" aria-label="查看大图"></dialog>
 <script src="./theme-assets/hb-exploded-view.js?v=956fffae046e"></script>
 <script src="./theme-assets/hb-scene-choices.js?v=494795138f13"></script>
-<script src="./theme-assets/hb-scene-review.js?v=42eac756e54d"></script>
+<script src="./theme-assets/hb-scene-review.js?v=0ef01567788e"></script>
+<script src="./theme-assets/hb-scene-retouch-data.js?v=49ffb09cba0c"></script>
+<script src="./theme-assets/hb-scene-retouch.js?v=0da05862847c"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -112,7 +115,9 @@ for(const g of info){
   votes[g.key]={index:Number.isInteger(v.index)&&(v.index===-1||g.items[v.index])?v.index:(g.released??-1),note:typeof v.note==='string'?v.note:''};
 }
 const current=Object.fromEntries(info.map(g=>[g.key,votes[g.key].index>=0?votes[g.key].index:(g.preview??g.released??0)]));
-const fromUrl=()=>[...keys,'heroes','display','approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
+const retouch=typeof createRetouchReview==='function'&&typeof sceneRetouchData!=='undefined'&&sceneRetouchData
+  ?createRetouchReview(sceneRetouchData,photoGroups,storeKey):null;
+const fromUrl=()=>[...keys,...(retouch?.keys||[]),'heroes','display','approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
 let active=fromUrl();
 // Direct links may be open in separate tabs. Merge untouched groups before saving.
 function refreshVotes(keep){
@@ -133,8 +138,9 @@ function save(){
 }
 function tabs(){
   const count=keys.filter(k=>votes[k].index>=0).length+detailIds.filter(k=>lineVotes[k].index>=0).length;
-  $('#count').textContent=count+' / '+(keys.length+detailIds.length);
-  $('#tabs').innerHTML=[...info.slice(0,4),{key:'heroes',title:'<span class=hb-hero-prefix>首页 </span>Hero'},{key:'display',title:'大屏预览'},...info.slice(4),{key:'approved',title:'已定稿'}].map(({key,title})=>
+  $('#count').textContent=(count+(retouch?.count()||0))+' / '+(keys.length+detailIds.length+(retouch?.keys.length||0));
+  $('#tabs').classList.toggle('has-retouch',!!retouch);
+  $('#tabs').innerHTML=[...info.slice(0,4),{key:'heroes',title:'<span class=hb-hero-prefix>首页 </span>Hero'},{key:'display',title:'大屏预览'},...info.slice(4),...(retouch?[retouch.tab(active)]:[]),{key:'approved',title:'已定稿'}].map(({key,title})=>
     `<button data-tab="${key}" aria-pressed="${key===active}">${title}${votes[key]?.index>=0?'<i>✓</i>':''}</button>`).join('');
 }
 function show(key){
@@ -604,7 +610,8 @@ function render(){
   if(active==='display'){renderDisplay(view);return}
   if(active==='heroes'){renderHeroes(view);return}
   const scene=photoGroups.find(g=>g.key===active);
-  if(scene){sceneReview.showGroup(view,scene);return}
+  if(scene){sceneReview.showGroup(view,scene,retouch?.forScene(active));return}
+  if(retouch?.keys.includes(active)){retouch.show(view,active);return}
   if(active==='exploded'){renderExploded(view);return}
   if(active==='approved'){
     view.innerHTML=`<div class="row"><h1>已定稿<span>预购页三组动效 · 首页图 2 至 7</span></h1><a href="${pages}index.html#home-stack-title" target="_blank" rel="noopener">首页 ↗</a></div>
@@ -657,7 +664,7 @@ function summary(){
   $('#output').value='Sirius 官网选稿\n\n'+info.map(g=>{
     const {index,note}=votes[g.key];
     return g.title+' · '+(index<0?'待定':choiceLabel(g.items[index],index))+(note.trim()?'\n'+note.trim():'');
-  }).join('\n\n')+'\n\n'+lineSummary();
+  }).join('\n\n')+'\n\n'+lineSummary()+(retouch?'\n\n'+retouch.summary():'');
   $('#copy').textContent='复制选稿结果';$('#summary').showModal();
 }
 $('#results').onclick=summary;
