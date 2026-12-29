@@ -62,6 +62,7 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 </style>
 <link rel="stylesheet" href="./theme-assets/hb-scene-review.css?v=f6577e3f8cf2">
 <link rel="stylesheet" href="./theme-assets/hb-scene-retouch.css?v=94f90c777763">
+<link rel="stylesheet" href="./theme-assets/hb-scene-final.css?v=8495de027a62">
 </head>
 <body>
 <header><div class="brand"><img src="./theme-assets/hb-7947f2448-logo-black.png" alt="Hengbot">Sirius 选稿工作台</div><div class="end"><small id="saved" role="status"></small><button id="results" class="primary">选稿清单 <span id="count"></span></button></div></header>
@@ -80,6 +81,8 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <script src="./theme-assets/hb-scene-review.js?v=0ef01567788e"></script>
 <script src="./theme-assets/hb-scene-retouch-data.js?v=49ffb09cba0c"></script>
 <script src="./theme-assets/hb-scene-retouch.js?v=0da05862847c"></script>
+<script src="./theme-assets/hb-scene-final-data.js?v=b22917d80437"></script>
+<script src="./theme-assets/hb-scene-final.js?v=51811e41cb45"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -117,7 +120,9 @@ for(const g of info){
 const current=Object.fromEntries(info.map(g=>[g.key,votes[g.key].index>=0?votes[g.key].index:(g.preview??g.released??0)]));
 const retouch=typeof createRetouchReview==='function'&&typeof sceneRetouchData!=='undefined'&&sceneRetouchData
   ?createRetouchReview(sceneRetouchData,photoGroups,storeKey):null;
-const fromUrl=()=>[...keys,...(retouch?.keys||[]),'heroes','display','approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
+const finalReview=typeof window.makeSceneFinal==='function'&&typeof sceneFinalData!=='undefined'&&retouch
+  ?window.makeSceneFinal({groups:sceneFinalData.groups,old:[...photoGroups,...sceneRetouchData.groups].flatMap(g=>g.items),base:'./theme-assets/',show,refresh:tabs,logo:'./theme-assets/hb-7947f2448-logo-black.png'}):null;
+const fromUrl=()=>[...keys,...(finalReview?.keys||[]),...(retouch?.keys||[]),'heroes','display','approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
 let active=fromUrl();
 // Direct links may be open in separate tabs. Merge untouched groups before saving.
 function refreshVotes(keep){
@@ -138,9 +143,10 @@ function save(){
 }
 function tabs(){
   const count=keys.filter(k=>votes[k].index>=0).length+detailIds.filter(k=>lineVotes[k].index>=0).length;
-  $('#count').textContent=(count+(retouch?.count()||0))+' / '+(keys.length+detailIds.length+(retouch?.keys.length||0));
+  $('#count').textContent=(count+(retouch?.count()||0)+(finalReview?.count()||0))+' / '+(keys.length+detailIds.length+(retouch?.keys.length||0)+(finalReview?3:0));
   $('#tabs').classList.toggle('has-retouch',!!retouch);
-  $('#tabs').innerHTML=[...info.slice(0,4),{key:'heroes',title:'<span class=hb-hero-prefix>首页 </span>Hero'},{key:'display',title:'大屏预览'},...info.slice(4),...(retouch?[retouch.tab(active)]:[]),{key:'approved',title:'已定稿'}].map(({key,title})=>
+  $('#tabs').classList.toggle('hbf-enabled',!!finalReview);
+  $('#tabs').innerHTML=[...info.slice(0,4),{key:'heroes',title:'<span class=hb-hero-prefix>首页 </span>Hero'},{key:'display',title:'大屏预览'},...info.slice(4),...(retouch?[retouch.tab(active)]:[]),...(finalReview?[finalReview.tab(active)]:[]),{key:'approved',title:'已定稿'}].map(({key,title})=>
     `<button data-tab="${key}" aria-pressed="${key===active}">${title}${votes[key]?.index>=0?'<i>✓</i>':''}</button>`).join('');
 }
 function show(key){
@@ -607,6 +613,8 @@ function render(){
   view.querySelector('.hb-display-box')?.dispatchEvent(new Event('close'));
   view.querySelector('.hb-hero-pair')?.dispatchEvent(new Event('close'));
   view.querySelectorAll('.hb-hero-pair video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});
+  if(finalReview?.keys.includes(active)){finalReview.show(view,active);return}
+  finalReview?.dispose();
   if(active==='display'){renderDisplay(view);return}
   if(active==='heroes'){renderHeroes(view);return}
   const scene=photoGroups.find(g=>g.key===active);
@@ -664,7 +672,7 @@ function summary(){
   $('#output').value='Sirius 官网选稿\n\n'+info.map(g=>{
     const {index,note}=votes[g.key];
     return g.title+' · '+(index<0?'待定':choiceLabel(g.items[index],index))+(note.trim()?'\n'+note.trim():'');
-  }).join('\n\n')+'\n\n'+lineSummary()+(retouch?'\n\n'+retouch.summary():'');
+  }).join('\n\n')+'\n\n'+lineSummary()+(retouch?'\n\n'+retouch.summary():'')+(finalReview?'\n\n'+finalReview.summary():'');
   $('#copy').textContent='复制选稿结果';$('#summary').showModal();
 }
 $('#results').onclick=summary;
