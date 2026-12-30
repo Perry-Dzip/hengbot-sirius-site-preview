@@ -31,20 +31,31 @@ const desk=(()=>{
  const menu=$('#wb-nav'),side=$('#wb-side'),main=$('#wb-work'),toggle=$('#wb-toggle'),mask=$('#wb-mask'),small=matchMedia('(max-width: 959px)');
  let lastKey='',lastFlag=null;
  document.querySelector('.wb-skip').onclick=e=>{e.preventDefault();$('#view').focus({preventScroll:true})};
- const chosen=()=>votes.exploded.index===0;
- const draftMark=()=>chosen()?'本机已确认':'待确认';
  const navLink=(key,label,ico='',end='')=>`<a href="#${key}" data-wb-go="${key}"${key===active?' aria-current="page"':''}>${ico?icon(ico):''}<span>${label}</span>${end}</a>`;
- const navItem=r=>{
-   const isCurrent=r.keys.includes(active);
-   const idx=r.keys.length===1?0:Math.max(0,sceneRows.find(v=>v.keys.includes(active))?.keys.indexOf(active)||0);
-   const key=isCurrent?active:r.keys[idx];
-   return navLink(key,r.title,'',`<time datetime="2026-${r.when.replace('/','-').replace(' ','T')}:00+08:00">${r.when}</time>`);
+ const tagFor=(key,review)=>review.find(x=>x.key===key)?.done===false?'待选':key.startsWith('blog-')?'本机已选':
+   ['heroes','display'].includes(key)?'预览':key==='companions'?'06 · 已采用':key==='kit-art'?'04 · 已采用':
+   ['bionic','autonomy'].includes(key)?'03 · 已采用':['exploded','design-copy'].includes(key)?'已采用':'归档';
+ const entries=(track,review)=>{
+   const item=(key,label,ico='file',suffix=tagFor(key,review),keys=[key])=>({key,label,ico,suffix,keys});
+   const page=key=>{const r=review.find(x=>x.key===key);return item(key,(r.short||'')+r.label,r.art)};
+   switch(track.key){
+     case 'seo':return track.routes.map(page);
+     case 'images':return [page('companions'),item('shortlist','终选图集','photo','20 张'),item('kit-art','套装图','box'),
+       ...sceneRows.map(row=>item(row.keys[0],row.title,row===sceneRows[1]?'file':'stack',row.when,row.keys)),
+       item('history-board','上版图集','folder')];
+     case 'frontend':return [page('exploded'),item('design-copy','部件文案'),item('heroes','首页 Hero','film'),item('display','大屏预览','screen')];
+     case 'motion':return [item('autonomy','玩球动效','film'),item('bionic','仿生特写','film')];
+   }
  };
- const group=(key,label,rows,other,preserve)=>{
-   const hasKey=rows.some(row=>row.keys.includes(active))||(key==='scene'&&['shortlist','history-board'].includes(active));
-   const open=hasKey||(preserve??(key==='scene'));
-   return `<details class="wb-tree" data-tree="${key}"${open?' open':''}><summary>${icon('folder')}${label}${icon('down',15)}</summary>
-     <div>${rows.map(navItem).join('')}${other}</div></details>`;
+ const remaining=(track,review)=>review.filter(x=>!x.done&&trackFor(x.key)===track).length;
+ const trackNav=(track,review)=>{
+   const n=remaining(track,review),isActive=trackFor(active)===track;
+   const link=navLink(track.key,track.title,track.icon,n?`<b>${n}</b>`:icon('arrow',14));
+   const children=isActive?entries(track,review).map(entry=>{
+     const id=entry.keys.includes(active)?active:entry.key;
+     return navLink(id,entry.label,'',entry.suffix==='待选'?'<small>待选</small>':'');
+   }).join(''):'';
+   return `<div class="wb-channel${isActive?' is-current':''}">${link}${isActive?'<div>'+children+'</div>':''}</div>`;
  };
  const setDrawer=opened=>{
    const on=opened&&small.matches;
@@ -80,28 +91,21 @@ const desk=(()=>{
  });
  setDrawer(false);
  function update(){
-   const review=reviewList(),pending=review.filter(x=>!x.done),done=review.filter(x=>x.done),ok=pending.length===0,flag=review.map(q=>+q.done).join(''),entry=review.find(x=>x.key===active),row=getGroup(active),scene=sceneRows.includes(row),sub=scene?plural[row.keys.indexOf(active)]:'';
-   const parent=scene?'首页场景':row?'预购页':['shortlist','history-board'].includes(active)?'首页场景':['heroes','display'].includes(active)?'展示预览':entry?(entry.done?'已归档':'待确认'):'';
+   const review=reviewList(),pending=review.filter(x=>!x.done),ok=pending.length===0,flag=review.map(q=>+q.done).join(''),entry=review.find(x=>x.key===active),row=getGroup(active),scene=sceneRows.includes(row),sub=scene?plural[row.keys.indexOf(active)]:'';
+   const owner=trackFor(active),parent=owner?.title;
    const title=entry?.label||row?.title||extras[active], trail=[parent,title,sub].filter(Boolean);
    document.title=trail.slice(-2).join(' · ')+' · Sirius 选稿工作台';
    document.body.dataset.review=active;
-   $('#wb-trail').innerHTML=trail.map(t=>`<span>${t}</span>`).join('<i>/</i>');
+   $('#wb-trail').innerHTML=trail.map((t,i)=>i===0&&owner&&owner.key!==active?`<a href="#${owner.key}">${t}</a>`:`<span>${t}</span>`).join('<i>/</i>');
    $('#count').textContent=ok?'已全部确认':'待确认 '+pending.length;
    $('#wb-remaining').href=pending.length!==1?'#overview':'#'+pending[0].key;
    $('#wb-remaining').classList.toggle('is-done',ok);
    if(lastKey!==active||lastFlag!==flag){
-     const open=Object.fromEntries([...menu.querySelectorAll('details')].map(x=>[x.dataset.tree,x.open]));
      const position=side.scrollTop;
-     const initiative=x=>navLink(x.key,(x.short||'')+x.label,x.done?'done':x.art,x.done?icon('check',14):'');
      menu.innerHTML=navLink('overview','选稿概览','grid')+navLink('approved','已定稿','done')+
-      (ok?'':'<h2>待确认 <small>'+pending.length+'</small></h2>'+pending.map(initiative).join(''))+
-      '<h2>已归档</h2>'+ done.map(initiative).join('')+
-      group('scene','首页场景',sceneRows,'',open.scene)+
-      group('detail','预购页',partRows,'',open.detail)+
-      '<h2>展示预览</h2>'+navLink('shortlist','终选图集','photo','<small>20 张</small>')+
-      navLink('heroes','首页 Hero','film')+navLink('display','大屏预览','screen');
+       '<h2>按负责会话</h2>'+tracks.map(t=>trackNav(t,review)).join('');
      side.scrollTop=position;
-     lastKey=active;lastFlag=flag;if(active==='overview'&&$('#view .wb-dash'))dashboard($('#view'));
+     lastKey=active;lastFlag=flag;if((active==='overview'||active===owner?.key)&&$('#view .wb-dash'))dashboard($('#view'));
    }
    const aux=$('#wb-context');
    aux.hidden=!row&&active!=='history-board';
@@ -133,25 +137,41 @@ const desk=(()=>{
  };
  const ext=(path,title)=>`<a class="wb-out" href="${pages}${path}" target="_blank" rel="noopener">${title}${icon('out',15)}</a>`;
  function dashboard(v){
-   const todo=reviewList().filter(r=>!r.done),ok=todo.length===0,others=todo.filter(r=>r.key!=='exploded');
+   const review=reviewList(),current=tracks.find(t=>t.key===active);
+   if(current){
+     const rows=entries(current,review);
+     v.innerHTML=`<section class="wb-dash">
+      <div class="wb-intro"><h1>${current.title}</h1><p>负责会话 · ${current.owner}</p></div>
+      <div class="wb-index">${rows.map(r=>`<div class="wb-index-row">
+       <a href="#${r.key}">${icon(r.ico,19)}<strong>${r.label}</strong><small>${r.suffix}</small>${icon('arrow',16)}</a>
+       ${r.keys.length>1?sceneTabs(r.keys):''}</div>`).join('')}</div>
+      ${current.key==='images'?`<div class="wb-sec"><h2>首页图文定稿</h2>${ext('index.html#home-scene-1','查看首页')}</div>
+       <div class="wb-stories">${captions.scenes.map(approvedScene).join('')}</div>`:''}
+      ${current.key==='motion'?`<div class="wb-sec"><h2>功能卡动效</h2>${ext('pre-order.html#reserve-features','查看预购页')}</div>
+       <div class="wb-clips">${[['ai',5,'俯身问候'],['autonomy',2,'绕到侧面'],['bionic',2,'从脚爪往上看']].map(([key,take,label])=>`<button data-clip="${key}" data-take="${take}" aria-label="播放或暂停${label}"><img src="${film(key,take)}" alt="">${icon('film',16)} ${label}</button>`).join('')}</div>`:''}
+      <p class="wb-foot">右上角的选稿清单默认只包含这个会话的内容。时间为北京时间。</p></section>`;
+     for(const btn of v.querySelectorAll('[data-clip]'))playback(btn,btn.dataset.clip,Number(btn.dataset.take));
+     return;
+   }
+   const todo=review.filter(r=>!r.done);
    v.innerHTML=`<section class="wb-dash">
-     <div class="wb-intro"><h1>${ok?'本轮选稿已确认':'还有 '+todo.length+' 项待确认'}</h1>
-       <p>${ok?'打开选稿清单可复制或下载本机记录。':'首页三张场景图、套装图和中英文案已确定。'}</p></div>
-     ${chosen()?'':`<a href="#exploded" class="wb-motion">
-       <img src="./theme-assets/hb-engineering-1223-head.webp" alt="Sirius 头部结构" width="150" height="100">
-       <div><span>预购页 · ${draftMark()}</span><h2>部件拆解动效</h2><p>机身、腿部、头部和电源的聚焦镜头与分解节奏</p></div>
-       <b>${ok?'回看动效':'查看动效'} ${icon('arrow')}</b>
-     </a>`}
-     ${others.length?`<div class="wb-more">${others.map(o=>`<a href="#${o.key}">${icon(o.art)}<span>${o.channel?`<small>${o.channel}</small>`:""}${o.label}</span>${icon('arrow')}</a>`).join('')}</div>`:''}
-     <div class="wb-sec"><h2>首页场景</h2>${ext('index.html?v=1230depth#home-scene-1','在首页查看')}</div>
-     <div class="wb-stories">${captions.scenes.map(approvedScene).join('')}</div>
-     <div class="wb-sec"><h2>预购页定稿</h2>${ext('pre-order.html?v=1230depth#design-title','在预购页查看')}</div>
-     <div class="wb-decisions">${partRows.map(row=>{
-         let id=row.keys[0],detail=id==='design-copy'?'机身 05　腿部 02　头部 02　电源 05':info.find(z=>z.key===id).items[previewChoices[id]][0];
-         return `<a href="#${id}">${icon('check',16)}<b>${row.title}</b><span>${id==='design-copy'?'':row.suffix+'　'}${detail}</span><time>${row.when}</time>${icon('arrow',16)}</a>`;
+     <div class="wb-intro"><h1>选稿概览</h1><p>按任务进入对应会话的选稿区。复制清单时，负责会话会一起带上。</p></div>
+     <div class="wb-hubs">${tracks.map(t=>{
+       const n=remaining(t,review);
+       return `<a href="#${t.key}"><div>${icon(t.icon,21)}<h2>${t.title}</h2>${n?`<small>${n} 项待选</small>`:''}${icon('arrow',17)}</div>
+         <p>${t.description}</p><span>${t.owner}</span></a>`
      }).join('')}</div>
-     <p class="wb-foot">时间为北京时间。归档按各轮首次发布或定稿时间倒序排列，历史稿可以随时回看。</p>
+     ${todo.length?`<div class="wb-sec"><h2>待确认</h2></div>
+       <div class="wb-more">${todo.map(o=>`<a href="#${o.key}">${icon(o.art)}<span><small>${trackFor(o.key).title} · ${o.channel}</small>${o.label}</span>${icon('arrow')}</a>`).join('')}</div>`:''}
+     <div class="wb-sec"><h2>最近定稿</h2><a class="wb-out" href="#approved">全部定稿 ${icon('arrow',15)}</a></div>
+     ${approvedBanner()}
+     <div class="wb-stories">${captions.scenes.map(approvedScene).join('')}</div>
    </section>`;
  }
- return {update,dashboard,setDrawer,acceptedText,icon};
+ function approvedBanner(){
+   return `<a href="#companions" class="wb-rex"><div><small>新物种探索　/　06 史前访客</small>
+     <strong lang="en">Beyond Sirius.</strong><span>回看图文 ${icon('arrow',15)}</span></div>
+     <img src="./theme-assets/hb-research-species-tyrannosaurus-hero.webp" alt="机械霸王龙手稿"></a>`;
+ }
+ return {update,dashboard,setDrawer,acceptedText,icon,approvedBanner};
 })();

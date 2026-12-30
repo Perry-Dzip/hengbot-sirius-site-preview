@@ -84,3 +84,11 @@ body[data-page=home] .home-closing-sequence:not(.is-scrubbed) .has-concepts {pad
   .hb-beyond .beyond-copy h2 {font-size:clamp(32px,9cqi,46px)}
   .hb-beyond .beyond-copy p {max-width:36ch;text-wrap:balance}
 }
+/* 06 · Shared by the approved homepage, the gallery and its thumbnails. */
+[data-look=fossil]{--hue:201 111 79}
+[data-look=fossil] .beyond-detail {transform:none;opacity:.2;top:0;left:38%;height:100%;width:66%;mask-image:radial-gradient(ellipse 46% 49%,black,transparent)}
+[data-look=fossil] .beyond-main {width:54%;left:44%;top:4%}
+@container concepts (max-width:640px) {
+ [data-look=fossil] .beyond-main{width:96%;left:2%}
+ [data-look=fossil] .beyond-detail{width:100%;left:0}
+}

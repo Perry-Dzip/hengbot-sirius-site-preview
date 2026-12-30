@@ -81,13 +81,13 @@ function makeSceneFinal(config){
    group:row.title,first:chosen(row,mode)?.id||'',alternates:ids.filter(id=>id[0]===row.code&&liked(id,mode)&&!checked(id,mode)),
    notes:ids.filter(id=>id[0]===row.code&&text(id,mode).trim()).map(id=>({id,text:text(id,mode)}))
   }));
-  return {round:'Sirius / '+date,view:depth?(mode?'景深版图集':'景深对比'):(mode?'上版图集':'终选对比'),list};
+  return {owner:'运营-图片处理',round:'Sirius / '+date,view:depth?(mode?'景深版图集':'景深对比'):(mode?'上版图集':'终选对比'),list};
  };
  const printed=id=>id.endsWith('-R3')?id.slice(0,-3)+'（调整前）':id;
  const label=id=>printed(id)+' '+(all[id]?.title||'');
  function summary(mode=false){
   const b=ballot(mode);
-  return b.round+' · '+b.view+'\n\n'+b.list.map(q=>[q.group+' · '+(q.first?label(q.first):'已归档'),q.alternates.length?'备选  '+q.alternates.map(label).join('、'):'',...q.notes.map(t=>'['+t.id+'] '+t.text.trim())].filter(Boolean).join('\n')).join('\n\n');
+  return '负责会话 · '+b.owner+'\n'+b.round+' · '+b.view+'\n\n'+b.list.map(q=>[q.group+' · '+(q.first?label(q.first):'已归档'),q.alternates.length?'备选  '+q.alternates.map(label).join('、'):'',...q.notes.map(t=>'['+t.id+'] '+t.text.trim())].filter(Boolean).join('\n')).join('\n\n');
  }
  function file(name,payload,mime='text/plain;charset=utf-8'){
   const a=document.createElement('a'),url=URL.createObjectURL(new Blob([payload],{type:mime}));
@@ -237,7 +237,7 @@ function makeSceneFinal(config){
   let d=modal('hbf-report','本轮清单');
   d.innerHTML=`<div class="hbf-dialoghead"><h2>${isBoard?'场景终选':'横向对比'} · ${depth?'本轮清单':'历史清单'}</h2>${btn('dismiss',close,'hbf-cross','aria-label="关闭清单"')}</div>
     <textarea readonly aria-label="本轮选图和备注"></textarea>
-    <p>清单含首选、备选和所有备注。下载后可交给图片处理会话。</p>
+    <p>清单含首选、备选和所有备注。负责会话为「运营-图片处理」。</p>
     <div class="hbf-tools">${btn('copy','复制清单')}${btn('json','下载 JSON')}${btn('txt',down+'下载清单','hbf-dark')}</div>`;
   d.querySelector('textarea').value=summary(isBoard);d.showModal()
  }
@@ -393,7 +393,7 @@ function makeSceneFinal(config){
     update(value?groupFor(id).title+' · 本机首选 '+printed(id):(depth?'已恢复首页稿 '+adopted[id[0]]:'已取消首选 '+id));break;
    case 'report':report();break;
    case 'txt':case 'json':
-    file('Sirius-'+(isBoard?'场景终选':'修订对比')+'-'+date+'.'+d.r3,d.r3==='json'?JSON.stringify(ballot(),null,2):summary(isBoard),d.r3==='json'?'application/json':'text/plain;charset=utf-8');break;
+    file('Sirius-运营-图片处理-'+(isBoard?'场景终选':'修订对比')+'-'+date+'.'+d.r3,d.r3==='json'?JSON.stringify(ballot(),null,2):summary(isBoard),d.r3==='json'?'application/json':'text/plain;charset=utf-8');break;
    case 'copy':
     try{await navigator.clipboard.writeText(summary(isBoard));b.textContent='已复制'}
     catch{const a=dlg.querySelector('textarea');a.select();b.textContent=document.execCommand('copy')?'已复制':'请手动复制'}break;

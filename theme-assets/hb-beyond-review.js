@@ -1,5 +1,5 @@
 // Concepts remain proposals until explicitly chosen. Previewing a scene is read-only.
-function createCompanionReview(storeKey, pages, refresh) {
+function createCompanionReview(storeKey, pages, refresh, onExport) {
   const options = [
   {
     "title": "狐狸与甲虫",
@@ -108,6 +108,9 @@ function createCompanionReview(storeKey, pages, refresh) {
     ]
   }
 ];
+  const approved = options.findIndex(item => item.mode === 'fossil');
+  const original = options[approved];
+  options[approved] = {...original, en:["Beyond Sirius.","We’re exploring new robot companions, from beetles to a T. rex.","See the sketches"], zh:["Sirius 之后。","从甲虫到霸王龙，我们正在探索更多形态的机器伙伴。","看看设计手稿"]};
   const key = 'companions', storage = storeKey + '.companions.20261230';
   const code = i => String(i + 1).padStart(2, '0');
   const src = name => './theme-assets/hb-' + (name === 'sketch' ? 'sketch-species-dark-1223' : 'research-species-' + name) + '.webp';
@@ -120,7 +123,7 @@ function createCompanionReview(storeKey, pages, refresh) {
     };
   }
   let vote = read() || {index:-1, note:''}, dirty = false;
-  let current = Math.max(vote.index,0), lang = 'en', device = matchMedia('(max-width:640px)').matches ? 'mobile' : 'desktop';
+  let current = approved, lang = 'en', device = matchMedia('(max-width:640px)').matches ? 'mobile' : 'desktop';
   function save(change) {
     vote = {...(!dirty && read() || vote), ...change};
     try {localStorage.setItem(storage, JSON.stringify(vote)); dirty=false} catch {dirty=true}
@@ -135,9 +138,10 @@ function createCompanionReview(storeKey, pages, refresh) {
     refresh();updateStatus();
   });
   function summary() {
-    const choice = options[vote.index];
-    return ['首页新物种 · ' + (choice ? code(vote.index)+' '+choice.title : '待选'),
-      ...(choice ? [...choice.en,...choice.zh] : []),vote.note.trim()].filter(Boolean).join('\n');
+    const selected = options[vote.index];
+    const live = options[approved];
+    return ['首页新物种 · 已定稿 '+code(approved)+' '+live.title, ...live.en, ...live.zh,
+      ...(selected && vote.index!==approved ? ['本机改选 · '+code(vote.index)+' '+selected.title,...selected.en,...selected.zh] : []),vote.note.trim()].filter(Boolean).join('\n');
   }
   function art(item) {
     return '<div class="beyond-art" aria-hidden="true">'+item.art.map((img,j)=>
@@ -153,12 +157,15 @@ function createCompanionReview(storeKey, pages, refresh) {
   function updateStatus() {
     const root=document.querySelector('.hb-concepts');
     if(!root)return;
-    root.querySelector('[data-b-status]').textContent=vote.index<0?'待选':'已选 '+code(vote.index)+' '+options[vote.index].title;
-    root.querySelector('[data-b-vote]').textContent=vote.index===current?'取消选定':'选定 '+code(current);
+    const changed=vote.index>=0&&vote.index!==approved;
+    root.querySelector('[data-b-status]').textContent='首页已采用 06'+(changed?' · 本机改选 '+code(vote.index):'');
+    const voteBtn=root.querySelector('[data-b-vote]');
+    voteBtn.disabled=current===approved&&!changed;
+    voteBtn.textContent=current===approved?(changed?'恢复定稿':'已定稿'):vote.index===current?'取消改选':'本机改选 '+code(current);
     root.querySelectorAll('[data-b-show]').forEach(b=>{
       const n=Number(b.dataset.bShow);
       b.setAttribute('aria-pressed',String(n===current));
-      b.querySelector('i').hidden=n!==vote.index;
+      b.querySelector('i').hidden=n!==(changed?vote.index:approved);
     });
   }
   function paint(root) {
@@ -167,8 +174,11 @@ function createCompanionReview(storeKey, pages, refresh) {
     root.querySelectorAll('[data-b-device]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bDevice===device)));
     root.querySelectorAll('[data-b-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bLang===lang)));
     root.querySelectorAll('.bc-live').forEach(el=>el.innerHTML=picture(item));
-    root.querySelectorAll('[data-b-name]').forEach(el=>el.textContent=code(current)+' · '+item.title+(current?'':' · 首页暂用'));
+    root.querySelectorAll('[data-b-name]').forEach(el=>el.textContent=code(current)+' · '+item.title+(current===approved?' · 首页已采用':''));
     root.querySelector('.bc-lines').innerHTML=['en','zh'].map(k=>'<div lang="'+(k==='en'?'en':'zh-CN')+'"><strong>'+item[k][0]+'</strong><p>'+item[k][1]+'</p><small>'+item[k][2]+' ↗</small></div>').join('');
+    const draft=root.querySelector('.bc-original');
+    draft.hidden=current!==approved;
+    draft.open=false;
     updateStatus();
   }
   const controls='<div class="bc-controls"><div role="group" aria-label="画面比例"><button data-b-device="desktop">桌面</button><button data-b-device="mobile">手机</button></div><div role="group" aria-label="图上语言"><button data-b-lang="en">EN</button><button data-b-lang="zh">中文</button></div></div>';
@@ -183,7 +193,7 @@ function createCompanionReview(storeKey, pages, refresh) {
       '<div class="row bc-row bc-tools"><div class="bc-label" data-b-name></div>'+controls+'<button data-b-open>放大预览</button></div>'+
       '<div class="bc-film"><div class="bc-live"></div></div>'+
       '<div class="row bc-row bc-actions">'+steps+'<a target="_blank" rel="noopener" href="'+pages+'index.html#co-create">查看首页过渡 ↗</a><button class="primary" data-b-vote></button></div>'+
-      '<div class="bc-lines"></div><label class="bc-note" for="companion-note">修改备注</label><textarea id="companion-note" rows="2" placeholder="记录想调整的画面、标题或说明"></textarea>'+
+      '<div class="bc-lines"></div><details class="bc-original"><summary>查看 06 原文案</summary><p lang="en">'+original.en.join(" ") +'</p><p>'+original.zh.join(" ")+'</p></details><label class="bc-note" for="companion-note">修改备注</label><textarea id="companion-note" rows="2" placeholder="记录想调整的画面、标题或说明"></textarea>'+
       '<dialog class="bc-dialog" aria-label="新物种大图预览"><div class="row bc-row"><strong data-b-name></strong>'+controls+'<button data-close>关闭</button></div><div class="bc-film"><div class="bc-live"></div></div>'+steps+'</dialog></section>';
     const root=view.firstElementChild, note=root.querySelector('textarea'),modal=root.querySelector('dialog');
     observer=new ResizeObserver(entries=>{
@@ -203,13 +213,8 @@ function createCompanionReview(storeKey, pages, refresh) {
       const btn=e.target.closest('button');if(!btn)return;
       const d=btn.dataset;
       if('bOpen' in d){modal.showModal();return}
-      if('bExport' in d){
-        document.querySelector('#summary h2').textContent='新物种探索';
-        document.querySelector('#output').value=summary();
-        document.querySelector('#copy').textContent='复制选稿结果';
-        document.querySelector('#summary').showModal();return;
-      }
-      if('bVote' in d){save({index:vote.index===current?-1:current});return}
+      if('bExport' in d){onExport();return}
+      if('bVote' in d){save({index:vote.index===current?approved:current});return}
       if('bStep' in d){next(+d.bStep);return}
       if('bShow' in d)current=+d.bShow;
       else if(d.bLang)lang=d.bLang;

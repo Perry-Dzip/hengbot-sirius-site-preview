@@ -65,9 +65,9 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <link rel="stylesheet" href="./theme-assets/hb-scene-final.css?v=8495de027a62">
 <link rel="stylesheet" href="./theme-assets/hb-scene-copy.css?v=e8ba0d2542ed">
 <link rel="stylesheet" href="./theme-assets/hb-blog-review.css?v=4ba0fd785011">
-<link rel="stylesheet" href="./theme-assets/hb-beyond.css?v=1b84bc20f003">
-<link rel="stylesheet" href="./theme-assets/hb-beyond-review.css?v=33be2984f3a4">
-<link rel="stylesheet" href="./theme-assets/hb-workbench-archive.css?v=314c7da9f03c">
+<link rel="stylesheet" href="./theme-assets/hb-beyond.css?v=d01359920edc">
+<link rel="stylesheet" href="./theme-assets/hb-beyond-review.css?v=a3cc78948868">
+<link rel="stylesheet" href="./theme-assets/hb-workbench-archive.css?v=a8b95341524f">
 </head>
 <body class="wb">
 <a class="wb-skip" href="#view">跳到当前内容</a>
@@ -102,7 +102,8 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 </div>
 <dialog id="compare"><div class="row"><h2 id="compareTitle">三稿同看</h2><button data-close>关闭</button></div><div class="gallery"></div></dialog>
 <dialog id="summary"><div class="row"><h2>选稿清单</h2><button data-close>关闭</button></div>
-<p class="sub">预览页采用的版本与本机改选分开记录。复制或下载后，可发回对话。</p>
+<p class="sub">清单已注明负责会话。复制后可直接发回对话。</p>
+<label class="wb-scope">导出范围<select id="wb-scope"></select></label>
 <label class="wb-include"><input type="checkbox" id="include-record"> 包含往期选择与备注</label>
 <textarea id="output" readonly aria-label="选稿结果"></textarea>
 <div class="row"><button id="download">下载清单</button><button id="copy" class="primary">复制选稿结果</button></div></dialog>
@@ -114,9 +115,9 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <script src="./theme-assets/hb-scene-retouch.js?v=de4a9b61528a"></script>
 <script src="./theme-assets/hb-scene-final-data.js?v=b22917d80437"></script>
 <script src="./theme-assets/hb-scene-depth-data.js?v=0aab614eba5b"></script>
-<script src="./theme-assets/hb-scene-final.js?v=2280de8a5ff6"></script>
+<script src="./theme-assets/hb-scene-final.js?v=b26be09b25ce"></script>
 <script src="./theme-assets/hb-scene-copy.js?v=85183fc3943f"></script>
-<script src="./theme-assets/hb-beyond-review.js?v=4233ffee7d20"></script>
+<script src="./theme-assets/hb-beyond-review.js?v=e7b20c89623c"></script>
 <script src="./theme-assets/hb-blog-topics.js?v=afb937c4d94d"></script>
 <script src="./theme-assets/hb-blog-review.js?v=61b6fb60b863"></script>
 <script>
@@ -171,10 +172,10 @@ const finalReview=window.makeSceneFinal({...archiveConfig,history:false,edition:
 const captions=createSceneCaptions(recentGroups,storeKey,pages,captionChoice);
 const historyKeys=priorReview.keys.map(archiveLink);
 const editorial=window.makeBlogReview?.({show,refresh:tabs,summary:()=>summary('blog')});
-const otherPets=typeof createCompanionReview==='function'?createCompanionReview(storeKey,pages,tabs):null;
+const otherPets=typeof createCompanionReview==='function'?createCompanionReview(storeKey,pages,tabs,()=>summary('companions')):null;
 function reviewList(){
-  const pages=[{key:'exploded',label:'部件拆解动效',done:votes.exploded.index===0,art:'box'}];
-  if(otherPets)pages.push({key:otherPets.key,label:'新物种探索',channel:'首页过渡 · 6 套图文',done:!!otherPets.count(),art:'photo'});
+  const pages=[{key:'exploded',label:'部件拆解动效',done:true,art:'box'}];
+  if(otherPets)pages.push({key:otherPets.key,label:'新物种探索',channel:'首页过渡 · 6 套图文',done:true,art:'photo'});
   if(editorial){
     const state=editorial.summary().split('\n');
     for(const key of editorial.keys){
@@ -188,7 +189,15 @@ function reviewList(){
   }
   return pages;
 }
-const screenKeys=new Set([...keys,...(editorial?.keys||[]),...(otherPets?[otherPets.key]:[]),...captions.keys,...finalReview.keys,...historyKeys,...retouch.keys,'overview','heroes','display','approved','design-copy']);
+const tracks=[
+  {key:'seo',title:'SEO',owner:'网站-SEO',icon:'file',description:'博客选题、搜索词与写作方向',routes:editorial?.keys||[]},
+  {key:'images',title:'图片处理',owner:'运营-图片处理',icon:'photo',description:'首页场景与图文、新物种、套装图',
+    routes:['companions','kit-art','shortlist',...photoGroups.map(g=>g.key),...retouch.keys,...historyKeys,...finalReview.keys,...captions.keys]},
+  {key:'frontend',title:'前端效果',owner:'网站-前端3',icon:'screen',description:'页面交互、部件拆解与展示适配',routes:['exploded','design-copy','heroes','display']},
+  {key:'motion',title:'动效渲染',owner:'网站-前端动效渲染',icon:'film',description:'模型动作、特写运镜与视频',routes:['autonomy','bionic']}
+];
+const trackFor=key=>tracks.find(t=>t.key===key||t.routes.includes(key));
+const screenKeys=new Set(['overview','approved',...tracks.flatMap(t=>[t.key,...t.routes])]);
 const fromUrl=()=>screenKeys.has(location.hash.slice(1))?location.hash.slice(1):'overview';
 let active=fromUrl();
 // Direct links may be open in separate tabs. Merge untouched groups before saving.
@@ -377,11 +386,11 @@ function renderExploded(view){
     $('#line-count').textContent='归档文案 '+detailIds.filter(k=>lineVotes[k].index>=0).length+' / 4 组　·　'+cn+'采用 '+num(partChoice[part])+(picked!==partChoice[part]?' · 本机 '+num(picked):'');
     $('#choose-line').textContent=picked===test?(picked===partChoice[part]?'已定稿':'恢复定稿'):test===partChoice[part]?'恢复定稿':'本机改选 '+num(test);
     $('#choose-line').disabled=picked===test&&picked===partChoice[part];
-    $('#choose').textContent=vote.index===0?'撤销确认':'确认这版动效';
+    $('#choose').textContent=vote.index===0?'移除本机标记':'标记为喜欢';
     $('#choose').setAttribute('aria-pressed',String(vote.index===0));
     if(motion){
-      $('#wb-anim-state').textContent=vote.index===0?'本机已确认':'待确认';
-      $('#wb-anim-state').classList.toggle('confirmed',vote.index===0);
+      $('#wb-anim-state').textContent='预购页已采用';
+      $('#wb-anim-state').classList.add('confirmed');
     }
     $('#note-for').textContent=cn+'文案意见（选填）';
     $('#line-note').value=lineVotes[part].note;
@@ -447,7 +456,7 @@ function renderExploded(view){
   $('#choose').onclick=()=>{vote.index=vote.index===0?-1:0;save();tabs();update()};
   $('#comment').value=vote.note;
   $('#comment').oninput=e=>{vote.note=e.target.value;save()};
-  $('#next').onclick=summary;
+  $('#next').onclick=()=>summary();
   $('#detail-reference').onclick=()=>{
     $('#compareTitle').textContent=reference.alt;
     $('.gallery').replaceChildren(reference.cloneNode());$('#compare').showModal();
@@ -732,7 +741,7 @@ function render(entry){
   otherPets?.dispose();priorReview.dispose();finalReview.dispose();
   if(otherPets?.key===active){otherPets.mount(view);return}
   if(editorial?.keys.includes(active)){editorial.show(view,active);return}
-  if(active==='overview'){desk.dashboard(view);return}
+  if(active==='overview'||tracks.some(t=>active===t.key)){desk.dashboard(view);return}
   if(historyKeys.includes(active)){priorReview.show(view,originalRoute(active));return}
   if(finalReview.keys.includes(active)){finalReview.show(view,active,entry);return}
   if(captions?.keys.includes(active)){captions.show(view,active);return}
@@ -743,7 +752,8 @@ function render(entry){
   if(retouch?.keys.includes(active)){retouch.show(view,active);return}
   if(active==='exploded'||active==='design-copy'){renderExploded(view);return}
   if(active==='approved'){
-    view.innerHTML=`<div class="row"><h1>已定稿<span>预购页三组动效 · 首页五张场景图</span></h1><a href="${pages}index.html#home-stack-title" target="_blank" rel="noopener">首页 ↗</a></div>
+    view.innerHTML=`<div class="row"><h1>已定稿<span>新物种探索 · 首页场景 · 预购页</span></h1><a href="${pages}index.html#home-stack-title" target="_blank" rel="noopener">首页 ↗</a></div>
+    ${desk.approvedBanner()}
     <div class="approved">${[
       ...info.filter(g=>g.released!=null),{key:'ai',en:'AI interaction.',released:5}
     ].map(g=>{
@@ -759,7 +769,7 @@ function render(entry){
     ${approved.map(([key,title,code,line,sub],i)=>`<figure>
     <div class="approved-img"><img alt="${title}" src="${assets}scene-${key}-1228-sm.webp"></div><figcaption><small>图 ${i+4}　${title}　/　${code}</small><h3 lang="en">${line}</h3><p lang="en">${sub}</p></figcaption></figure>`).join('')}
     </div>`;
-    view.insertAdjacentHTML('beforeend','<div class="wb-more wb-totheme"><a href="#kit-art">'+desk.icon('photo')+'<span>套装图 · 04</span>'+desk.icon('arrow')+'</a><a href="#design-copy">'+desk.icon('file')+'<span>部件文案 · 4 组</span>'+desk.icon('arrow')+'</a></div>');
+    view.insertAdjacentHTML('beforeend','<div class="wb-more wb-totheme"><a href="#exploded">'+desk.icon('box')+'<span>部件拆解 · 聚焦与分解</span>'+desk.icon('arrow')+'</a><a href="#kit-art">'+desk.icon('photo')+'<span>套装图 · 04</span>'+desk.icon('arrow')+'</a><a href="#design-copy">'+desk.icon('file')+'<span>部件文案 · 4 组</span>'+desk.icon('arrow')+'</a></div>');
     for(const button of view.querySelectorAll('[data-film]'))playback(button,button.dataset.film,Number(button.dataset.take));
     return;
   }
@@ -796,60 +806,73 @@ function render(entry){
   };
 }
 function choiceLabel(item,i){return Array.isArray(item)?num(i)+' '+item[0]:item.id+' '+item.title}
-function summary(onlyCaptions=false){
+function summary(mode){
   refreshVotes();
-  const justCopy=onlyCaptions===true,justBlog=onlyCaptions==='blog'&&editorial;
-  const note=t=>t?.trim()?'\n'+t.trim():'';
-  const animation='部件拆解动效 · 聚焦与分解'+note(votes.exploded.note);
-  const motionOK=votes.exploded.index===0;
+  const track=trackFor(active);
+  const scoped={'blog':editorial?.summary(),'true':captions.summary(),companions:otherPets?.summary()}[mode];
+  const note=t=>t?.trim()?'\n备注 · '+t.trim():'';
   const sceneText=captions.scenes.map(g=>[g.title+' · '+g.id+' '+g.photo.title+' · '+'ABCDE'[captionChoice[g.id]],...desk.acceptedText(g)].join('\n')).join('\n\n');
   const detailText=detailIds.map(k=>[partLabels[k][1]+'文案 · '+num(partChoice[k]),...lineBook[k][partChoice[k]]].join('\n')).join('\n\n');
-  const work=info.slice(0,3).map(g=>g.title+' · '+choiceLabel(g.items[previewChoices[g.key]],previewChoices[g.key])).join('\n');
-  const pending=reviewList().filter(s=>!s.done);
-  const current=[pending.length?'待确认 '+pending.length+' 项\n'+pending.map(t=>t.key==='exploded'?animation:(t.channel?t.channel+' · ':'')+t.label).join('\n'):'本轮已全部确认',
-    ...(motionOK?['本机已确认\n'+animation]:[]),
-    '首页场景 · 已定稿\n'+sceneText,
-    '预购页 · 已定稿\n'+work+'\n\nEvery detail has purpose. · 设计用意\n'+detailText];
-  const local=info.filter(g=>g.key!=='exploded').map(g=>{
-    const {index,note:text}=votes[g.key];return g.title+' · '+(index<0?'已归档':choiceLabel(g.items[index],index))+note(text);
-  });
-  const extras=[];
-  captions.scenes.forEach(g=>{
-    if(g.vote.index!==captionChoice[g.id]||g.vote.note.trim())extras.push(g.title+'文案 · '+'ABCDE'[g.vote.index]+' '+g.lines[g.vote.index].slice(1).join(' ')+note(g.vote.note));
-  });
-  for(const k of detailIds){
-    const v=lineVotes[k];
-    if(v.index!==partChoice[k]||v.note.trim())extras.push(partLabels[k][1]+'文案 · '+num(v.index)+' '+lineBook[k][v.index].join(' ')+note(v.note));
-  }
-  for(const g of info.slice(0,3)){
-    const v=votes[g.key];if(v.index!==previewChoices[g.key]||v.note.trim())extras.push(local[info.indexOf(g)]);
-  }
-  if(extras.length)current.push('本机改选与备注 · 不影响预览页\n'+extras.join('\n\n'));
-  const baseline=Object.values(homeChoice).join(',');
-  for(const mode of [false,true]){
-    const b=finalReview.ballot(mode);
-    if(b.list.some(q=>q.alternates.length||q.notes.length)||b.list.map(x=>x.first).join(',')!==baseline) current.push('本机调整 · '+finalReview.summary(mode));
-  }
-  if(otherPets&&(otherPets.count()||otherPets.summary().includes('\n')))current.push(otherPets.summary());
-  if(editorial&&(editorial.count()||editorial.summary().includes('\n备注')))current.push(editorial.summary());
-  const simple=justBlog?editorial.summary():justCopy?captions.summary():'Sirius 官网选稿\n\n'+current.join('\n\n');
-  const record=[...local,lineSummary(),retouch.summary(),priorReview.summary(),priorReview.summary(true),finalReview.summary(),finalReview.summary(true),captions.summary()].join('\n\n');
-  $('#summary h2').textContent=justBlog?'博客选题':justCopy?'首页场景文案':'选稿清单';
-  $('#include-record').checked=false;
-  $('#include-record').closest('label').hidden=!!(justCopy||justBlog);
-  $('#include-record').onchange=e=>{
-     $('#output').value=simple+(e.target.checked?'\n\n——————————\n归档记录与本机备注\n\n'+record:'');
-     $('#copy').textContent='复制选稿结果';$('#output').scrollTop=0;
+  const work=g=>g.title+' · '+choiceLabel(g.items[previewChoices[g.key]],previewChoices[g.key]);
+  const local=g=>{
+    const v=votes[g.key];return g.title+' · '+(v.index<0?'已归档':choiceLabel(g.items[v.index],v.index))+note(v.note);
   };
-  $('#output').value=simple;$('#output').scrollTop=0;
-  $('#copy').textContent='复制选稿结果';$('#summary').showModal();
+  const groups={
+    seo:[editorial?.summary()],
+    images:[otherPets?.summary(),'首页场景 · 已定稿\n'+sceneText,'套装图 · 已定稿\n'+work(info.find(g=>g.key==='kit-art'))],
+    frontend:['部件拆解动效 · 已定稿 · 聚焦与分解'+note(votes.exploded.note),
+      'Every detail has purpose. · 已定稿\n'+detailText,'首页 Hero 与大屏适配 · 已采用'],
+    motion:['预购页功能卡 · 已定稿\nAI 互动 · 06 俯身问候\n'+info.filter(g=>trackFor(g.key)?.key==='motion').map(work).join('\n')]
+  };
+  const extra={images:[],frontend:[],motion:[]};
+  for(const g of captions.scenes){
+    const v=g.vote;
+    if(v.index!==captionChoice[g.id]||v.note.trim())extra.images.push(g.title+'文案 · '+(g.lines[v.index]?'ABCDE'[v.index]+' '+g.lines[v.index].slice(1).join(' '):'待定')+note(v.note));
+  }
+  for(const k of detailIds){
+    const v=lineVotes[k],a=lineBook[k][v.index];
+    if(v.index!==partChoice[k]||v.note.trim())extra.frontend.push(partLabels[k][1]+'文案 · '+(a?num(v.index)+' '+a.join(' '):'待定')+note(v.note));
+  }
+  for(const g of info){
+    if(!(g.key in previewChoices))continue;
+    const v=votes[g.key];
+    if(v.index!==previewChoices[g.key]||v.note.trim())extra[trackFor(g.key).key].push(local(g));
+  }
+  const baseline=Object.values(homeChoice).join(',');
+  for(const board of [false,true]){
+    const b=finalReview.ballot(board);
+    if(b.list.some(q=>q.alternates.length||q.notes.length)||b.list.map(x=>x.first).join(',')!==baseline)extra.images.push(finalReview.summary(board));
+  }
+  for(const [key,edits] of Object.entries(extra))if(edits.length)groups[key].push('本机改选与备注\n'+edits.join('\n\n'));
+  const records={
+    images:[...info.filter(g=>trackFor(g.key)?.key==='images').map(local),retouch.summary(),priorReview.summary(),priorReview.summary(true),finalReview.summary(),finalReview.summary(true),captions.summary()],
+    frontend:[lineSummary()],
+    motion:info.filter(g=>trackFor(g.key)?.key==='motion').map(local)
+  };
+  const include=$('#include-record'),scope=$('#wb-scope');
+  scope.innerHTML='<option value="all">全部会话</option>'+tracks.map(t=>'<option value="'+t.key+'">'+t.owner+'</option>').join('');
+  scope.value=track?.key||'all';
+  scope.closest('label').hidden=!!scoped;
+  include.checked=!scoped&&track?.key==='images'&&[...photoGroups.map(g=>g.key),...retouch.keys,...historyKeys].includes(active);
+  function fill(){
+    const current=tracks.filter(t=>scope.value==='all'||scope.value===t.key);
+    const name=current.length===1?current[0].owner:'全部会话';
+    const blocks=current.map(t=>{
+      const parts=['负责会话 · '+t.owner,...(scoped?[scoped]:groups[t.key])];
+      if(!scoped&&include.checked&&records[t.key])parts.push('归档记录与本机备注',...records[t.key]);
+      return parts.filter(Boolean).join('\n\n');
+    });
+    include.closest('label').hidden=!!scoped||scope.value==='seo';
+    $('#summary h2').textContent=({blog:'博客选题',true:'首页场景文案',companions:'新物种探索'})[mode]||'选稿清单';
+    $('#output').value='Sirius 官网选稿\n'+blocks.join('\n\n——————————\n\n');
+    $('#output').scrollTop=0;
+    $('#copy').textContent='复制选稿结果';
+    $('#download').dataset.name='Sirius-'+name+'-'+$('#summary h2').textContent+'.txt';
+  }
+  scope.onchange=include.onchange=fill;
+  fill();$('#summary').showModal();
 }
 $('#results').onclick=()=>summary();
-document.addEventListener('click',event=>{
-  if(event.target.closest('[data-b-export]')){
-    $('#include-record').checked=false;$('#include-record').closest('label').hidden=true;
-  }
-},true);
 $('#copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('#output').value);$('#copy').textContent='已复制'}
   catch{$('#output').select();$('#copy').textContent=document.execCommand('copy')?'已复制':'已选中，请手动复制'}
@@ -857,7 +880,7 @@ $('#copy').onclick=async()=>{
 $('#download').onclick=()=>{
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([$('#output').value],{type:'text/plain;charset=utf-8'}));
-  link.download=$('#summary h2').textContent==='博客选题'?'Sirius-BLOG-006-007.txt':'Sirius-官网选稿.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  link.download=$('#download').dataset.name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
 $('#compare').onclose=()=>{$('.gallery').replaceChildren()};
 document.addEventListener('click',event=>{
@@ -881,7 +904,7 @@ window.onpopstate=()=>{
   desk.setDrawer(false);active=fromUrl();render();
 };
 </script>
-<script src="./theme-assets/hb-workbench-archive.js?v=c77ae44c06f6"></script>
+<script src="./theme-assets/hb-workbench-archive.js?v=3d8931727ae8"></script>
 <script>render();</script>
 </body>
 </html>
