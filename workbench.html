@@ -115,7 +115,7 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <script src="./theme-assets/hb-scene-retouch.js?v=de4a9b61528a"></script>
 <script src="./theme-assets/hb-scene-final-data.js?v=b22917d80437"></script>
 <script src="./theme-assets/hb-scene-depth-data.js?v=0aab614eba5b"></script>
-<script src="./theme-assets/hb-scene-final.js?v=b26be09b25ce"></script>
+<script src="./theme-assets/hb-scene-final.js?v=2f47ba8dceb3"></script>
 <script src="./theme-assets/hb-scene-copy.js?v=85183fc3943f"></script>
 <script src="./theme-assets/hb-beyond-review.js?v=e7b20c89623c"></script>
 <script src="./theme-assets/hb-blog-topics.js?v=fde7ca71e4c7"></script>
@@ -161,14 +161,67 @@ const homeChoice=Object.freeze({P:'P01F',D:'D01J',A:'A01F'});
 const captionChoice=Object.freeze({P01F:0,D01J:3,A01F:1});
 const partChoice=Object.freeze({body:4,leg:1,head:1,battery:4});
 const previewChoices=Object.freeze({'kit-art':3,autonomy:2,bionic:2});
-const recentGroups=sceneDepthData.groups;
+// Only the three selected photographs change. Keep all prior choices and notes in their original editions.
+const textureEdits={
+  "P01F": {
+    "desktop": "hb-scene-1230-r5-p01f.webp",
+    "mobile": "hb-scene-1230-r5-p01f-sm.webp",
+    "thumbnail": "hb-scene-1230-r5-p01f-thumb.webp",
+    "description": "比格的额头、耳廓、口鼻和脚爪换成更细的短毛，保留树影和摇尾的动感。哮天保持原样。",
+    "focus": [
+      0.402,
+      0.485
+    ],
+    "phoneFocus": [
+      0.399,
+      0.484
+    ]
+  },
+  "D01J": {
+    "desktop": "hb-scene-1230-r5-d01j.webp",
+    "mobile": "hb-scene-1230-r5-d01j-sm.webp",
+    "thumbnail": "hb-scene-1230-r5-d01j-thumb.webp",
+    "description": "保留原有龙脊，换上同色的分节龙尾、前后腿壳和电机盖。近看能看到少量叠层和色差。",
+    "focus": [
+      0.776,
+      0.366
+    ],
+    "phoneFocus": [
+      0.722,
+      0.386
+    ]
+  },
+  "A01F": {
+    "desktop": "hb-scene-1230-r5-a01f.webp",
+    "mobile": "hb-scene-1230-r5-a01f-sm.webp",
+    "thumbnail": "hb-scene-1230-r5-a01f-thumb.webp",
+    "description": "恢复斜照进场的暖光。两处腿壳擦痕和背上的落灰很轻，红桥下的炮口朝向哮天。",
+    "focus": [
+      0.436,
+      0.465
+    ],
+    "phoneFocus": [
+      0.435,
+      0.462
+    ]
+  }
+};
+const recentGroups=sceneDepthData.groups.map(g=>({...g,items:g.items.map(i=>{
+  const replacement=textureEdits[i.id];
+  return replacement?{...i,...replacement,before:i.id+'-R4',baseline:i.before}:i;
+})}));
 const archiveLink=k=>k.replace('final-','history-').replace('shortlist','history-board');
 const originalRoute=k=>k.replace('history-board','shortlist').replace('history-','final-');
 const originalPhotos=[...photoGroups,...sceneRetouchData.groups].flatMap(g=>g.items);
 const archiveConfig={groups:sceneFinalData.groups,old:originalPhotos,base:'./theme-assets/',show:k=>show(archiveLink(k)),refresh:tabs,logo:'./theme-assets/hb-7947f2448-logo-black.png',history:true,featured:homeChoice};
 const priorReview=window.makeSceneFinal(archiveConfig);
-const finalReview=window.makeSceneFinal({...archiveConfig,history:false,edition:'depth',show,groups:recentGroups,adopted:homeChoice,
-  old:[...originalPhotos,...sceneFinalData.groups.flatMap(g=>g.items.map(i=>({...i,id:i.id+'-R3'})))]});
+const depthLink=k=>k.replace('final-','depth-').replace('shortlist','depth-board');
+const depthKeys=priorReview.keys.map(depthLink);
+const depthOld=[...originalPhotos,...sceneFinalData.groups.flatMap(g=>g.items.map(i=>({...i,id:i.id+'-R3'})))];
+const depthReview=window.makeSceneFinal({...archiveConfig,history:false,edition:'depth',show:k=>show(depthLink(k)),
+  groups:sceneDepthData.groups,adopted:homeChoice,old:depthOld});
+const finalReview=window.makeSceneFinal({...archiveConfig,history:false,edition:'finish',show,groups:recentGroups,adopted:homeChoice,
+  old:[...depthOld,...sceneDepthData.groups.flatMap(g=>g.items.filter(i=>textureEdits[i.id]).map(i=>({...i,id:i.id+'-R4'})))]});
 const captions=createSceneCaptions(recentGroups,storeKey,pages,captionChoice);
 const historyKeys=priorReview.keys.map(archiveLink);
 const editorial=window.makeBlogReview?.({show,refresh:tabs,summary:()=>summary('blog')});
@@ -184,7 +237,7 @@ function reviewList(){
 const tracks=[
   {key:'seo',title:'SEO',owner:'网站-SEO',icon:'file',description:'BLOG-006 · 3D 打印创意与关键词审核',routes:editorial?.keys||[]},
   {key:'images',title:'图片处理',owner:'运营-图片处理',icon:'photo',description:'首页场景与图文、新物种、套装图',
-    routes:['companions','kit-art','shortlist',...photoGroups.map(g=>g.key),...retouch.keys,...historyKeys,...finalReview.keys,...captions.keys]},
+    routes:['companions','kit-art','shortlist',...photoGroups.map(g=>g.key),...retouch.keys,...historyKeys,...depthKeys,...finalReview.keys,...captions.keys]},
   {key:'frontend',title:'前端效果',owner:'网站-前端3',icon:'screen',description:'页面交互、部件拆解与展示适配',routes:['exploded','design-copy','heroes','display']},
   {key:'motion',title:'动效渲染',owner:'网站-前端动效渲染',icon:'film',description:'模型动作、特写运镜与视频',routes:['autonomy','bionic']}
 ];
@@ -730,11 +783,12 @@ function render(entry){
   view.querySelector('.hb-hero-pair')?.dispatchEvent(new Event('close'));
   view.querySelectorAll('.hb-hero-pair video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});
   view.classList.remove('wb-reading-copy');
-  otherPets?.dispose();priorReview.dispose();finalReview.dispose();
+  otherPets?.dispose();priorReview.dispose();depthReview.dispose();finalReview.dispose();
   if(otherPets?.key===active){otherPets.mount(view);return}
   if(editorial && (active==='seo'||editorial.keys.includes(active))){editorial.show(view,'blog-006');return}
   if(active==='overview'||tracks.some(t=>active===t.key)){desk.dashboard(view);return}
   if(historyKeys.includes(active)){priorReview.show(view,originalRoute(active));return}
+  if(depthKeys.includes(active)){depthReview.show(view,active.replace('depth-board','shortlist').replace('depth-','final-'),entry);return}
   if(finalReview.keys.includes(active)){finalReview.show(view,active,entry);return}
   if(captions?.keys.includes(active)){captions.show(view,active);return}
   if(active==='display'){renderDisplay(view);return}
@@ -837,7 +891,7 @@ function summary(mode){
   }
   for(const [key,edits] of Object.entries(extra))if(edits.length)groups[key].push('本机改选与备注\n'+edits.join('\n\n'));
   const records={
-    images:[...info.filter(g=>trackFor(g.key)?.key==='images').map(local),retouch.summary(),priorReview.summary(),priorReview.summary(true),finalReview.summary(),finalReview.summary(true),captions.summary()],
+    images:[...info.filter(g=>trackFor(g.key)?.key==='images').map(local),retouch.summary(),priorReview.summary(),priorReview.summary(true),depthReview.summary(),depthReview.summary(true),finalReview.summary(),finalReview.summary(true),captions.summary()],
     frontend:[lineSummary()],
     motion:info.filter(g=>trackFor(g.key)?.key==='motion').map(local)
   };
@@ -845,7 +899,7 @@ function summary(mode){
   scope.innerHTML='<option value="all">全部会话</option>'+tracks.map(t=>'<option value="'+t.key+'">'+t.owner+'</option>').join('');
   scope.value=track?.key||'all';
   scope.closest('label').hidden=!!scoped;
-  include.checked=!scoped&&track?.key==='images'&&[...photoGroups.map(g=>g.key),...retouch.keys,...historyKeys].includes(active);
+  include.checked=!scoped&&track?.key==='images'&&[...photoGroups.map(g=>g.key),...retouch.keys,...historyKeys,...depthKeys].includes(active);
   function fill(){
     const current=tracks.filter(t=>scope.value==='all'||scope.value===t.key);
     const name=current.length===1?current[0].owner:'全部会话';
@@ -896,7 +950,7 @@ window.onpopstate=()=>{
   desk.setDrawer(false);active=fromUrl();render();
 };
 </script>
-<script src="./theme-assets/hb-workbench-archive.js?v=3d8931727ae8"></script>
+<script src="./theme-assets/hb-workbench-archive.js?v=7a4c7f5b7e03"></script>
 <script>render();</script>
 </body>
 </html>

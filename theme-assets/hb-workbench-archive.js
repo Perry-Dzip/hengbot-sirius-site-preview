@@ -14,19 +14,21 @@ const desk=(()=>{
  const plural=['宠物抢球','3D 打印','赛事对抗'];
  const make=(title,when,keys,suffix='')=>({title,when,keys,suffix});
  const sceneRows=[
-  make('景深对比','12/30 10:26',['final-pet','final-print','final-arena'],'20 张'),
+  make('质感对比','12/30 12:53',['final-pet','final-print','final-arena'],'3 张'),
+  make('景深对比','12/30 10:26',['depth-pet','depth-print','depth-arena'],'20 张'),
   make('场景文案','12/30 10:13',captions.keys,'A · D · B'),
   make('终选对比','12/30 00:20',['history-pet','history-print','history-arena'],'20 张'),
   make('精修对比','12/29 19:40',retouch.keys,'8 张'),
   make('图片选择','12/29 12:30',photoGroups.map(g=>g.key),'15 张')
  ];
+ const [latest,depthRow,captionRow,,,originalRow]=sceneRows;
  const partRows=[
   make('部件文案','12/30 10:13',['design-copy'],'4 组'),
   make('套装图','12/29 18:20',['kit-art'],'04'),
   make('玩球动效','12/28 11:45',['autonomy'],'03'),
   make('仿生特写','12/28 11:45',['bionic'],'03')
  ];
- const extras={overview:'选稿概览',approved:'已定稿',exploded:'部件拆解动效',shortlist:'终选图集','history-board':'上版图集',heroes:'首页 Hero',display:'大屏预览'};
+ const extras={overview:'选稿概览',approved:'已定稿',exploded:'部件拆解动效',shortlist:'终选图集','depth-board':'景深版图集','history-board':'上版图集',heroes:'首页 Hero',display:'大屏预览'};
  const getGroup=key=>[...sceneRows,...partRows].find(i=>i.keys.includes(key));
  const menu=$('#wb-nav'),side=$('#wb-side'),main=$('#wb-work'),toggle=$('#wb-toggle'),mask=$('#wb-mask'),small=matchMedia('(max-width: 959px)');
  let lastKey='',lastFlag=null;
@@ -41,8 +43,8 @@ const desk=(()=>{
    switch(track.key){
      case 'seo':return track.routes.map(page);
      case 'images':return [page('companions'),item('shortlist','终选图集','photo','20 张'),item('kit-art','套装图','box'),
-       ...sceneRows.map(row=>item(row.keys[0],row.title,row===sceneRows[1]?'file':'stack',row.when,row.keys)),
-       item('history-board','上版图集','folder')];
+       ...sceneRows.map(row=>item(row.keys[0],row.title,row===captionRow?'file':'stack',row.when,row.keys)),
+       item('depth-board','景深版图集','folder'),item('history-board','上版图集','folder')];
      case 'frontend':return [page('exploded'),item('design-copy','部件文案'),item('heroes','首页 Hero','film'),item('display','大屏预览','screen')];
      case 'motion':return [item('autonomy','玩球动效','film'),item('bionic','仿生特写','film')];
    }
@@ -108,16 +110,17 @@ const desk=(()=>{
      lastKey=active;lastFlag=flag;if((active==='overview'||active===owner?.key)&&$('#view .wb-dash'))dashboard($('#view'));
    }
    const aux=$('#wb-context');
-   aux.hidden=!row&&active!=='history-board';
+   const archivedBoard=active==='history-board'||active==='depth-board';
+   aux.hidden=!row&&!archivedBoard;
    if(!aux.hidden){
-     const r=row||make('上版图集','12/30 00:20',[],''),current=r===sceneRows[0];
-     const shortcut=scene?`<a href="#final-${['pet','print','arena'][row.keys.indexOf(active)]}">查看景深对比 ${icon('arrow',15)}</a>`:'';
+     const r=row||(active==='depth-board'?depthRow:make('上版图集','12/30 00:20',[],'')),current=r===latest;
+     const shortcut=scene?`<a href="#final-${['pet','print','arena'][row.keys.indexOf(active)]}">查看质感对比 ${icon('arrow',15)}</a>`:'';
      const adopted=scene?homeChoice[['P','D','A'][row.keys.indexOf(active)]]:null;
-     let tag=scene?'首页采用 '+adopted+(r===sceneRows[1]?' · '+'ABCDE'[captionChoice[adopted]]:''):active==='design-copy'?'预购页采用 05 / 02 / 02 / 05':active==='history-board'?'上一版存档':'预购页采用 '+r.suffix;
-     aux.innerHTML=`<div class="wb-round"><div><span>${icon('check',14)}已归档</span><time>${r.when}</time><b>${tag}</b></div>
-       ${current?`<a href="#${sceneRows[1].keys[row.keys.indexOf(active)]}">查看图文 ${icon('arrow',15)}</a>`:
-        active==='history-board'?'<a href="#shortlist">查看当前图集 →</a>':shortcut}</div>`+
-       (r===sceneRows[4]?sceneTabs(photoGroups.map(g=>g.key)):'');
+     let tag=scene?(current||r===captionRow?'首页采用 ':'历史对照 ')+adopted+(r===captionRow?' · '+'ABCDE'[captionChoice[adopted]]:''):active==='design-copy'?'预购页采用 05 / 02 / 02 / 05':archivedBoard?'历史存档':'预购页采用 '+r.suffix;
+     aux.innerHTML=`<div class="wb-round"><div><span>${icon('check',14)}${current?'已更新':'已归档'}</span><time>${r.when}</time><b>${tag}</b></div>
+       ${current?`<a href="#${captionRow.keys[row.keys.indexOf(active)]}">查看图文 ${icon('arrow',15)}</a>`:
+        archivedBoard?'<a href="#shortlist">查看当前图集 →</a>':shortcut}</div>`+
+       (r===originalRow?sceneTabs(photoGroups.map(g=>g.key)):'');
    }else aux.replaceChildren();
  }
  function sceneTabs(keys){
@@ -125,7 +128,7 @@ const desk=(()=>{
  }
  const acceptedText=g=>g.lines[captionChoice[g.id]].slice(1);
  const approvedScene=g=>{
-   const [h,t,zh,zt]=acceptedText(g),key=sceneRows[0].keys[g.order-1];
+   const [h,t,zh,zt]=acceptedText(g),key=latest.keys[g.order-1];
    return `<article class="wb-story">
      <a href="#${key}" class="wb-img" aria-label="对比 ${g.id} 调整前后">
        <img src="./theme-assets/${g.photo.desktop}" alt="${g.photo.alt}" width="640" height="360"><span>${icon('stack',16)}前后对比</span>
