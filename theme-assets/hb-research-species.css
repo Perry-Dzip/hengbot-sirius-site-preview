@@ -26,8 +26,7 @@ body[data-hb-research-modal] { position: fixed; inset: var(--scroll-offset) 0 au
 .hb-research--species .shell { width: min(1280px, calc(100% - 76px)); margin-inline: auto; }
 .hb-research--species .skip-link { position: fixed; z-index: 5; top: 12px; left: 12px; transform: translateY(-150%); padding: 10px; background: var(--paper); color: var(--ink); }
 .hb-research--species .skip-link:focus { transform: none; }
-.hb-research--species .dialog-tools { display: flex; align-items: center; gap: clamp(11px, 2.4vw, 30px); }
-.hb-research--species .dialog-tools { flex-shrink: 0; gap: 8px; }
+html[data-theme=dev] .hb-research.hb-research--species { --research-accent: #ff8390; }
 
 /* The artwork is already tone-matched. Keep the ink and paper neutral. */
 .hb-research--species {
@@ -84,7 +83,18 @@ html[data-theme=dev] .hb-research--species {
 .hb-research--species .icon-button .count { font-size: .73rem; line-height: 1; }
 .hb-research--species .icon-button[aria-pressed="true"] { color: var(--red-bright); }
 .hb-research--species .icon-button[aria-pressed="true"] .heart { fill: currentColor; }
-.hb-research--species .suggestion { display: grid; justify-items: center; gap: 14px; text-align: center; margin-block: clamp(38px, 8vw, 95px) 0; padding: 28px 0 clamp(44px, 9vw, 110px); border-top: 1px solid var(--line); }
+.hb-research--species .suggestion { scroll-margin-block-start: 94px; display: grid; justify-items: center; gap: 14px; text-align: center; margin-block: clamp(38px, 8vw, 95px) 0; padding: 28px 0 clamp(44px, 9vw, 110px); border-top: 1px solid var(--line); }
+.hb-research--species .suggestion p, .hb-research--species .local-note { color: var(--muted); }
+.hb-research--species .suggestion p { margin-top: -8px; text-wrap: balance; }
+.hb-research--species .local-note { font-size: .875rem; font-weight: 400; }
+.hb-research--species .species-leaderboard { width: min(100%, 780px); margin: 0 auto 70px; }
+.hb-research--species .species-leaderboard ol { margin: 12px 0; padding-inline-start: 1.6rem; }
+.hb-research--species .species-leaderboard button {
+  width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  text-align: left; border: 0; border-bottom: 1px solid var(--line); background: transparent;
+}
+.hb-research--species .species-leaderboard button:hover { color: var(--research-accent); }
+.hb-research--species .species-leaderboard small { color: var(--muted); text-align: right; }
 .hb-research--species .suggestion h2 { font-size: clamp(1.8rem, 4.4vw, 3.5rem); letter-spacing: -.055em; }
 .hb-research--species .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; width: fit-content; border: 1px solid transparent; border-radius: 7px; padding: 8px 17px; font-size: .9rem; font-weight: 700; text-decoration: none; }
 .hb-research--species .button.primary { color: white; background: var(--red); }
@@ -115,14 +125,6 @@ html[data-theme=dev] .hb-research--species {
 .hb-research--species .detail-body { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .hb-research--species .detail-figure { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--sketch-paper); }
 .hb-research--species .detail-figure > img { aspect-ratio: 3 / 2; object-fit: contain; max-height: 58vh; }
-.hb-research--species .image-controls { background:var(--research-bg); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; }
-.hb-research--species .image-controls > span { padding-right: 3px; color: var(--muted); font-size: .76rem; white-space: nowrap; }
-.hb-research--species .segmented { display: inline-flex; gap: 3px; padding: 3px; background: #171515; border: 1px solid var(--line); border-radius: 6px; }
-.hb-research--species .segmented button { min-height: 35px; padding: 5px 10px; background: transparent; color: var(--muted); border: 0; border-radius: 4px; font-size: .81rem; }
-.hb-research--species .detail :is(.segmented, .locale-switch) button[aria-pressed="true"] {
-  color: var(--sketch-paper);
-  background: var(--sketch-ink);
-}
 .hb-research--species .detail-content { min-width: 0; }
 .hb-research--species .detail-content > p { color: var(--muted); font-size: .95rem; }
 .hb-research--species .detail-actions { display: flex; gap: 1px; margin-block: 6px 11px; }
@@ -149,7 +151,7 @@ html[data-theme=dev] .hb-research--species {
 
 .hb-research--species .suggest-dialog { width: min(530px, calc(100% - 34px)); }
 .hb-research--species .suggest-form { gap: 13px; }
-.hb-research--species .suggest-form label { width: 100%; }
+.hb-research--species .suggest-form label { width: 100%; min-width: 0; }
 .hb-research--species .suggest-form label > input, .hb-research--species .suggest-form label > textarea { margin-top: 5px; font-weight: 400; }
 .hb-research--species .suggest-form small, .hb-research--species .attachment-hint { color: var(--muted); font-size: .78rem; font-weight: 400; }
 .hb-research--species .attachment-picker { width: 100%; }
@@ -199,9 +201,6 @@ html[data-theme=dev] .hb-research--species {
   .hb-research--species .concept-name { padding: 8px 9px 1px; font-size: .94rem; }
   .hb-research--species .concept-actions { padding-left: 2px; gap: 0; }
   .hb-research--species .concept-actions .icon-button { padding-inline: 5px; min-width: 40px; }
-}
-@media (max-width: 420px) {
-  .hb-research--species .image-controls { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.hb-research--species) { scroll-behavior: auto; }

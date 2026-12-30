@@ -1,28 +1,6 @@
 /* Keep the chapter bar clear of the FAQ and the kit picker on in-page jumps. */
 #compare-kits, #reserve-faq, #previous-orders {scroll-margin-top:96px}
 
-#v7-kits .v7-spec-comparison {
-  --spec-base:color-mix(in srgb, var(--reserve-raised,#242930) 54%, transparent);
-  --spec-row:color-mix(in srgb, var(--reserve-panel,#353941) 66%, transparent);
-  --spec-rail:color-mix(in srgb, var(--reserve-tint,#3f444d) 74%, transparent);
-  --spec-box-base:color-mix(in srgb, var(--reserve-raised,#242930) 66%, transparent);
-  --spec-box-row:color-mix(in srgb, var(--reserve-panel,#353941) 84%, transparent);
-  --spec-box-rail:color-mix(in srgb, var(--reserve-tint,#3f444d) 80%, transparent);
-}
-#v7-kits .v7-spec-table tbody + tbody tr:first-child > * {
-  border-top-color:transparent;
-  background-clip:padding-box;
-}
-#versions .v7-spec-box-status--extra .v7-box-mark {
-  stroke-width:2.8;
-  height:1.25rem;
-  width:1.25rem;
-}
-#versions .v7-spec-box-status span.v7-box-mark {
-  color:var(--spec-muted);
-  font-weight:400;
-}
-
 .hb-buying-guide .hb-questions {
   max-width:840px;
   margin:clamp(32px,4vw,64px) auto 0;
@@ -54,6 +32,8 @@ html[data-appearance="light"] .hb-shipping-benefit {--rate-highlight:#b31133}
 }
 .hb-shipping-rate {
   display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto 1fr auto auto;
   justify-items:center;
   align-content:start;
   padding:clamp(24px,3vw,45px) 8px;
@@ -79,6 +59,34 @@ html[data-appearance="light"] .hb-shipping-benefit {--rate-highlight:#b31133}
   font-size:clamp(19px,2vw,28px);
   font-weight:500;
   letter-spacing:-.025em;
+}
+.hb-shipping-parts {
+  display:flex;
+  justify-content:space-evenly;
+  align-items:start;
+  width:min(100%,380px);
+  margin-block:clamp(18px,2vw,26px) 4px;
+  padding-bottom:clamp(18px,2vw,26px);
+  border-bottom:1px solid color-mix(in srgb,currentColor 13%,transparent);
+  font-size:clamp(12px,1vw,14px);
+  color:var(--hb-muted);
+}
+.hb-shipping-parts .hb-kit-part svg { width:34px; height:28px }
+.hb-shipping-rate--essentials .hb-kit-part:not(:first-child) svg { color:var(--rate-highlight) }
+@media(max-width:690px) {
+  .hb-shipping-parts {
+    display:grid;
+    align-self:stretch;
+    grid-template-columns:repeat(2,1fr);
+    grid-template-rows:repeat(2,1fr);
+    align-items:center;
+    gap:10px 0;
+    font-size:clamp(11px,2.7vw,13px);
+    line-height:1.1;
+  }
+  .hb-shipping-parts .hb-kit-part { white-space:normal; min-width:0 }
+  .hb-shipping-parts .hb-kit-part:only-child { grid-area:1 / 1 / -1 / -1 }
+  .hb-shipping-parts .hb-kit-part svg { width:28px; height:22px }
 }
 .hb-shipping-rate .hb-shipping-fee {
   display:flex;
@@ -116,18 +124,7 @@ html[data-appearance="light"] .hb-shipping-benefit {--rate-highlight:#b31133}
   margin-top:18px;
 }
 @media (max-width:600px) {
-  #v7-kits .v7-spec-comparison {
-    --spec-group-width:clamp(68px,17vw,86px);
-    --spec-label-width:35%;
-  }
-  .v7-spec-table .v7-spec-category {padding-inline:3px;hyphens:auto}
-  .v7-spec-table .v7-spec-label {padding-inline:4px}
   .hb-buying-guide h2 {text-wrap:balance}
-  .v7-spec-table .v7-spec-columns th {padding-inline:3px}
-  .v7-spec-columns .v7-spec-kit-title span {white-space:nowrap;letter-spacing:-.015em}
-  #versions .v7-spec-box-status,
-  .v7-spec-table .v7-spec-columns .v7-spec-kit-title,
-  .v7-spec-table tfoot td {text-align:center;padding-inline:2px}
   .hb-shipping-rate .hb-shipping-fee {display:grid;gap:4px}
   .hb-shipping-rate .hb-shipping-total {
     font-size:clamp(12px,3.2vw,16px);

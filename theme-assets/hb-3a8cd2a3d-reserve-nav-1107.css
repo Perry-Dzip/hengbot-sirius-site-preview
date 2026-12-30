@@ -194,18 +194,27 @@ body[data-page="reserve-v7"] .v7-main-menu-preferences [data-theme-toggle] svg {
   }
   /* Match the space reserved for the menu on both sides of the links. */
   body[data-page="reserve-v7"] .v7-chapter-links {
-    width: 360px;
+    width: 395px;
     max-width: calc(100% - 2 * var(--menu-gutter));
     gap: 0;
   }
   body[data-page="reserve-v7"] .v7-chapter-links a {
     flex: 1 0 auto;
     justify-content: center;
-    font-size: clamp(11px, 3vw, 13px);
+    font-size: clamp(11px, 2.94vw, 13px);
     letter-spacing: -.015em;
   }
   body[data-page="reserve-v7"] .v7-main-menu-panel { top: 82px; left: 12px; width: min(390px, calc(100vw - 24px)); }
 }
+@media (max-width: 359px) {
+  /* Leave enough room for all seven chapters beside the menu button. */
+  body[data-page="reserve-v7"] .v7-chapter-links {
+    left: var(--menu-gutter);
+    max-width: calc(100% - var(--menu-gutter) - 9px);
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-style] body[data-page="reserve-v7"] .fusion-header,
   body[data-page="reserve-v7"] .v7-chapter-nav,

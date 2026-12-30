@@ -13,7 +13,7 @@ import { createSpring } from "./hb-b665df3ac-spring-motion.js";
     const chapterLabels = [
       ['overview', 'Overview', '概览'], ['v7-companion', 'Character', '个性'],
       ['v7-discover', 'Play', '玩法'], ['v7-design', 'Design', '设计'],
-      ['v7-kits', 'Kits', '套装'],
+      ['specifications', 'Specs', '规格'], ['v7-kits', 'Kits', '套装'],
       ['v7-commerce', 'FAQ', '问答'],
     ];
     const bar = document.createElement('nav');

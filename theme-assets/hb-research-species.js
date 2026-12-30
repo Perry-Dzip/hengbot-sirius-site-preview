@@ -2,129 +2,54 @@
 "use strict";
 const researchRoot = document.querySelector('[data-hb-research="species"]');
 if (!researchRoot) return;
-const researchLocaleKey = 'hengbot.research.locale.v1';
-const researchLocales = ['zh', 'en'];
 const speciesStrings = {
-  previewNotice: ['概念预览。当前未开放提交反馈。', 'Concept preview. Feedback is not open yet.'],
-  previewOnly: ['当前未开放提交反馈。', 'Feedback is not open yet.'],
-  pageTitle: ['新物种探索 · HENGBOT', 'Exploring New Species · HENGBOT'],
-  skipLink: ['跳到新物种', 'Skip to new species'],
-  brandHome: ['HENGBOT 调研首页', 'HENGBOT research home'],
-  siteNav: ['调研导航', 'Research navigation'],
-  coCreation: ['Sirius 共创', 'Sirius Owner Feedback'],
-  coCreationCompact: ['Sirius 共创', 'Owner Feedback'],
-  newSpecies: ['新物种探索', 'Explore New Companions'],
-  newSpeciesCompact: ['新物种', 'New Companions'],
-  locale: ['页面语言', 'Page language'],
-  heroTitle: ['新物种探索', 'Exploring new species.'],
-  concepts: ['新物种概念', 'New species concepts'],
-  noneOfThese: ['没有喜欢的物种？', 'None of these?'],
-  suggestSpecies: ['推荐一个新物种', 'Suggest a species'],
-  closeDetails: ['关闭物种详情', 'Close species details'],
-  closeSuggestion: ['关闭物种推荐', 'Close suggestion form'],
-  imageViews: ['查看概念插图', 'Concept image views'],
-  appearance: ['完整外观', 'Appearance'],
-  everydayScene: ['生活场景', 'Everyday scene'],
-  conceptIllustration: ['概念插图', 'Concept illustration'],
-  commentLabel: ['留言', 'Your comment'],
-  commentPlaceholder: ['例：我喜欢它的外形，想用它做桌面迷宫，但希望它能静音。', 'Example: I like how it looks. I’d build it a desk maze, but I’d want it to be quiet.'],
-  submitComment: ['提交评论', 'Post comment'],
-  myComments: ['我在此浏览器的留言', 'My comments in this browser'],
-  suggestionName: ['物种名称', 'Species name'],
-  suggestionNamePlaceholder: ['例：乌鸦', 'Example: Crow'],
-  suggestionText: ['留言', 'Your idea'],
-  suggestionTextPlaceholder: ['你希望它怎么和你互动？', 'How would you want it to interact with you?'],
-  attachmentLabel: ['图片或视频', 'Photos or videos'],
-  optional: ['选填', 'Optional'],
-  chooseFiles: ['选择文件', 'Choose files'],
-  attachmentHint: ['支持 JPG、PNG、GIF、WebP、AVIF、MP4、WebM、MOV，最多 3 个文件，单个不超过 12 MiB，总计不超过 24 MiB。', 'JPG, PNG, GIF, WebP, AVIF, MP4, WebM or MOV. Up to 3 files, 12 MiB per file and 24 MiB total.'],
-  selectedFiles: ['已选文件', 'Selected files'],
-  submitSuggestion: ['提交推荐', 'Submit suggestion'],
-
-  actions: ['{name}互动', 'Actions for {name}'],
-  like: ['点赞', 'Like'],
-  unlike: ['取消点赞', 'Unlike'],
-  comment: ['评论', 'Comment'],
-  share: ['分享', 'Share'],
-  likeLabel: ['点赞：{name}（{count}）', 'Like {name} ({count})'],
-  unlikeLabel: ['取消点赞：{name}（{count}）', 'Unlike {name} ({count})'],
-  commentActionLabel: ['评论：{name}（{count}）', 'Comment on {name} ({count})'],
-  shareLabel: ['分享：{name}', 'Share {name}'],
-  appearanceAlt: ['{name}的完整外观概念图', 'Appearance concept for {name}'],
-  commentNudge: ['也说说你为什么喜欢它？', 'Want to tell us why you like it?'],
-  writeComment: ['写评论', 'Write a comment'],
-  retry: ['重试', 'Retry'],
-  commentRequired: ['请先写点想法。', 'Please write a comment first.'],
-  sending: ['正在提交…', 'Submitting…'],
-  commentPosted: ['评论已提交。', 'Comment posted.'],
-  copiedLink: ['已复制可直达这个物种的链接。', 'Link copied. It opens this species directly.'],
-  copyLink: ['复制这个物种的链接', 'Copy the link to this species'],
-  remove: ['移除', 'Remove'],
-  removeFile: ['移除 {name}', 'Remove {name}'],
-  fileSize: ['{name} · {size} KiB', '{name} · {size} KiB'],
-  tooManyFiles: ['最多可以添加 3 个文件。', 'Add up to 3 files.'],
-  invalidFiles: ['请选择支持的图片或视频，单个不超过 12 MiB，总计不超过 24 MiB。', 'Choose supported images or videos, up to 12 MiB each and 24 MiB total.'],
-  attachmentRead: ['附件未读完，请重新选择后重试。', 'We couldn’t read an attachment. Select it again to retry.'],
-  suggestionRequired: ['请填写物种名称和留言。', 'Enter a species name and a note.'],
-  suggestionPosted: ['已收到你推荐的物种。', 'We received your suggestion.'],
-
-  networkFailure: ['暂时连不上反馈服务，请重试。', 'Couldn’t reach the feedback service. Please try again.'],
-  serviceUnavailable: ['反馈服务暂时不可用，请重试。', 'Feedback is temporarily unavailable. Please try again.'],
-  saveFailure: ['没有保存成功，请重试。', 'Your feedback wasn’t saved. Please try again.'],
-  incompleteReply: ['反馈服务没有返回完整结果，请重试。', 'The feedback service returned an incomplete response. Please try again.'],
-  localOnly: ['请通过本机预览提交。', 'Submit your feedback from the local preview.'],
-  invalidVisitor: ['访客标识无效，请重新打开页面。', 'Your browser session couldn’t be identified. Reopen the page and try again.'],
-  invalidSpecies: ['请选择一个有效的物种。', 'Choose a species from this gallery.'],
-  fileType: ['不支持附件「{file}」。请选择支持的图片或视频。', '“{file}” isn’t supported. Choose one of the listed image or video formats.'],
-  fileTooLarge: ['附件「{file}」超过 12 MiB。', '“{file}” exceeds 12 MiB.'],
-  allFilesTooLarge: ['附件总大小不能超过 24 MiB。', 'Attachments can’t exceed 24 MiB in total.'],
-  fileName: ['附件文件名无效，请重命名后重试。', 'Rename the attachment and try again.'],
-  invalidFile: ['无法读取附件「{file}」。请重新选择。', 'Couldn’t read “{file}”. Choose it again.'],
-  invalidText: ['反馈文字包含无法保存的字符或超出长度限制。', 'Some characters couldn’t be saved, or the text is too long.'],
+  actions: "Actions for {name}",
+  like: "Like",
+  unlike: "Unlike",
+  comment: "Comment",
+  share: "Share",
+  likeLabel: "Like {name} ({count})",
+  unlikeLabel: "Unlike {name} ({count})",
+  commentActionLabel: "Comment on {name} ({count})",
+  shareLabel: "Share {name}",
+  appearanceAlt: "Appearance concept for {name}",
+  commentNudge: "Want to tell us why you like it?",
+  writeComment: "Write a comment",
+  retry: "Retry",
+  commentRequired: "Please write a comment first.",
+  sending: "Submitting…",
+  commentPosted: "Comment posted.",
+  copiedLink: "Link copied. It opens this species directly.",
+  copyLink: "Copy the link to this species",
+  remove: "Remove",
+  removeFile: "Remove {name}",
+  fileSize: "{name} · {size} KiB",
+  tooManyFiles: "Add up to 3 files.",
+  invalidFiles: "Choose supported images or videos, up to 12 MiB each and 24 MiB total.",
+  attachmentRead: "We couldn’t read an attachment. Select it again to retry.",
+  suggestionRequired: "Enter a species name and a note.",
+  suggestionPosted: "We received your suggestion.",
+  networkFailure: "Couldn’t reach the feedback service. Please try again.",
+  serviceUnavailable: "Feedback is temporarily unavailable. Please try again.",
+  saveFailure: "Your feedback wasn’t saved. Please try again.",
+  incompleteReply: "The feedback service returned an incomplete response. Please try again.",
+  localOnly: "This feedback service is unavailable.",
+  invalidVisitor: "Your browser session couldn’t be identified. Reopen the page and try again.",
+  invalidSpecies: "Choose a species from this gallery.",
+  fileType: "“{file}” isn’t supported. Choose one of the listed image or video formats.",
+  fileTooLarge: "“{file}” exceeds 12 MiB.",
+  allFilesTooLarge: "Attachments can’t exceed 24 MiB in total.",
+  fileName: "Rename the attachment and try again.",
+  invalidFile: "Couldn’t read “{file}”. Choose it again.",
+  invalidText: "Some characters couldn’t be saved, or the text is too long.",
+  previewFailure: "Couldn’t save in this browser. Check your storage and try again.",
+  previewComment: "Saved in this browser only.",
+  savingLocally: "Saving in this browser…",
 };
-const speciesEnglish = {
-  turtle: ['Desk tortoise', 'Imagine it peeking out and taking slow steps along a path you build.', 'A robotic tortoise on a wooden balcony path beside an older adult'],
-  piglet: ['Piglet', 'Lift a leaf together and find what’s hidden in its miniature forest.', 'A spotted robotic piglet nudging a felt leaf as a child watches'],
-  beetle: ['Modular beetle', 'Swap the horns and see how its look and responses could change.', 'A tabletop robotic beetle and its interchangeable horns'],
-  fox: ['Fox', 'Imagine a studio companion that responds to objects you show it.', 'A pink robotic fox looking up at a fabric swatch at a worktable'],
-  panda: ['Panda', 'Make a little room at your desk for quiet company.', 'A concept of the robotic panda in an everyday scene'],
-  otter: ['Otter', 'Push small pebbles together in a miniature dry creek.', 'A robotic otter and a family beside a tabletop dry creek'],
-  'hermit-crab': ['Crab', 'Picture it sidestepping, raising a claw and navigating a tabletop course.', 'A robotic crab picking up a disc in a dry tide pool diorama'],
-  cat: ['Cat', 'Imagine a reading companion with familiar colors and markings.', 'A lilac gray robotic ragdoll cat beside a reading nook'],
-  dog: ['Dog', 'Imagine a dachshund that peeks over the edge and comes a little closer.', 'A concept of the robotic dachshund in a home setting'],
-  tyrannosaurus: ['T. rex', 'Build a small course and imagine how it might step over each obstacle.', 'An early concept of the robotic T. rex crossing a tabletop obstacle'],
-  hamster: ['Hamster', 'Imagine a tiny companion that helps look for things by your earbuds case.', 'An everyday scene with the pocket-sized robotic hamster'],
-  mouse: ['Pocket mouse', 'Picture a companion you can carry that has a little home of its own.', 'A concept of the robotic pocket mouse in its miniature home'],
-};
-
-function isResearchLocale(value) {
-  return researchLocales.includes(value);
-}
-
-function storedResearchLocale() {
-  try {
-    const value = localStorage.getItem(researchLocaleKey);
-    return isResearchLocale(value) ? value : 'en';
-  } catch { return 'en'; }
-}
-
-function rememberResearchLocale(value) {
-  try { localStorage.setItem(researchLocaleKey, value); } catch {}
-}
-
-const requestedResearchLocale = new URL(location.href).searchParams.get('lang');
-let researchLocale = isResearchLocale(requestedResearchLocale) ? requestedResearchLocale : storedResearchLocale();
-if (isResearchLocale(requestedResearchLocale)) rememberResearchLocale(researchLocale);
 
 function speciesText(key, values = {}) {
   if (!key) return '';
-  return speciesStrings[key][researchLocale === 'en' ? 1 : 0].replace(/\{(\w+)\}/g, (_, field) => values[field] ?? '');
-}
-
-function localConcept(concept) {
-  if (researchLocale === 'zh') return concept;
-  const [name, note, sceneAlt] = speciesEnglish[concept.id];
-  return { id: concept.id, name, note, sceneAlt };
+  return speciesStrings[key].replace(/\{(\w+)\}/g, (_, field) => values[field] ?? '');
 }
 
 class FeedbackTextError extends Error {
@@ -162,24 +87,24 @@ function feedbackMessage(content) {
 }
 
 const specimen = [
-  { id: 'turtle', name: '桌面陆龟', note: '把探头、慢行和可搭建的小路放在一起试。', sceneAlt: '机器人陆龟和长者在阳台的木板步道旁' },
-  { id: 'piglet', name: '小奶猪', note: '在桌面小林地里拱开叶片，找出藏好的东西。', sceneAlt: '一只斑点机器小猪用鼻尖拱起毡叶，孩子在旁边观察' },
-  { id: 'beetle', name: '换甲兜虫', note: '换一副角件，试试不同的外观和回应。', sceneAlt: '桌面甲虫与可更换的头角，成人拿着备用角件' },
-  { id: 'fox', name: '狐狸', note: '在你的创作桌边，试着回应你递过来的物件。', sceneAlt: '概念图，粉狐在创作桌上抬头看向一片布料色样' },
-  { id: 'panda', name: '熊猫', note: '给桌边留一处温和、安静的陪伴。', sceneAlt: '竹间团子熊猫的生活场景构想' },
-  { id: 'otter', name: '水獭', note: '一起在桌上的旱式小溪里推圆石。', sceneAlt: '机器水獭和家人在桌面旱式溪流托盘旁' },
-  { id: 'hermit-crab', name: '螃蟹', note: '横移、举钳，用桌面地形玩小挑战。', sceneAlt: '小螃蟹在干式潮池造景上用钳子拾起圆片' },
-  { id: 'cat', name: '猫', note: '从熟悉的花色出发，想象一个阅读搭子。', sceneAlt: '丁香灰布偶猫陪人在阅读桌边的构想' },
-  { id: 'dog', name: '犬', note: '一只可以在桌边探头、贴近你的腊肠狗。', sceneAlt: '腊肠 · 贴贴长条的居家场景构想' },
-  { id: 'tyrannosaurus', name: '霸王龙', note: '让你布置桌面路线，看看它怎么过小障碍。', sceneAlt: '曜脊霸王龙早期的桌面跨越障碍概念图' },
-  { id: 'hamster', name: '仓鼠', note: '在耳机盒旁放一位小小的寻物伙伴。', sceneAlt: '仓鼠 · 籽间小客的生活场景构想' },
-  { id: 'mouse', name: '口袋小鼠', note: '想象一个能随身带，也有自己小窝的伙伴。', sceneAlt: '口袋小鼠的小天地场景构想' },
+  { id: "turtle", name: "Desk tortoise", note: "Imagine it peeking out and taking slow steps along a path you build." },
+  { id: "piglet", name: "Piglet", note: "Lift a leaf together and find what’s hidden in its miniature forest." },
+  { id: "beetle", name: "Modular beetle", note: "Swap the horns and see how its look and responses could change." },
+  { id: "fox", name: "Fox", note: "Imagine a studio companion that responds to objects you show it." },
+  { id: "panda", name: "Panda", note: "Make a little room at your desk for quiet company." },
+  { id: "otter", name: "Otter", note: "Push small pebbles together in a miniature dry creek." },
+  { id: "hermit-crab", name: "Crab", note: "Picture it sidestepping, raising a claw and navigating a tabletop course." },
+  { id: "cat", name: "Cat", note: "Imagine a reading companion with familiar colors and markings." },
+  { id: "dog", name: "Dog", note: "Imagine a dachshund that peeks over the edge and comes a little closer." },
+  { id: "tyrannosaurus", name: "T. rex", note: "Build a small course and imagine how it might step over each obstacle." },
+  { id: "hamster", name: "Hamster", note: "Imagine a tiny companion that helps look for things by your earbuds case." },
+  { id: "mouse", name: "Pocket mouse", note: "Picture a companion you can carry that has a little home of its own." },
 ];
 
 const byId = new Map(specimen.map(concept => [concept.id, concept]));
 const researchImages = JSON.parse(researchRoot.querySelector('[data-hb-research-images]').textContent);
 const pageTone = () => document.documentElement.dataset.theme === 'dev' ? 'dark' : 'light';
-const imgPath = (id, view) => researchImages[id][view][pageTone()];
+const imgPath = id => researchImages[id][pageTone()];
 const feedbackApi = researchRoot.dataset.hbResearchApi;
 const icons = {
   like: '<path class="heart" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/>',
@@ -212,21 +137,65 @@ const toastMessage = researchRoot.querySelector('#toast-message');
 const toastAction = researchRoot.querySelector('#toast-action');
 const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-const emptyFeedback = { likes: {}, liked: [], commentCounts: {}, comments: {} };
-let feedback = emptyFeedback;
+const previewKey = 'hengbot.species-gallery.preview.v1';
+const community = researchRoot.querySelector('[data-community-preview]');
+const ranking = researchRoot.querySelector('#species-ranking');
+let feedback = feedbackApi ? emptyFeedback() : readPreview();
+
+function emptyFeedback() {
+  return { likes: {}, liked: [], commentCounts: {}, comments: {} };
+}
+
+// Never send example or local-only feedback to the storefront endpoint.
+function readPreview() {
+  try {
+    const data = JSON.parse(localStorage.getItem(previewKey));
+    if (Array.isArray(data?.liked) && data.likes && data.commentCounts && data.comments) return data;
+  } catch {}
+  return emptyFeedback();
+}
+
+async function savePreview(payload) {
+  if (payload.kind === 'suggestion') {
+    if (!community?.saveIdea) throw new FeedbackTextError('previewFailure');
+    try { await community.saveIdea(payload.name, payload.text, payload.attachments); }
+    catch { throw new FeedbackTextError('previewFailure'); }
+    return;
+  }
+  const next = readPreview();
+  const id = payload.speciesId;
+  if (!byId.has(id)) throw new FeedbackTextError('invalidSpecies');
+  if (payload.kind === 'like') {
+    next.liked = next.liked.filter(item => item !== id);
+    if (payload.liked) next.liked.push(id);
+    next.likes[id] = Number(payload.liked);
+  } else if (payload.kind === 'comment') {
+    const notes = next.comments[id] ??= [];
+    notes.push({ text: payload.text });
+    next.commentCounts[id] = notes.length;
+  }
+  try { localStorage.setItem(previewKey, JSON.stringify(next)); }
+  catch { throw new FeedbackTextError('previewFailure'); }
+  feedback = next;
+  updateFeedback();
+}
+
+if (!feedbackApi) window.addEventListener('storage', event => {
+  if (event.key === previewKey || event.key === null) {
+    feedback = readPreview();
+    updateFeedback();
+  }
+});
 const pendingLikes = new Map();
 const sendingLikes = new Set();
 const pendingComments = new Set();
 const commentDrafts = new Map();
-const statusMessages = new Map();
 let activeSpecies = null;
-let activeImageView = 'hero';
 let savedScroll = 0;
 let opener = null;
 let modalClosing = false;
 let modalAnimation = null;
 let toastTimer;
-let toastContent;
 let uploadFiles = [];
 let queue = Promise.resolve();
 
@@ -255,19 +224,19 @@ function actionButtons(concept) {
 concepts.innerHTML = specimen.map((concept, index) => `
   <article class="concept" data-concept="${concept.id}">
     <button type="button" class="concept-open" data-open="${concept.id}" aria-haspopup="dialog">
-      <span class="concept-media"><img src="${imgPath(concept.id, 'hero')}" alt="" width="1500" height="1000" decoding="async"${index < 4 ? '' : ' loading="lazy"'}></span>
-      <span class="concept-name">${localConcept(concept).name}</span>
+      <span class="concept-media"><img src="${imgPath(concept.id)}" alt="" width="1536" height="1024" decoding="async"${index < 4 ? '' : ' loading="lazy"'}></span>
+      <span class="concept-name">${concept.name}</span>
     </button>
-    <div class="concept-actions" role="group">${actionButtons(concept)}</div>
+    <div class="concept-actions" role="group" aria-label="${speciesText('actions', { name: concept.name })}">${actionButtons(concept)}</div>
   </article>`
 ).join('');
 
-// Reuse the open detail and its selected view across an appearance change.
+// Keep the same species open when the site theme changes.
 const sketchTone = new MutationObserver(() => {
   for (const card of concepts.querySelectorAll('[data-concept]')) {
-    card.querySelector('.concept-media img').src = imgPath(card.dataset.concept, 'hero');
+    card.querySelector('.concept-media img').src = imgPath(card.dataset.concept);
   }
-  if (activeSpecies && detail.open) detailImage.src = imgPath(activeSpecies, activeImageView);
+  if (activeSpecies && detail.open) detailImage.src = imgPath(activeSpecies);
 });
 sketchTone.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
@@ -275,7 +244,7 @@ for (const close of researchRoot.querySelectorAll('[data-close]')) close.innerHT
 
 
 async function request(payload) {
-  if (!feedbackApi) throw new FeedbackTextError('previewOnly');
+  if (!feedbackApi) return savePreview(payload);
   const url = new URL(feedbackApi, location.href);
   if (url.origin !== location.origin) throw new FeedbackTextError('localOnly');
   if (!payload) url.searchParams.set('visitor', visitor);
@@ -295,6 +264,7 @@ async function request(payload) {
   }
   feedback = data;
   updateFeedback();
+  if (ranking) renderRanking();
   return data;
 }
 
@@ -310,10 +280,33 @@ function setCount(button, count) {
   label.textContent = count ? String(count) : '';
 }
 
+// Only aggregate totals may be public. The visitor’s own comments stay in the detail.
+function renderRanking() {
+  const count = ({ id }) => Number(feedback.likes[id] || 0) + 2 * Number(feedback.commentCounts[id] || 0);
+  const entries = specimen.filter(item => count(item) > 0).sort((a, b) => count(b) - count(a));
+  ranking.parentElement.hidden = !entries.length;
+  const previous = new Map(Array.from(ranking.children, row => [row.firstChild.dataset.open, row]));
+  ranking.replaceChildren(...entries.map(({ id, name }) => {
+    const row = previous.get(id) || document.createElement('li');
+    const button = row.firstChild || document.createElement('button');
+    button.type = 'button';
+    button.dataset.open = id;
+    button.setAttribute('aria-haspopup', 'dialog');
+    const detail = document.createElement('small');
+    const likes = Number(feedback.likes[id] || 0);
+    const comments = Number(feedback.commentCounts[id] || 0);
+    detail.textContent = likes + (likes === 1 ? ' like' : ' likes') + ' · ' +
+      comments + (comments === 1 ? ' comment' : ' comments');
+    button.replaceChildren(name, detail);
+    row.append(button);
+    return row;
+  }));
+}
+
 function updateFeedback() {
   for (const button of researchRoot.querySelectorAll('[data-action]')) {
     const id = button.dataset.species;
-    const { name } = localConcept(byId.get(id));
+    const { name } = byId.get(id);
     const action = button.dataset.action;
     if (action === 'like') {
       const stored = feedback.liked.includes(id);
@@ -345,7 +338,6 @@ function updateFeedback() {
 }
 
 function setStatus(element, message, error = false) {
-  statusMessages.set(element, message);
   element.textContent = feedbackMessage(message);
   element.toggleAttribute('data-error', error);
 }
@@ -353,7 +345,6 @@ function setStatus(element, message, error = false) {
 function hideToast() {
   clearTimeout(toastTimer);
   toast.hidden = true;
-  toastContent = null;
   toastAction.onclick = null;
 }
 
@@ -361,7 +352,6 @@ function showToast(message, action) {
   hideToast();
   const modal = researchRoot.querySelector('dialog[open]');
   (modal || researchRoot).append(toast);
-  toastContent = { message, action };
   toastMessage.textContent = feedbackMessage(message);
   toastAction.hidden = !action;
   if (action) {
@@ -382,10 +372,6 @@ function showToast(message, action) {
 }
 
 async function toggleLike(id, button, next) {
-  if (!feedbackApi) {
-    showToast('previewOnly');
-    return;
-  }
   const nextValue = next ?? !(pendingLikes.get(id) ?? feedback.liked.includes(id));
   pendingLikes.set(id, nextValue);
   updateFeedback();
@@ -415,23 +401,6 @@ async function toggleLike(id, button, next) {
     pendingLikes.delete(id);
     updateFeedback();
   }
-}
-
-function setImage(view) {
-  activeImageView = view;
-  detailImage.src = imgPath(activeSpecies, view);
-  translateDetail();
-  for (const button of detail.querySelectorAll('[data-image-view]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.imageView === view));
-  }
-}
-
-function translateDetail() {
-  if (!activeSpecies) return;
-  const { name, note, sceneAlt } = localConcept(byId.get(activeSpecies));
-  detailName.textContent = name;
-  detailNote.textContent = note;
-  detailImage.alt = activeImageView === 'scene' ? sceneAlt : speciesText('appearanceAlt', { name });
 }
 
 function originTransform(from, to) {
@@ -487,6 +456,7 @@ async function closeModal(dialog) {
 function restorePage(dialog) {
   if (researchRoot.querySelector('dialog[open]') || !document.body.hasAttribute('data-hb-research-modal')) return;
   if (dialog === detail) {
+    if (!opener?.isConnected) opener = concepts.querySelector('[data-open="' + activeSpecies + '"]');
     activeSpecies = null;
     const url = new URL(location.href);
     if (url.searchParams.has('species')) {
@@ -515,7 +485,10 @@ function openDetail(id, target, focusComment = false) {
   commentText.value = commentDrafts.get(id) || '';
   commentForm.querySelector('button[type="submit"]').disabled = pendingComments.has(id);
   setStatus(commentStatus, '');
-  setImage('hero');
+  detailName.textContent = concept.name;
+  detailNote.textContent = concept.note;
+  detailImage.src = imgPath(id);
+  detailImage.alt = speciesText('appearanceAlt', { name: concept.name });
   updateFeedback();
   openModal(detail, target, focusComment ? commentText : detail.querySelector('[data-close]'));
   if (focusComment) commentText.scrollIntoView({ block: 'nearest', behavior: 'instant' });
@@ -532,17 +505,12 @@ for (const dialog of [detail, suggestDialog]) {
   dialog.addEventListener('close', () => restorePage(dialog));
 }
 
-detail.addEventListener('click', event => {
-  const button = event.target.closest('[data-image-view]');
-  if (button) setImage(button.dataset.imageView);
-});
 commentText.addEventListener('input', () => {
   if (activeSpecies) commentDrafts.set(activeSpecies, commentText.value);
 });
 
 commentForm.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!feedbackApi) { setStatus(commentStatus, 'previewOnly', true); return; }
   const id = activeSpecies;
   const message = commentText.value.trim();
   if (!id || pendingComments.has(id)) return;
@@ -554,13 +522,13 @@ commentForm.addEventListener('submit', async event => {
   pendingComments.add(id);
   const submit = commentForm.querySelector('button[type="submit"]');
   submit.disabled = true;
-  setStatus(commentStatus, 'sending');
+  setStatus(commentStatus, feedbackApi ? 'sending' : 'savingLocally');
   try {
     await enqueue({ kind: 'comment', speciesId: id, text: message });
     if (commentDrafts.get(id)?.trim() === message) commentDrafts.delete(id);
     if (activeSpecies === id) {
       if (commentText.value.trim() === message) commentText.value = '';
-      setStatus(commentStatus, 'commentPosted');
+      setStatus(commentStatus, feedbackApi ? 'commentPosted' : 'previewComment');
     }
   } catch (error) {
     if (activeSpecies === id) setStatus(commentStatus, error, true);
@@ -573,11 +541,11 @@ commentForm.addEventListener('submit', async event => {
 async function shareConcept(id) {
   const url = new URL(location.href);
   url.searchParams.set('species', id);
-  url.searchParams.set('lang', researchLocale);
+  url.searchParams.delete('lang');
   url.hash = '';
   if (navigator.share) {
     try {
-      await navigator.share({ title: localConcept(byId.get(id)).name + ' · HENGBOT', url: url.href });
+      await navigator.share({ title: byId.get(id).name + ' · HENGBOT', url: url.href });
       return;
     } catch (error) {
       if (error.name === 'AbortError') return;
@@ -632,7 +600,7 @@ function attachmentType(file) {
   return fileTypes.has(file.type) ? file.type : typeByExtension[file.name.split('.').at(-1).toLowerCase()];
 }
 
-function translateAttachment(row, file) {
+function labelAttachment(row, file) {
   const size = Math.max(1, Math.round(file.size / 1024));
   row.querySelector('span').textContent = speciesText('fileSize', { name: file.name, size });
   const remove = row.querySelector('button');
@@ -653,7 +621,7 @@ function renderAttachments() {
       attachmentPick.focus();
     });
     li.append(name, remove);
-    translateAttachment(li, file);
+    labelAttachment(li, file);
     attachmentList.append(li);
   });
 }
@@ -694,7 +662,6 @@ function attachmentData(file) {
 
 suggestForm.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!feedbackApi) { setStatus(suggestionStatus, 'previewOnly', true); return; }
   const submit = suggestForm.querySelector('button[type="submit"]');
   if (submit.disabled) return;
   const values = new FormData(suggestForm);
@@ -707,14 +674,20 @@ suggestForm.addEventListener('submit', async event => {
   }
   const fields = [...suggestForm.elements];
   for (const field of fields) field.disabled = true;
-  setStatus(suggestionStatus, 'sending');
+  setStatus(suggestionStatus, feedbackApi ? 'sending' : 'savingLocally');
   try {
-    const attachments = await Promise.all(uploadFiles.map(attachmentData));
+    const attachments = feedbackApi ? await Promise.all(uploadFiles.map(attachmentData)) : uploadFiles;
     await enqueue({ kind: 'suggestion', name, text, attachments });
     suggestForm.reset();
     uploadFiles = [];
     renderAttachments();
-    setStatus(suggestionStatus, 'suggestionPosted');
+    if (feedbackApi) {
+      setStatus(suggestionStatus, 'suggestionPosted');
+    } else {
+      setStatus(suggestionStatus, '');
+      await closeModal(suggestDialog);
+      community.querySelector('[data-idea-title]')?.focus();
+    }
   } catch (error) {
     setStatus(suggestionStatus, error, true);
   } finally {
@@ -727,61 +700,8 @@ async function refresh() {
   catch (error) { showToast(error, { label: 'retry', run: refresh }); }
 }
 
-function renderLocale() {
-  const modal = researchRoot.querySelector('dialog[open]');
-  const scrollTop = modal ? modal.scrollTop : window.scrollY;
-  document.documentElement.lang = researchLocale === 'en' ? 'en' : 'zh-CN';
-  document.title = speciesText('pageTitle');
-  researchRoot.dispatchEvent(new CustomEvent('hengbot:researchlanguagechange', { bubbles: true, detail: { language: researchLocale } }));
-  for (const node of researchRoot.querySelectorAll('[data-i18n]')) node.textContent = speciesText(node.dataset.i18n);
-  for (const node of researchRoot.querySelectorAll('[data-i18n-aria]')) node.setAttribute('aria-label', speciesText(node.dataset.i18nAria));
-  for (const node of researchRoot.querySelectorAll('[data-i18n-placeholder]')) node.placeholder = speciesText(node.dataset.i18nPlaceholder);
-  for (const button of document.querySelectorAll(".hb-research-locale [data-locale], .hb-research .locale-switch [data-locale]")) {
-    button.setAttribute('aria-pressed', String(button.dataset.locale === researchLocale));
-    button.closest('[role=group]')?.setAttribute('aria-label', speciesText('locale'));
-  }
-  for (const card of concepts.children) {
-    const { name } = localConcept(byId.get(card.dataset.concept));
-    card.querySelector('.concept-name').textContent = name;
-    card.querySelector('.concept-actions').setAttribute('aria-label', speciesText('actions', { name }));
-  }
-  for (const [element, message] of statusMessages) element.textContent = feedbackMessage(message);
-  if (toastContent) {
-    toastMessage.textContent = feedbackMessage(toastContent.message);
-    if (toastContent.action) toastAction.textContent = speciesText(toastContent.action.label);
-  }
-  Array.from(attachmentList.children).forEach((row, index) => translateAttachment(row, uploadFiles[index]));
-  translateDetail();
-  updateFeedback();
-  if (modal) modal.scrollTop = scrollTop;
-  else window.scrollTo({ top: scrollTop, behavior: 'instant' });
-}
-
-function selectLocale(locale) {
-  if (!isResearchLocale(locale) || researchLocale === locale) return;
-  researchLocale = locale;
-  const url = new URL(location.href);
-  if (url.searchParams.has('lang')) {
-    url.searchParams.set('lang', locale);
-    history.replaceState(history.state, '', url);
-  }
-  renderLocale();
-}
-
-for (const button of document.querySelectorAll(".hb-research-locale [data-locale], .hb-research .locale-switch [data-locale]")) {
-  button.addEventListener('click', () => {
-    rememberResearchLocale(button.dataset.locale);
-    selectLocale(button.dataset.locale);
-  });
-}
-window.addEventListener('storage', event => {
-  if (event.key === researchLocaleKey) selectLocale(storedResearchLocale());
-});
-window.addEventListener('pageshow', event => {
-  if (event.persisted) selectLocale(storedResearchLocale());
-});
-
-renderLocale();
+document.documentElement.lang = 'en';
+updateFeedback();
 if (feedbackApi) refresh();
 
 const linkedSpecies = new URL(location.href).searchParams.get('species');

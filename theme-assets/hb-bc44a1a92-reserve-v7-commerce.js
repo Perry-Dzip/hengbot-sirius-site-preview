@@ -6,8 +6,9 @@ const specGroups=[
  {label:{en:'Build',zh:'机身'},keys:['name','color','package','weight','material']},
  {label:{en:'Motion',zh:'关节与运动'},keys:['degrees-of-freedom','motors','leg-length','x-axis','y-axis']},
  {label:{en:'Power',zh:'电池与充电'},keys:['battery','charging-time','runtime','pd-charging']},
- {label:{en:'Vision & sensing',zh:'视觉与感知'},keys:['camera','video','display','display-resolution','sensors']},
- {label:{en:'Audio & data',zh:'音频、存储与连接'},keys:['microphones','speaker','built-in-storage','connectivity']},
+ {label:{en:'Camera & display',zh:'相机与屏幕'},keys:['camera','video','display','display-resolution']},
+ {label:{en:'Audio & sensors',zh:'音频与感知'},keys:['microphones','speaker','sensors']},
+ {label:{en:'Storage & connectivity',zh:'存储与连接'},keys:['built-in-storage','connectivity']},
 ];
 
 const params=new URLSearchParams(location.search);
@@ -22,47 +23,33 @@ function hostCopy(host,key,en,zh){
  const attr='data-'+key+'-'+language;
  return escapeHtml(host.getAttribute(attr)||t(en,zh));
 }
-function comparisonGroup(title, rows, rowOffset, id=''){
- return `<tbody${id?` id="${id}"`:''}>${rows.map(([label,cells],index)=>`
-  <tr${(rowOffset+index)%2===0?' class="v7-spec-row--striped"':''}>${index===0?`<th class="v7-spec-category" scope="rowgroup" rowspan="${rows.length}"><span>${escapeHtml(title)}</span></th>`:''}
-   <th class="v7-spec-label" scope="row">${escapeHtml(label)}</th>${cells}
-  </tr>`).join('')}</tbody>`;
+function renderSpecifications(){
+ const host=document.querySelector('#specifications .v7-spec-groups');
+ if(!host)return;
+ const link=document.querySelector('#specifications .v7-plain-link');
+ if(link){
+  const href=new URL(link.href);
+  href.searchParams.set('lang',language);
+  link.href=href.href;
+ }
+ host.innerHTML=specGroups.map(({label,keys})=>`
+  <div class="v7-spec-group">
+   <h3>${escapeHtml(value(label))}</h3>
+   <dl>${keys.map(key=>{
+    const spec=specsByKey.get(key);
+    return `<div><dt>${escapeHtml(value(spec.label))}</dt><dd>${escapeHtml(value(spec.value))}</dd></div>`;
+   }).join('')}</dl>
+  </div>`).join('');
 }
 
-function sharedSpec(key){
- const spec=specsByKey.get(key);
- return [value(spec.label),`<td colspan="${kits.length}">${escapeHtml(value(spec.value))}</td>`];
-}
-
-function boxStatus(included,extra=false){
+function boxStatus(included){
  const check='<svg class="v7-box-mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10 3.5 3.5 7.5-7"/></svg>';
  const dash='<span class="v7-box-mark" aria-hidden="true">—</span>';
  const status=included?t('In this kit','此套装包含'):t('Not in this kit','此套装不含');
- return `<td class="v7-spec-box-status${extra?' v7-spec-box-status--extra':''}">${included?check:dash}<span class="v7-box-status-text">${status}</span></td>`;
+ return `<td class="v7-spec-box-status${included?' v7-spec-box-status--extra':''}">${included?check:dash}<span class="v7-box-status-text">${status}</span></td>`;
 }
 
-function kitInclusions(){
- return boxContents.map(({label,option})=>[value(label),kits.map(kit=>{
-  const included=!option || kit[option];
-  return boxStatus(included,option && included);
- }).join('')]);
-}
-
-function comparisonBody(){
- const groups=[
-  {label:t('In the box','包装与配件'),rows:kitInclusions(),id:'versions'},
-  ...specGroups.map(group=>({label:value(group.label),rows:group.keys.map(sharedSpec)})),
-  {label:t('Support','售后'),rows:[sharedSpec('warranty')]},
- ];
- let rowOffset=0;
- return groups.map(({label,rows,id})=>{
-  const group=comparisonGroup(label,rows,rowOffset,id);
-  rowOffset+=rows.length;
-  return group;
- }).join('');
-}
-
-function renderKitArt(host,kit,showTitle=false){
+function renderKitArt(host,kit){
  const customImage=host.getAttribute('data-'+kit.id+'-image');
  const image=(src,part)=>`<img class="v7-kit-art-${part}" src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async">`;
  const scene = new URLSearchParams(location.search).get('kit-art');
@@ -76,41 +63,51 @@ function renderKitArt(host,kit,showTitle=false){
  const artwork = customImage ? image(customImage,'custom') : variant === '02' ? image(flatlay,'flatlay') : product+extras;
  return `<div class="v7-kit-art v7-kit-art--${kit.id}">
   <div class="v7-kit-art-products" data-kit-art="${variant}">${artwork}</div>
-  ${showTitle?`<h4>${escapeHtml(kit.name)}</h4>`:''}
  </div>`;
 }
 
 function renderKits(){
  const host=document.getElementById('v7-kits');
  if(!host)return;
+ const shared=boxContents.filter(item=>!item.option);
+ const extras=boxContents.filter(item=>item.option);
+ const warranty=specsByKey.get('warranty');
  host.innerHTML=`<span class="v7-anchor" id="package-comparison"></span>
- <header class="v7-section-heading v7-frame"><h2 id="v7-kits-title">${hostCopy(host,'heading','Choose your kind of play.','选一种，你的玩法。')}</h2></header>
- <div class="v7-kit-supplement v7-frame" id="specifications">
-  <div class="v7-spec-comparison">
-   <div class="v7-kit-art-grid" aria-hidden="true">${kits.map(kit=>renderKitArt(host,kit,true)).join('')}</div>
-   <table class="v7-spec-table" aria-label="${t('Specifications and kit contents','规格与套装内容')}" aria-describedby="v7-spec-price-note">
-    <colgroup><col class="v7-spec-group-col"><col class="v7-spec-label-col"><col span="${kits.length}"></colgroup>
-    <thead>
-     <tr class="v7-spec-art-row" aria-hidden="true"><td colspan="2"></td>${kits.map(kit=>`<td>${renderKitArt(host,kit)}</td>`).join('')}</tr>
-     <tr class="v7-spec-columns"><th scope="col">${t('Category','分类')}</th><th scope="col">${t('Details','项目')}</th>${kits.map(kit=>`<th scope="col" class="v7-spec-kit-title"><span>${escapeHtml(kit.name)}</span></th>`).join('')}</tr>
-    </thead>
-    ${comparisonBody()}
-    <tfoot><tr><th colspan="2" scope="row">${t('Robot reference price','整机参考价格')}</th>${kits.map(kit=>`<td>${money(kit.price)}</td>`).join('')}</tr></tfoot>
-   </table>
-   <footer class="v7-spec-footer">
-    <p id="v7-spec-price-note">${t('USD reference prices, before tax and shipping.','美元参考价，未含税费及运费。')}</p>
-    <div><a class="v7-plain-link" href="./?view=sirius&lang=${language}#specs">${t('View full product details','查看完整产品详情')} ↗</a><a class="v7-plain-link" href="${escapeHtml(commerceConfig.policies.warranty)}">${t('Limited warranty','有限保修')} ↗</a></div>
-   </footer>
+ <div class="v7-frame v7-spec-comparison">
+  <div class="v7-kit-intro">
+   <header class="v7-section-heading">
+    <h2 id="v7-kits-title">${hostCopy(host,'heading','Compare kits.','套装对比。')}</h2>
+   </header>
+   <div class="v7-kit-art-grid" aria-hidden="true">${kits.map(kit=>renderKitArt(host,kit)).join('')}</div>
+  </div>
+  <table class="v7-spec-table" aria-labelledby="v7-kits-title" aria-describedby="v7-spec-price-note">
+   <colgroup><col class="v7-spec-label-col"><col span="${kits.length}"></colgroup>
+   <thead><tr class="v7-spec-columns">
+    <th scope="col">${t('Kit extras','额外配件')}</th>
+    ${kits.map(kit=>`<th scope="col" class="v7-spec-kit-title">${escapeHtml(kit.name)}</th>`).join('')}
+   </tr></thead>
+   <tbody id="versions">
+   ${extras.map(({label,option})=>`
+    <tr><th class="v7-spec-label" scope="row">${escapeHtml(value(label))}</th>${kits.map(kit=>boxStatus(kit[option])).join('')}</tr>`).join('')}
+   </tbody>
+   <tfoot><tr><th scope="row">${t('Reference price','参考价格')}</th>${kits.map(kit=>`<td>${money(kit.price)}</td>`).join('')}</tr></tfoot>
+  </table>
+  <p id="v7-spec-price-note">${t('USD reference prices, before tax and shipping.','美元参考价，未含税费及运费。')}</p>
+  <div class="v7-kit-common">
+   <h3>${t('Included in both kits','两个套装均包含')}</h3>
+   <ul>${shared.map(item=>`<li>${escapeHtml(value(item.label))}</li>`).join('')}</ul>
+   <p><a class="v7-plain-link" href="${escapeHtml(commerceConfig.policies.warranty)}">${escapeHtml(value(warranty.value))} ↗</a></p>
   </div>
  </div>`;
 }
 
 function setLanguage(lang) {
  language=lang.startsWith('zh')?'zh':'en';
+ renderSpecifications();
  renderKits();
 }
 window.ReserveV7Commerce = {setLanguage};
-renderKits();
+setLanguage(language);
 document.addEventListener('shopify:section:load', event => {
- if (event.target.querySelector('#v7-kits')) renderKits();
+ if (event.target.querySelector('#v7-kits')) setLanguage(language);
 });

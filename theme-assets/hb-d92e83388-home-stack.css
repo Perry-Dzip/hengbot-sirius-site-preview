@@ -69,7 +69,7 @@ html[data-style] .home-stack .home-stack-card img {
 }
 
 /* Keep the theme editor's existing slot IDs when changing the default photographs. */
-.home-stack-card--play { --stack-x: 53%; --stack-y: 20%; }
+.home-stack-card--play { --stack-x: 53%; --stack-y: 46%; }
 .home-stack-card--controls { --stack-x: 47%; --stack-y: 70%; }
 .home-stack-card--terrain { --stack-x: 52%; --stack-y: 70%; }
 .home-stack-card--hello { --stack-x: 62%; --stack-y: 50%; }
@@ -182,6 +182,12 @@ html[data-style] .home-stack .home-stack-copy p {
   html[data-style] .home-stack .home-stack-card--story .home-stack-copy p {
     margin-top: 1vw;
     font-size: clamp(13px, 3.7vw, 15px);
+  }
+}
+/* On the porch the robot occupies the lower right. Shade only the caption. */
+@media (orientation: landscape) and (min-width: 960px) {
+  .home-stack-card.home-stack-card--play::after {
+    background: radial-gradient(ellipse 46% 46% at 5% 100%, rgb(5 9 14 / .81), rgb(5 9 14 / .55) 38%, transparent 100%);
   }
 }
 @media (min-aspect-ratio: 2/1) {
