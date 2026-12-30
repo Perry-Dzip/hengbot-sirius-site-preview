@@ -14,7 +14,7 @@ const desk=(()=>{
  const plural=['宠物抢球','3D 打印','赛事对抗'];
  const make=(title,when,keys,suffix='')=>({title,when,keys,suffix});
  const sceneRows=[
-  make('质感对比','12/30 12:53',['final-pet','final-print','final-arena'],'3 张'),
+  make('质感对比','12/30 14:25',['final-pet','final-print','final-arena'],'3 张'),
   make('景深对比','12/30 10:26',['depth-pet','depth-print','depth-arena'],'20 张'),
   make('场景文案','12/30 10:13',captions.keys,'A · D · B'),
   make('终选对比','12/30 00:20',['history-pet','history-print','history-arena'],'20 张'),
@@ -24,7 +24,7 @@ const desk=(()=>{
  const [latest,depthRow,captionRow,,,originalRow]=sceneRows;
  const partRows=[
   make('部件文案','12/30 10:13',['design-copy'],'4 组'),
-  make('套装图','12/29 18:20',['kit-art'],'04'),
+  make('套装图','12/30 14:25',['kit-art'],'04'),
   make('玩球动效','12/28 11:45',['autonomy'],'03'),
   make('仿生特写','12/28 11:45',['bionic'],'03')
  ];
@@ -42,7 +42,7 @@ const desk=(()=>{
    const page=key=>{const r=review.find(x=>x.key===key);return item(key,(r.short||'')+r.label,r.art)};
    switch(track.key){
      case 'seo':return track.routes.map(page);
-     case 'images':return [page('companions'),item('shortlist','终选图集','photo','20 张'),item('kit-art','套装图','box'),
+     case 'images':return [page('companions'),item('kit-art','套装图','box'),item('shortlist','终选图集','photo','首页采用 3 张'),
        ...sceneRows.map(row=>item(row.keys[0],row.title,row===captionRow?'file':'stack',row.when,row.keys)),
        item('depth-board','景深版图集','folder'),item('history-board','上版图集','folder')];
      case 'frontend':return [page('exploded'),item('design-copy','部件文案'),item('heroes','首页 Hero','film'),item('display','大屏预览','screen')];
@@ -53,10 +53,14 @@ const desk=(()=>{
  const trackNav=(track,review)=>{
    const n=remaining(track,review),isActive=trackFor(active)===track;
    const link=navLink(track.key,track.title,track.icon,n?`<b>${n}</b>`:icon('arrow',14));
-   const children=isActive?entries(track,review).map(entry=>{
+   const links=isActive?entries(track,review):[];
+   const entryLink=entry=>{
      const id=entry.keys.includes(active)?active:entry.key;
      return navLink(id,entry.label,'',entry.suffix==='待选'?'<small>待选</small>':'');
-   }).join(''):'';
+   };
+   const children=track.key==='images'&&isActive
+     ?links.slice(0,3).map(entryLink).join('')+'<details'+(links.slice(3).some(row=>row.keys.includes(active))?' open':'')+'><summary>历史选稿'+icon('down',14)+'</summary><div>'+links.slice(3).map(entryLink).join('')+'</div></details>'
+     :links.map(entryLink).join('');
    return `<div class="wb-channel${isActive?' is-current':''}">${link}${isActive?'<div>'+children+'</div>':''}</div>`;
  };
  const setDrawer=opened=>{
@@ -116,8 +120,8 @@ const desk=(()=>{
      const r=row||(active==='depth-board'?depthRow:make('上版图集','12/30 00:20',[],'')),current=r===latest;
      const shortcut=scene?`<a href="#final-${['pet','print','arena'][row.keys.indexOf(active)]}">查看质感对比 ${icon('arrow',15)}</a>`:'';
      const adopted=scene?homeChoice[['P','D','A'][row.keys.indexOf(active)]]:null;
-     let tag=scene?(current||r===captionRow?'首页采用 ':'历史对照 ')+adopted+(r===captionRow?' · '+'ABCDE'[captionChoice[adopted]]:''):active==='design-copy'?'预购页采用 05 / 02 / 02 / 05':archivedBoard?'历史存档':'预购页采用 '+r.suffix;
-     aux.innerHTML=`<div class="wb-round"><div><span>${icon('check',14)}${current?'已更新':'已归档'}</span><time>${r.when}</time><b>${tag}</b></div>
+     let tag=scene?(current||r===captionRow?'首页采用 ':'历史对照 ')+adopted+(current||r===captionRow?' · '+approvedVersion(adopted):'')+(r===captionRow?' · '+'ABCDE'[captionChoice[adopted]]:''):active==='design-copy'?'预购页采用 05 / 02 / 02 / 05':archivedBoard?'历史存档':'预购页采用 '+r.suffix;
+     aux.innerHTML=`<div class="wb-round"><div><span>${icon('check',14)}${current||active==='kit-art'?'已定稿':'已归档'}</span><time>${r.when}</time><b>${tag}</b></div>
        ${current?`<a href="#${captionRow.keys[row.keys.indexOf(active)]}">查看图文 ${icon('arrow',15)}</a>`:
         archivedBoard?'<a href="#shortlist">查看当前图集 →</a>':shortcut}</div>`+
        (r===originalRow?sceneTabs(photoGroups.map(g=>g.key)):'');
@@ -133,7 +137,7 @@ const desk=(()=>{
      <a href="#${key}" class="wb-img" aria-label="对比 ${g.id} 调整前后">
        <img src="./theme-assets/${g.photo.desktop}" alt="${g.photo.alt}" width="640" height="360"><span>${icon('stack',16)}前后对比</span>
      </a>
-     <div class="wb-chapter"><span>${g.title}</span><small>${g.id} · ${'ABCDE'[captionChoice[g.id]]}</small></div>
+     <div class="wb-chapter"><span>${g.title}</span><small>${g.id} · ${approvedVersion(g.id)} · ${'ABCDE'[captionChoice[g.id]]}</small></div>
      <a href="#${g.key}" class="wb-lines"><strong lang="en">${h}</strong><span lang="en">${t}</span>
      <small>${zh}${zt}</small></a>
    </article>`;
@@ -143,13 +147,12 @@ const desk=(()=>{
    const review=reviewList(),current=tracks.find(t=>t.key===active);
    if(current){
      const rows=entries(current,review);
+     const list=items=>items.map(r=>'<div class="wb-index-row"><a href="#'+r.key+'">'+icon(r.ico,19)+'<strong>'+r.label+'</strong><small>'+r.suffix+'</small>'+icon('arrow',16)+'</a>'+(r.keys.length>1?sceneTabs(r.keys):'')+'</div>').join('');
      v.innerHTML=`<section class="wb-dash">
       <div class="wb-intro"><h1>${current.title}</h1><p>负责会话 · ${current.owner}</p></div>
-      <div class="wb-index">${rows.map(r=>`<div class="wb-index-row">
-       <a href="#${r.key}">${icon(r.ico,19)}<strong>${r.label}</strong><small>${r.suffix}</small>${icon('arrow',16)}</a>
-       ${r.keys.length>1?sceneTabs(r.keys):''}</div>`).join('')}</div>
       ${current.key==='images'?`<div class="wb-sec"><h2>首页图文定稿</h2>${ext('index.html#home-scene-1','查看首页')}</div>
        <div class="wb-stories">${captions.scenes.map(approvedScene).join('')}</div>`:''}
+      <div class="wb-index">${current.key==='images'?list(rows.slice(0,3))+'<details class="wb-past"><summary>'+icon('folder')+'历史选稿与修改记录'+icon('down',16)+'</summary>'+list(rows.slice(3))+'</details>':list(rows)}</div>
       ${current.key==='motion'?`<div class="wb-sec"><h2>功能卡动效</h2>${ext('pre-order.html#reserve-features','查看预购页')}</div>
        <div class="wb-clips">${[['ai',5,'俯身问候'],['autonomy',2,'绕到侧面'],['bionic',2,'从脚爪往上看']].map(([key,take,label])=>`<button data-clip="${key}" data-take="${take}" aria-label="播放或暂停${label}"><img src="${film(key,take)}" alt="">${icon('film',16)} ${label}</button>`).join('')}</div>`:''}
       <p class="wb-foot">右上角的选稿清单默认只包含这个会话的内容。时间为北京时间。</p></section>`;

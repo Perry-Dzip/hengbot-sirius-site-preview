@@ -10,6 +10,7 @@
 .wb svg{flex:none}
 .wb a,.wb button{-webkit-tap-highlight-color:transparent}
 .wb-skip{position:fixed;top:-100px;left:8px;padding:10px;background:white;z-index:150}
+.wb-skip:not(:focus){clip-path:inset(100%);pointer-events:none}
 .wb-skip:focus{top:8px}
 #view{min-width:0;outline:0}
 #wb-work{min-width:0;margin:0;padding:0;width:100%;background:white}
@@ -297,6 +298,13 @@
 .wb-hubs small{color:#8f4315;background:#f8e6df;border-radius:5px;padding:3px 7px;font-size:12px}
 .wb-index{margin:26px 0;border-top:1px solid var(--wb-stroke)}
 .wb-index-row{border-bottom:1px solid var(--wb-stroke)}
+.wb-past>summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:16px 8px;color:var(--wb-dim);font-size:14px;list-style:none}
+.wb-past>summary::-webkit-details-marker{display:none}
+.wb-past>summary:hover{background:var(--wb-tint)}
+.wb-past>summary svg:last-child{margin-left:auto;transform:rotate(-90deg)}
+.wb-past[open]>summary svg:last-child{transform:none}
+.wb-past[open]>summary{border-bottom:1px solid var(--wb-stroke)}
+#wb-nav .wb-channel details>summary{min-height:36px;font-size:13px;padding:8px 10px;color:var(--wb-dim)}
 .wb-index-row>a{padding:17px 8px}
 .wb-index-row strong{font-size:16px;font-weight:500}
 .wb-index-row .wb-round-tabs{gap:6px;flex-wrap:wrap;margin:-5px 0 15px 39px}

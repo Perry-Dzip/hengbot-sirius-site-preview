@@ -94,7 +94,7 @@ function createCompanionReview(storeKey, pages, refresh, onExport) {
     "mode": "fossil",
     "art": [
       "tyrannosaurus-hero",
-      "tyrannosaurus-scene"
+      "fossil-ground"
     ],
     "en": [
       "A dinosaur in the living room.",

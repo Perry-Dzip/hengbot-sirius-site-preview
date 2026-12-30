@@ -50,11 +50,11 @@
   min-height:44px;margin-top:.5em;padding:.82em 1.45em;border:0;border-radius:100px;
   font-size:clamp(14px,1.08cqi,21px);font-weight:400;line-height:1.2;text-decoration:none;
 }
-.beyond-action span {font:1.12em/1 system-ui}
+.beyond-action [aria-hidden] {font:1.12em/1 system-ui}
 .hb-beyond a.beyond-action:hover {background:#ffffff20}
 .hb-beyond a:focus-visible {outline:2px solid white;outline-offset:6px}
 @media(prefers-reduced-motion:no-preference) {
-  .beyond-action span{transition:transform .25s ease}
+  .beyond-action [aria-hidden]{transition:transform .25s ease}
   .beyond-action:hover span{transform:translate(2px,-2px)}
 }
 /* The first two layers are part of the FAQ fade. Never duplicate its empty spacer. */
@@ -86,9 +86,17 @@ body[data-page=home] .home-closing-sequence:not(.is-scrubbed) .has-concepts {pad
 }
 /* 06 · Shared by the approved homepage, the gallery and its thumbnails. */
 [data-look=fossil]{--hue:201 111 79}
-[data-look=fossil] .beyond-detail {transform:none;opacity:.2;top:0;left:38%;height:100%;width:66%;mask-image:radial-gradient(ellipse 46% 49%,black,transparent)}
+/* The supporting drawing contains only rocks and plants. Match the sketch's ground plane. */
+[data-look=fossil] .beyond-art::before,[data-look=fossil] .beyond-art::after {content:none}
+[data-look=fossil] .beyond-art .beyond-detail {
+  width:59%;left:41.5%;top:3%;height:88%;transform:none;
+  filter:grayscale(1) invert(1) contrast(1.55);
+  opacity:.51;
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 27%,transparent 48%,#000 76%,#000 90%,transparent);
+  mask-composite:add;
+}
 [data-look=fossil] .beyond-main {width:54%;left:44%;top:4%}
 @container concepts (max-width:640px) {
  [data-look=fossil] .beyond-main{width:96%;left:2%}
- [data-look=fossil] .beyond-detail{width:100%;left:0}
+ [data-look=fossil] .beyond-art .beyond-detail{width:100%;left:0;height:82%;top:3%}
 }

@@ -12,10 +12,21 @@ const zoom=icon('<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 
 const safeNames=new Set(['final-pet','final-print','final-arena','shortlist']);
 const by=(arr,k='id')=>Object.fromEntries(arr.map(q=>[q[k],q]));
 function makeSceneFinal(config){
- const {groups,old,base='',offline=false,show,refresh,logo}=config,keys=[...safeNames],lookup=by(groups,'key');
+ const {groups:comparisons,old,base='',offline=false,show,refresh,logo}=config,keys=[...safeNames],lookup=by(comparisons,'key');
+ let groups=comparisons;
  const finish=config.edition==='finish',archive=config.edition==='depth',depth=finish||archive,adopted=config.adopted||{},date=depth?'2026-12-30':'2026-12-29';
  const previous=by(old);
  const finals=by(groups.flatMap(g=>g.items)),all={...previous,...finals};
+ // Gallery slots follow the selected revision, including a take on the left.
+ // Previous per-image notes must never be relabelled as feedback on a different picture.
+ const galleryById={...finals};
+ const galleryGroups=()=>comparisons.map(group=>({...group,items:group.items.flatMap(item=>{
+  const selected=adopted[group.code];
+  if(!finish||!previous[selected]||item.before!==selected)return [item];
+  const retained=checked(item.id,true)||liked(item.id,true)||text(item.id,true).trim();
+  return retained?[previous[selected],item]:[previous[selected]];
+ })}));
+ if(finish)for(const id of Object.values(adopted))if(previous[id])galleryById[id]=previous[id];
  const selectedNames={P01R:'本次所选',D01A:'外观参考',A01R:'本次所选'};
  for(const g of groups)for(const x of g.items){if(!previous[x.before])throw Error('Missing reference '+x.before)}
  const storagePrefix=finish?'hb-sirius-scenes-r5-1230:':depth?'hb-sirius-scenes-r4-1230:':'hb-sirius-scenes-r3-1229:',temp=Object.create(null),unsaved=new Set();let noDisk=false;
@@ -73,18 +84,18 @@ function makeSceneFinal(config){
  const text=(id,mode=isBoard)=>read(prefix(mode)+'note:'+id);
  const chosen=(group,mode=isBoard)=>{
   const id=first(group.code,mode);
-  return id[0]===group.code&&(mode?finals:all)[id]||null;
+  return id[0]===group.code&&(mode?galleryById:all)[id]||null;
  };
  const count=(mode=false)=>groups.filter(c=>chosen(c,mode)).length;
  const ballot=(mode=isBoard)=>{
-  const ids=Object.keys(mode?finals:all),list=groups.map(row=>({
+  const ids=Object.keys(mode?galleryById:all),list=groups.map(row=>({
    group:row.title,first:chosen(row,mode)?.id||'',alternates:ids.filter(id=>id[0]===row.code&&liked(id,mode)&&!checked(id,mode)),
    notes:ids.filter(id=>id[0]===row.code&&text(id,mode).trim()).map(id=>({id,text:text(id,mode)}))
   }));
-  return {owner:'运营-图片处理',round:'Sirius / '+date,view:finish?(mode?'质感版图集':'质感对比'):depth?(mode?'景深版图集':'景深对比'):(mode?'上版图集':'终选对比'),list};
+  return {owner:'运营-图片处理',round:'Sirius / '+date,view:finish?(mode?'终选图集':'质感对比'):depth?(mode?'景深版图集':'景深对比'):(mode?'上版图集':'终选对比'),list};
  };
  const printed=id=>id.endsWith('-R4')?id.slice(0,-3)+'（景深版）':id.endsWith('-R3')?id.slice(0,-3)+(finish?'（终选版）':'（调整前）'):id;
- const label=id=>printed(id)+' '+(all[id]?.title||'');
+ const label=id=>printed(id)+(finish&&finals[id]?.baseline?'（质感版）':'')+' '+(all[id]?.title||'');
  function summary(mode=false){
   const b=ballot(mode);
   return '负责会话 · '+b.owner+'\n'+b.round+' · '+b.view+'\n\n'+b.list.map(q=>[q.group+' · '+(q.first?label(q.first):'已归档'),q.alternates.length?'备选  '+q.alternates.map(label).join('、'):'',...q.notes.map(t=>'['+t.id+'] '+t.text.trim())].filter(Boolean).join('\n')).join('\n\n');
@@ -118,7 +129,7 @@ function makeSceneFinal(config){
    else if(t==='save'){el.textContent=msg()}
    else if(t==='group'){
     const pick=chosen(lookup[el.dataset.r3Group]);
-    el.textContent=pick?'首选 '+pick.id:'已归档'
+    el.textContent=pick?(pick.id===adopted[pick.id[0]]?(archive?'当时采用 ':finish?'首页采用 ':'首选 '):'首选 ')+printed(pick.id):'已归档'
    }else if(t==='note'){
     if(el!==document.activeElement)el.value=text(id)
    }
@@ -132,7 +143,7 @@ function makeSceneFinal(config){
     card.hidden=selectedOnly&&!showTake;
    });
    const f=root.querySelector('[data-r3=filter]');
-   if(f){f.textContent=selectedOnly?'查看全部 20 张':'只看已选 '+total;f.disabled=!total&&!selectedOnly;f.setAttribute('aria-pressed',String(selectedOnly))}
+   if(f){f.textContent=selectedOnly?'查看全部':'只看已选 '+total;f.disabled=!total&&!selectedOnly;f.setAttribute('aria-pressed',String(selectedOnly))}
    for(const q of groups){
     const sec=root.querySelector('#section-'+q.code);
     if(!sec)continue;
@@ -156,7 +167,7 @@ function makeSceneFinal(config){
  const pic=(q,style='',key=device)=>`<img class="${style}" draggable="false" alt="${escape(q.alt||q.title)}" style="object-position:${escape(q.objectPosition||'50% 50%')}" src="${path(q,key)}" decoding="async">`;
  function displayChange(){
   const href=offline?'新稿终选.html':location.pathname+location.search+(config.history?'#history-board':archive?'#depth-board':'#shortlist');
-  return `<a class="hbf-boardlink" href="${escape(href)}" rel="noopener" target="_blank">查看 20 张图 ${icon('<path d="M6 18 18 6M7 6h11v11"/>',16)}</a>`;
+  return `<a class="hbf-boardlink" href="${escape(href)}" rel="noopener" target="_blank">查看图集 ${icon('<path d="M6 18 18 6M7 6h11v11"/>',16)}</a>`;
  }
  const refs=item=>[...new Set([item.before,item.baseline,item.origin,g.anchor,item.id.slice(0,3),...(item.id.startsWith('D01')?['D01R','D01B','D01C','D01D','D01E']:[])])].filter(k=>previous[k]);
  const order=item=>[...refs(item),...g.items.map(x=>x.id).filter(id=>id!==item.id)];
@@ -191,13 +202,13 @@ function makeSceneFinal(config){
  }
  const boardCard=q=>`<article class="hbf-entry" data-home="${q.id===adopted[q.id[0]]}">
   ${btn('single',pic(q).replace('decoding="async"','loading="lazy" decoding="async"')+mark(q.id)+'<span class="hbf-expand">'+expand+'</span>','hbf-image',`data-r3-id="${q.id}" aria-label="查看 ${escape(label(q.id))}"`)}
-  <div class="hbf-caption"><span class="hbf-id">${q.id.replace(/-R[34]$/,'')}</span><strong>${escape(q.title)}</strong></div>
+  <div class="hbf-caption"><span class="hbf-id">${printed(q.id)}${finish&&q.baseline?'（质感版）':''}</span><strong>${escape(q.title)}</strong></div>
   <div class="hbf-choices">${bar(q)}${btn('remark','备注','hbf-comment',`data-r3-id="${q.id}"`)}</div></article>`;
  function board(){
   root.innerHTML=`<div class="hbf-brief">
    <div class="hbf-brand">${logo?`<img alt="Hengbot" src="${escape(logo)}">`:''}<h1>Sirius <span>场景终选</span></h1></div>
    <div class="hbf-tools">${modes()}${savebuttons()}</div></div>
-   <div class="hbf-bsub"><span>${finish?'本轮更新了 P01F、D01J 和 A01F，其他 17 张沿用景深版。':depth?'12 月 30 日 10:26 的景深版，共 20 张。':'12 月 30 日首轮终选，共 20 张。'}</span><span data-r3-role="save"></span></div>
+   <div class="hbf-bsub"><span>${finish?'首页定稿　P01F 景深版 · D01J 质感版 · A01F 质感版':depth?'12 月 30 日 10:26 的景深版，共 20 张。':'12 月 30 日首轮终选，共 20 张。'}</span><span data-r3-role="save"></span></div>
    <div class="hbf-bnav">${groups.map(q=>btn('jump',q.title+`<small>${q.items.length}</small>`,'',`data-r3-dst="${q.key}"`)).join('')}${btn('filter','只看已选','hbf-filter')}</div>
    <div class="hbf-empty" hidden>这里还没有首选或备选。${btn('filter','回到全部新稿')}</div>
    ${groups.map((row,j)=>`<section class="hbf-section" id="section-${row.code}">
@@ -339,9 +350,11 @@ function makeSceneFinal(config){
  }
  function init(v,key,itemId){
   dispose();
-  view=v;isBoard=key==='shortlist';g=lookup[key]||groups[0];
+  view=v;isBoard=key==='shortlist';
+  groups=isBoard&&finish?galleryGroups():comparisons;
+  g=lookup[key]||groups[0];
   if(!isBoard&&view.dataset.hbfVisited!==(finish?'f':depth?'d':'h')+key){
-   const selection=depth?finals[adopted[g.code]]:chosen(g,false);
+   const selection=depth?all[adopted[g.code]]:chosen(g,false);
    if(selection&&!view.dataset[(finish?'hbf':depth?'hbd':'hbh')+g.code]){
     let at=g.items.findIndex(q=>q.id===selection.id);
     if(at<0){
@@ -390,7 +403,7 @@ function makeSceneFinal(config){
     value=!checked(id);
     write(prefix(isBoard)+'chosen:'+id[0],value?id:'');
     if(value)write(prefix(isBoard)+'reserve:'+id,'');
-    update(value?groupFor(id).title+' · 本机首选 '+printed(id):(depth?(archive?'已恢复当时稿 ':'已恢复首页稿 ')+adopted[id[0]]:'已取消首选 '+id));break;
+    update(value?groupFor(id).title+' · 本机首选 '+printed(id):(depth?(archive?'已恢复当时稿 ':'已恢复首页稿 ')+printed(adopted[id[0]]):'已取消首选 '+id));break;
    case 'report':report();break;
    case 'txt':case 'json':
     file('Sirius-运营-图片处理-'+(finish?'质感版-':archive?'景深版-':'')+(isBoard?'场景终选':'修订对比')+'-'+date+'.'+d.r3,d.r3==='json'?JSON.stringify(ballot(),null,2):summary(isBoard),d.r3==='json'?'application/json':'text/plain;charset=utf-8');break;

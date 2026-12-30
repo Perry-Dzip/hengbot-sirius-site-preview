@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Sirius · 官网选稿工作台</title>
 <link rel="icon" href="./theme-assets/hb-7947f2448-logo-black.png">
-<link rel="stylesheet" href="./theme-assets/hb-kit-scenes.css?v=42f447b9b598">
+<link rel="stylesheet" href="./theme-assets/hb-kit-scenes.css?v=70acdbbad150">
 <link rel="stylesheet" href="./theme-assets/hb-exploded-view.css?v=4c88e140b6ea">
 <link rel="stylesheet" href="./theme-assets/hb-studio-review.css?v=84cc67ce0e22">
 <style>
@@ -42,6 +42,11 @@ main{padding-bottom:48px}h1,h2{font-weight:550;font-size:20px;letter-spacing:-.0
 label{display:block;margin-top:17px;font-size:13px;color:var(--muted)}textarea{resize:vertical;width:100%;border-radius:7px;padding:10px 12px;background:white;border:1px solid var(--line);display:block;min-height:72px;margin-top:7px;font-size:14px;color:var(--ink)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3%}.pair b{font-size:clamp(15px,2vw,25px);font-weight:500;letter-spacing:-.02em}
 .kit-preview{padding:7% 5% 6%;background:#f4f6f9;border:1px solid #e9ebee;border-radius:14px}
+.kit-preview[data-kit-tone=dark]{color:#f5f6fa;background:radial-gradient(ellipse at 50% 75%,#3d1822,transparent 80%),#100e12;border-color:#241e26}
+.kit-preview[data-kit-tone=dark] .spec{color:#c0c2ca;border-color:#ffffff24}
+.kit-tones{display:inline-flex;border-radius:100px;background:#ebedef;padding:3px}
+.kit-tones button{border:0;border-radius:100px;min-height:32px;line-height:1.2;color:#565f6b}
+.kit-tones button[aria-pressed=true]{background:#fff;color:#161b20;box-shadow:0 1px 4px #0001}
 .kit-preview h3{font-size:clamp(22px,2.8vw,38px);line-height:1.1;letter-spacing:-.04em;text-align:center;font-weight:400;margin-bottom:8%}
 .spec{margin-top:3%;display:flex;gap:3%;font-size:13px;padding:10px 0;border-block:1px solid #dadddf;color:#484f58}
 .spec span{width:48%}.v7-kit-art-products[data-kit-art^="0"]{border-radius:10px}
@@ -65,9 +70,9 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <link rel="stylesheet" href="./theme-assets/hb-scene-final.css?v=8495de027a62">
 <link rel="stylesheet" href="./theme-assets/hb-scene-copy.css?v=e8ba0d2542ed">
 <link rel="stylesheet" href="./theme-assets/hb-blog-review.css?v=7f75d48f5ec7">
-<link rel="stylesheet" href="./theme-assets/hb-beyond.css?v=d01359920edc">
+<link rel="stylesheet" href="./theme-assets/hb-beyond.css?v=a04ee0bae355">
 <link rel="stylesheet" href="./theme-assets/hb-beyond-review.css?v=a3cc78948868">
-<link rel="stylesheet" href="./theme-assets/hb-workbench-archive.css?v=a8b95341524f">
+<link rel="stylesheet" href="./theme-assets/hb-workbench-archive.css?v=0155d6060006">
 </head>
 <body class="wb">
 <a class="wb-skip" href="#view">跳到当前内容</a>
@@ -115,9 +120,9 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <script src="./theme-assets/hb-scene-retouch.js?v=de4a9b61528a"></script>
 <script src="./theme-assets/hb-scene-final-data.js?v=b22917d80437"></script>
 <script src="./theme-assets/hb-scene-depth-data.js?v=0aab614eba5b"></script>
-<script src="./theme-assets/hb-scene-final.js?v=2f47ba8dceb3"></script>
+<script src="./theme-assets/hb-scene-final.js?v=2a8ef1cd1278"></script>
 <script src="./theme-assets/hb-scene-copy.js?v=85183fc3943f"></script>
-<script src="./theme-assets/hb-beyond-review.js?v=e7b20c89623c"></script>
+<script src="./theme-assets/hb-beyond-review.js?v=0369694bc5d9"></script>
 <script src="./theme-assets/hb-blog-topics.js?v=fde7ca71e4c7"></script>
 <script src="./theme-assets/hb-blog-review.js?v=238d1d3f74b0"></script>
 <script>
@@ -134,7 +139,7 @@ const info=[
   ['沿背线推进','从肩部切入后腿，再从上方看脊背。'],
   ['从表情到动作','靠近面屏，沿前肩移到腿部，落在关节细节上。'],
   ['从脚爪往上看','从足端抬升，经过连杆，慢慢带到背部和尾巴。']]},
- {key:'kit-art',title:'套装图',en:'Choose your kind of play.',preview:3,tip:'沿用 01 的浅底和配件排布，换上 03 的头部特写。阴影贴近物件，边缘逐渐淡出。预购页按主题切换背景。',items:[
+ {key:'kit-art',title:'套装图',en:'Choose your kind of play.',preview:3,tip:'头部特写与配件位置保持一致。预购页和产品页的套装背景跟随网站明暗模式。',items:[
   ['整机浅底','完整站姿配浅灰底。两套机身等大，右侧单列额外配件。'],
   ['整套开箱','沿用购买区的整套照片，直接对照包装和随箱物品。'],
   ['深色特写','用深底收住头部裁切，手柄、电池和充电座分格陈列。'],
@@ -158,6 +163,9 @@ const current=Object.fromEntries(info.map(g=>[g.key,votes[g.key].index>=0?votes[
 const retouch=typeof createRetouchReview==='function'&&typeof sceneRetouchData!=='undefined'&&sceneRetouchData
   ?createRetouchReview(sceneRetouchData,photoGroups,storeKey):null;
 const homeChoice=Object.freeze({P:'P01F',D:'D01J',A:'A01F'});
+// A scene code identifies the composition. A take also identifies the selected revision.
+const homeTakes=Object.freeze({...homeChoice,P:'P01F-R4'});
+const approvedVersion=id=>homeTakes[id[0]]===id+'-R4'?'景深版':'质感版';
 const captionChoice=Object.freeze({P01F:0,D01J:3,A01F:1});
 const partChoice=Object.freeze({body:4,leg:1,head:1,battery:4});
 const previewChoices=Object.freeze({'kit-art':3,autonomy:2,bionic:2});
@@ -220,9 +228,11 @@ const depthKeys=priorReview.keys.map(depthLink);
 const depthOld=[...originalPhotos,...sceneFinalData.groups.flatMap(g=>g.items.map(i=>({...i,id:i.id+'-R3'})))];
 const depthReview=window.makeSceneFinal({...archiveConfig,history:false,edition:'depth',show:k=>show(depthLink(k)),
   groups:sceneDepthData.groups,adopted:homeChoice,old:depthOld});
-const finalReview=window.makeSceneFinal({...archiveConfig,history:false,edition:'finish',show,groups:recentGroups,adopted:homeChoice,
+const finalReview=window.makeSceneFinal({...archiveConfig,history:false,edition:'finish',show,groups:recentGroups,adopted:homeTakes,
   old:[...depthOld,...sceneDepthData.groups.flatMap(g=>g.items.filter(i=>textureEdits[i.id]).map(i=>({...i,id:i.id+'-R4'})))]});
-const captions=createSceneCaptions(recentGroups,storeKey,pages,captionChoice);
+// Keep both originals in the comparison. Reuse the approved cut for copy, summaries and cover cards.
+const chosenGroups=recentGroups.map(g=>homeTakes[g.code]===homeChoice[g.code]?g:sceneDepthData.groups.find(d=>d.code===g.code));
+const captions=createSceneCaptions(chosenGroups,storeKey,pages,captionChoice);
 const historyKeys=priorReview.keys.map(archiveLink);
 const editorial=window.makeBlogReview?.({show,refresh:tabs,summary:()=>summary('blog')});
 const otherPets=typeof createCompanionReview==='function'?createCompanionReview(storeKey,pages,tabs,()=>summary('companions')):null;
@@ -293,6 +303,9 @@ function product(id,i){
   const art=i===1?part('flatlay',id):part(i===0?'body':'sirius',id)+(id==='starter'?'':['controller','battery','dock'].map(n=>part(n,id)).join(''));
   return `<div class="v7-kit-art v7-kit-art--${id}"><div class="v7-kit-art-products" data-kit-art="${num(i)}">${art}</div></div>`;
 }
+let kitTone=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+try{const savedTone=localStorage.getItem('sirius:appearance');if(['light','dark'].includes(savedTone))kitTone=savedTone}catch{}
+const kitSwitcher=()=>`<div class="kit-tones" role="group" aria-label="套装背景">${['light','dark'].map((tone,j)=>`<button type="button" data-preview-tone="${tone}" aria-pressed="${tone===kitTone}">${j?'深色':'浅色'}</button>`).join('')}</div>`;
 const pair=i=>`<div class="pair"><div>${product('starter',i)}<b>Starter</b></div><div>${product('essentials',i)}<b>Essentials</b></div></div>`;
 const filmVersions={"hb-feature-autonomy-01.gif": "613bfcb5cfc6", "hb-feature-autonomy-01.webp": "f9ce51dcf4cf", "hb-feature-autonomy-02.gif": "1c955ada1a27", "hb-feature-autonomy-02.webp": "b90c6bff3962", "hb-feature-bionic-01.gif": "7b3f79775545", "hb-feature-bionic-01.webp": "82a0bed270b6", "hb-feature-bionic-02.gif": "6ab7c1d5374c", "hb-feature-bionic-02.webp": "e25c404002e9", "hb-hd-ai-loop.webp": "ce48fdc74021", "hb-hd-ai.webp": "c81c9987363e", "hb-hd-autonomy-loop.webp": "7b2fb7a375a3", "hb-hd-autonomy.webp": "c4af2f2bafd2", "hb-hd-bionic-loop.webp": "665cd5969c0f", "hb-hd-bionic.webp": "1892cde69a0f", "hb-hd-custom-loop.webp": "94f1478b1f99", "hb-hd-custom.webp": "38ab7716dc9a", "hb-hd-memory-loop.webp": "7f1a4f395225", "hb-hd-memory.webp": "0ec8795e27f4", "hb-hd-senses-loop.webp": "c36d9c69efcf", "hb-hd-senses.webp": "1d6107927700"};
 function film(key,i,ext='webp'){
@@ -808,7 +821,7 @@ function render(entry){
     }).join('')}
     ${(captions?.scenes||[]).map(g=>`<figure>
       <div class="approved-img"><img alt="${g.photo.title}" src="./theme-assets/${g.photo.desktop}"></div>
-      <figcaption><small>图 ${g.order}　${g.title}　/　${g.id}</small>
+      <figcaption><small>图 ${g.order}　${g.title}　/　${g.id} · ${approvedVersion(g.id)}</small>
         <h3 lang="en">${g.lines[captionChoice[g.id]][1]}</h3><p lang="en">${g.lines[captionChoice[g.id]][2]}</p>
         <a class="sc-link" href="#${g.key}">已采用 ${'ABCDE'[captionChoice[g.id]]} · 查看图文 →</a>
       </figcaption></figure>`).join('')}
@@ -824,9 +837,9 @@ function render(entry){
   view.innerHTML=`<div class="layout">
    <section><div class="row"><h1>${g.title}<span>${num(i)}　${g.items[i][0]}</span></h1>
     <div class="tools"><button id="compareBtn">${compareText}</button><button data-shift="-1" aria-label="上一稿">←</button><button data-shift="1" aria-label="下一稿">→</button></div></div>
-    ${kit?`<div class="kit-preview"><h3>${g.en}</h3>${pair(i)}<div class="spec"><span>HENGBOT Sirius</span><span>HENGBOT Sirius</span></div></div>`:
+    ${kit?`<div class="kit-preview" data-kit-tone="${i===3?kitTone:'light'}"><h3>${g.en}</h3>${pair(i)}<div class="spec"><span>HENGBOT Sirius</span><span>HENGBOT Sirius</span></div></div>`:
     `<button class="art motion" id="stage" aria-label="播放或停止本稿" aria-pressed="false"><strong lang="en">${g.en}</strong><img src="${film(active,i)}" alt="${g.items[i][0]}"></button>`}
-    <div class="controls">${kit?'<span>两列为同一方案下的两套配置</span>':`<div class="end"><button id="mode">循环播放</button>GIF · ${g.duration}</div>`}
+    <div class="controls">${kit?(i===3?kitSwitcher():'<span>两列为同一方案下的两套配置</span>'):`<div class="end"><button id="mode">循环播放</button>GIF · ${g.duration}</div>`}
     <a target="_blank" rel="noopener" href="${target(active,i)}">在预购页查看 ↗</a></div>
     <p class="note"><strong>${kit?'预购页已采用 04':'已采用 '+num(g.released)}</strong>${g.tip}</p></section>
    <section><div class="row"><h2>归档方案</h2><span class="sub">${choice.index<0?'已归档':'已选 '+num(choice.index)}</span></div>
@@ -839,6 +852,14 @@ function render(entry){
     <p class="meta" style="margin-top:12px">${kit?'本机改选只写入清单，预购页保留 04。':'悬停画面预览，或点击「循环播放」。选定后写入清单。'}</p></section>
    </div>`;
   if(!kit)playback($('#stage'),active,i);
+  if(kit && i===3){
+    const controls=view.querySelectorAll('[data-preview-tone]');
+    for(const b of controls)b.onclick=()=>{
+      kitTone=b.dataset.previewTone;
+      view.querySelector('.kit-preview').dataset.kitTone=kitTone;
+      for(const el of controls)el.setAttribute('aria-pressed',String(el===b));
+    };
+  }
   $('#comment').value=choice.note;
   $('#comment').oninput=e=>{choice.note=e.target.value;save()};
   $('#choose').disabled=i===previewChoices[g.key]&&choice.index===i;
@@ -857,7 +878,7 @@ function summary(mode){
   const track=trackFor(active);
   const scoped={'blog':editorial?.summary(),'true':captions.summary(),companions:otherPets?.summary()}[mode];
   const note=t=>t?.trim()?'\n备注 · '+t.trim():'';
-  const sceneText=captions.scenes.map(g=>[g.title+' · '+g.id+' '+g.photo.title+' · '+'ABCDE'[captionChoice[g.id]],...desk.acceptedText(g)].join('\n')).join('\n\n');
+  const sceneText=captions.scenes.map(g=>[g.title+' · '+g.id+'（'+approvedVersion(g.id)+'） '+g.photo.title+' · '+'ABCDE'[captionChoice[g.id]],...desk.acceptedText(g)].join('\n')).join('\n\n');
   const detailText=detailIds.map(k=>[partLabels[k][1]+'文案 · '+num(partChoice[k]),...lineBook[k][partChoice[k]]].join('\n')).join('\n\n');
   const work=g=>g.title+' · '+choiceLabel(g.items[previewChoices[g.key]],previewChoices[g.key]);
   const local=g=>{
@@ -884,7 +905,7 @@ function summary(mode){
     const v=votes[g.key];
     if(v.index!==previewChoices[g.key]||v.note.trim())extra[trackFor(g.key).key].push(local(g));
   }
-  const baseline=Object.values(homeChoice).join(',');
+  const baseline=Object.values(homeTakes).join(',');
   for(const board of [false,true]){
     const b=finalReview.ballot(board);
     if(b.list.some(q=>q.alternates.length||q.notes.length)||b.list.map(x=>x.first).join(',')!==baseline)extra.images.push(finalReview.summary(board));
@@ -950,7 +971,7 @@ window.onpopstate=()=>{
   desk.setDrawer(false);active=fromUrl();render();
 };
 </script>
-<script src="./theme-assets/hb-workbench-archive.js?v=7a4c7f5b7e03"></script>
+<script src="./theme-assets/hb-workbench-archive.js?v=8893de1c4716"></script>
 <script>render();</script>
 </body>
 </html>

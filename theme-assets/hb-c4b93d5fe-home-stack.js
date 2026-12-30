@@ -1,7 +1,7 @@
 import { homeLanguage, mountHomeSection } from './hb-home-editor.js';
 
-mountHomeSection('[data-home-stack]', (stack, scope) => {
-  const captions = stack.querySelectorAll('.home-stack-copy [data-en][data-zh]');
+mountHomeSection('[data-home-stack], .hb-beyond#co-create', (stack, scope) => {
+  const captions = stack.querySelectorAll(':is(.home-stack-copy, .beyond-copy) [data-en][data-zh]');
   function translate(language = homeLanguage()) {
     const locale = language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
     for (const node of captions) {
@@ -11,6 +11,7 @@ mountHomeSection('[data-home-stack]', (stack, scope) => {
   }
   translate();
   scope.on(document, 'sirius-site-language', event => translate(event.detail?.language));
+  if (!stack.matches('[data-home-stack]')) return;
   scope.on(document, 'shopify:block:select', event => {
     const card = event.target.closest('.home-stack-card');
     if (!card || !stack.contains(card)) return;
