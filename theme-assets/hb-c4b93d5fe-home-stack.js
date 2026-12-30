@@ -1,6 +1,16 @@
-import { mountHomeSection } from './hb-home-editor.js';
+import { homeLanguage, mountHomeSection } from './hb-home-editor.js';
 
 mountHomeSection('[data-home-stack]', (stack, scope) => {
+  const captions = stack.querySelectorAll('.home-stack-copy [data-en][data-zh]');
+  function translate(language = homeLanguage()) {
+    const locale = language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    for (const node of captions) {
+      node.textContent = node.dataset[locale];
+      node.lang = locale === 'zh' ? 'zh-CN' : 'en';
+    }
+  }
+  translate();
+  scope.on(document, 'sirius-site-language', event => translate(event.detail?.language));
   scope.on(document, 'shopify:block:select', event => {
     const card = event.target.closest('.home-stack-card');
     if (!card || !stack.contains(card)) return;

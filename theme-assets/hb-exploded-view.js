@@ -10,7 +10,8 @@
   const step = (t,a,b) => ease((t-a)/(b-a));
   const rad = Math.PI / 180;
   // EN heading, EN benefit, Chinese heading, Chinese benefit. The storefront
-  // reads only the preview indices. Ballots never change its published copy.
+  // uses the confirmed order unless a review URL explicitly previews another set.
+  const confirmedLines = '5225';
   const catalog={
     "body": [
       [
@@ -513,7 +514,8 @@
       const bench=this.hasAttribute('data-bench');
       const args=new URLSearchParams(location.search);
       const lines=args.get('lines')||'';
-      this.copies=Object.fromEntries(parts.map((key,i)=>[key,/^[1-5]{4}$/.test(lines)?Number(lines[i])-1:0]));
+      const order = /^[1-5]{4}$/.test(lines) ? lines : confirmedLines;
+      this.copies = Object.fromEntries(parts.map((key,i) => [key, Number(order[i])-1]));
       this.posterSrc=this.dataset.poster;
       // Keep the design stories readable without WebGL or JavaScript.
       // Once mounted the scene presents a single story at a time.
