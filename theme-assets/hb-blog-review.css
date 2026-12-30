@@ -150,3 +150,9 @@
 .wb:is([data-review="blog-006"],[data-review="seo"]) #wb-nav :is(a[aria-current="page"],details[open]>summary,summary[aria-current="page"],a[data-wb-go=seo]){color:#961329}
 .wb:is([data-review="blog-006"],[data-review="seo"]) #wb-nav b{color:#9b1226;background:#f9e9ed}
 @media(max-width:390px){.pr6 .p6-stats small{font-size:11px}}
+
+#wb-main:has(#hb6draft){padding:0;max-width:none}
+#hb6draft{width:100%;height:calc(100vh - var(--wb-h));height:calc(100dvh - var(--wb-h));border:0;display:block;background:white}
+.hb6bar{display:flex;align-items:center;gap:14px;margin:0 0 20px;flex-wrap:wrap;line-height:1.5;font-size:13px;color:#535358}
+.hb6bar button{font-size:14px;line-height:1.3;padding:10px 16px;color:#fff;border:1px solid #19191b;border-radius:7px;background:#19191b;cursor:pointer}
+.hb6bar button:hover{background:#353537}

@@ -223,4 +223,85 @@
    return {keys:['blog-006'],count:()=>+(vote!==-1),pending:()=>vote===-1?['blog-006']:[],summary:exportText,
      show(view){host=view;draw()},consume(){const key=readKey();if(key)hydrate(key)}}
  }
+ /* Private bilingual review and image shortlist. Reading and choices stay on the device. */
+ const makeTopic=window.makeBlogReview;
+ window.makeBlogReview=(api)=>{
+   const topic=makeTopic(api);
+   if(book.offline)return topic;
+   const files=["hb-blog006-v2-01.bin?v=29e4090d7c71","hb-blog006-v2-02.bin?v=36f8771f95ad","hb-blog006-v2-03.bin?v=46b625d8d61c","hb-blog006-v2-04.bin?v=c4fff4fb167d","hb-blog006-v2-05.bin?v=b54b1b3dc994","hb-blog006-v2-06.bin?v=a4a9872a7d89","hb-blog006-v2-07.bin?v=926524529884","hb-blog006-v2-08.bin?v=0351171e937a"], dKey='hb-blog006-bilingual-v2-1230';
+   let secret=first,mode='draft',doc='',last=null,revision=0,haveData=false,flag=0,brief='';
+   function getSecret(){if(secret)return secret;try{return sessionStorage.getItem(access)||''}catch{return ''}}
+   function pickHash(){const r=location.hash.match(/^#blog-00[67]~([A-Za-z0-9_-]{43})$/);if(r){secret=r[1];doc='';mode='draft';haveData=false;brief='';flag=0}}
+   function state(){
+     if(!haveData)return;
+     const val=get(dKey),ids=Array.from({length:8},(_,i)=>String(i+1).padStart(2,'0'));
+     const checked=id=>/^[A-C]$/.test(val.choices?.[id])?val.choices[id]:'';
+     flag=ids.filter(id=>checked(id)).length;
+     if(flag||val.memo)brief='BLOG-006 · 粗稿 V2　网站-SEO\n'+ids.map(i=>i+'-'+(checked(i)||'待选')).join('　')+'\n意见　'+(val.memo||'暂无');
+   }
+   function heading(){
+     const top=document.createElement('div');top.className='hb6bar';return top;
+   }
+   function openTopic(view,available){
+     revision++;mode='topic';topic.show(view);
+     if(available){
+       const bar=heading();
+       bar.innerHTML='<button type="button" data-hb06="draft">← 粗稿 V2 与选图</button><span>BLOG-006　/　选题与关键词</span>';
+       view.prepend(bar);bar.firstElementChild.onclick=()=>{mode='draft';open(view);window.scrollTo(0,0)};
+     }
+   }
+   async function open(view){
+     const password=getSecret();
+     last=view;
+     if(!password){topic.show(view);return}
+     if(mode==='topic')return openTopic(view,true)
+     const ticket=++revision,bar=heading();
+     bar.innerHTML='<span role="status">正在打开 BLOG-006 双语审阅稿…</span><button type="button" data-hb06="topic">选题与关键词</button>';
+     view.replaceChildren(bar);
+     bar.querySelector('button').onclick=()=>openTopic(view,true);
+     try{
+       if(!doc){
+         const key=await crypto.subtle.importKey('raw',decode(password),'AES-GCM',false,['decrypt']);
+         const blobs=await Promise.all(files.map(async name=>{
+           const response=await fetch('./theme-assets/'+name,{referrerPolicy:'no-referrer'});
+           if(!response.ok)throw Error('draft unavailable');
+           return response.arrayBuffer()
+         }));
+         const bytes=new Uint8Array(await new Blob(blobs).arrayBuffer());
+         const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+         if(ticket!==revision||!bar.isConnected)return;
+         doc=new TextDecoder().decode(raw);haveData=true;state();
+       }
+       if(ticket!==revision||!bar.isConnected)return;
+       const frame=document.createElement('iframe');
+       frame.title='BLOG-006 · 中英对照与选图';frame.id='hb6draft';frame.referrerPolicy='no-referrer';
+       frame.onload=()=>{
+         const article=frame.contentDocument;if(!article||!article.querySelector('#toolbar'))return;
+         const b=article.createElement('button');b.setAttribute('type','button');b.setAttribute('data-hb06','topic');
+         b.innerHTML='<span class="long">选题与关键词</span><span class="tiny">调研</span>';
+         const css=article.createElement('style');css.textContent='.brand{display:none}.bar{display:flex;gap:6px}.tiny{display:none}[data-hb06]{background:#fff;border:1px solid #ddd;padding:6px 9px;font-size:13px} [data-hb06]::before{content:"← ";color:#ad0a26}@media(max-width:805px){.long{display:none}.tiny{display:inline}.tools{justify-content:flex-end;flex:auto}.tools .switch{margin-right:auto}.tools button{padding-inline:6px}[data-hb06]{font-size:12px;padding:5px 6px}}@media(max-width:400px){[data-hb06]::before{content:""}#notes span{display:none}.tools{gap:4px}.bar{gap:4px}.tools button{padding-inline:5px}}';
+         article.head.append(css);article.querySelector('.bar').prepend(b);
+         b.onclick=()=>{openTopic(view,true);window.scrollTo(0,0)};
+         if(!brief)brief=frame.contentWindow.hbDraftReview?.result?.()||'';
+         api.refresh();
+       };
+       frame.srcdoc=doc;view.replaceChildren(frame);
+     }catch{
+       if(ticket!==revision||!bar.isConnected)return;
+       bar.querySelector('span').textContent='审阅稿未加载。请用完整内部链接重试。';
+       const retry=document.createElement('button');retry.type='button';retry.textContent='重试';bar.append(retry);retry.onclick=()=>open(view)
+     }
+   }
+   addEventListener('message',e=>{
+      const f=last?.querySelector('#hb6draft');
+      if(!f||e.source!==f.contentWindow||e.origin!==location.origin||e.data?.type!=='hb-006-change')return;
+      brief=f.contentWindow.hbDraftReview?.result()||'';flag=e.data.count;
+      api.refresh()
+   });
+   const pending=()=>haveData?(flag===8?[]:['blog-006']):topic.pending();
+   return {...topic,show:open,pending,count:()=>+!pending().length,
+     summary:()=>[last?.querySelector('#hb6draft')?.contentWindow?.hbDraftReview?.result?.()||brief,topic.summary()].filter(Boolean).join('\n\n'),
+     consume(){pickHash();topic.consume()}
+   };
+ }
 })();

@@ -69,7 +69,7 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <link rel="stylesheet" href="./theme-assets/hb-scene-retouch.css?v=94f90c777763">
 <link rel="stylesheet" href="./theme-assets/hb-scene-final.css?v=8495de027a62">
 <link rel="stylesheet" href="./theme-assets/hb-scene-copy.css?v=e8ba0d2542ed">
-<link rel="stylesheet" href="./theme-assets/hb-blog-review.css?v=7f75d48f5ec7">
+<link rel="stylesheet" href="./theme-assets/hb-blog-review.css?v=418029043652">
 <link rel="stylesheet" href="./theme-assets/hb-beyond.css?v=a04ee0bae355">
 <link rel="stylesheet" href="./theme-assets/hb-beyond-review.css?v=a3cc78948868">
 <link rel="stylesheet" href="./theme-assets/hb-workbench-archive.css?v=0155d6060006">
@@ -124,7 +124,7 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <script src="./theme-assets/hb-scene-copy.js?v=85183fc3943f"></script>
 <script src="./theme-assets/hb-beyond-review.js?v=0369694bc5d9"></script>
 <script src="./theme-assets/hb-blog-topics.js?v=fde7ca71e4c7"></script>
-<script src="./theme-assets/hb-blog-review.js?v=238d1d3f74b0"></script>
+<script src="./theme-assets/hb-blog-review.js?v=5f3a710103f7"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -245,7 +245,7 @@ function reviewList(){
   return pages;
 }
 const tracks=[
-  {key:'seo',title:'SEO',owner:'网站-SEO',icon:'file',description:'BLOG-006 · 3D 打印创意与关键词审核',routes:editorial?.keys||[]},
+  {key:'seo',title:'SEO',owner:'网站-SEO',icon:'file',description:'BLOG-006 · 粗稿 V2、配图与关键词',routes:editorial?.keys||[]},
   {key:'images',title:'图片处理',owner:'运营-图片处理',icon:'photo',description:'首页场景与图文、新物种、套装图',
     routes:['companions','kit-art','shortlist',...photoGroups.map(g=>g.key),...retouch.keys,...historyKeys,...depthKeys,...finalReview.keys,...captions.keys]},
   {key:'frontend',title:'前端效果',owner:'网站-前端3',icon:'screen',description:'页面交互、部件拆解与展示适配',routes:['exploded','design-copy','heroes','display']},
