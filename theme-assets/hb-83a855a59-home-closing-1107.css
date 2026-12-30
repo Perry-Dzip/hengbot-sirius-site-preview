@@ -427,3 +427,12 @@ body[data-page=home] .home-signup-atmosphere {
   -webkit-mask-image:var(--signup-falloff);
   mask-image:var(--signup-falloff);
 }
+
+/* The mobile sketch sits over the moving red light between the FAQ and signup. */
+@container concepts (max-width:640px) {
+  .home-closing-sequence.is-scrubbed #co-create [data-look=fossil] .beyond-art {
+    mask-image:linear-gradient(transparent 5%,#000 20% 76%,transparent 85%),
+               linear-gradient(90deg,transparent 3%,#000 9% 92%,transparent 97%);
+    mask-composite:intersect;
+  }
+}
