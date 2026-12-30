@@ -32,8 +32,12 @@ html[data-style] .home-stack-intro p { max-width: none; margin: 0; }
   transition: none;
 }
 
-/* A scene link lands at the sticky header, without the site's second navigation offset. */
-html:has(.home-stack-marker:target) { scroll-padding-top: 0; }
+/* Direct scene links need one header offset. Let the browser anchor the target
+   as fonts settle, instead of animating toward a stale position. */
+html:has(.home-stack-marker:target) {
+  scroll-padding-top: 0;
+  scroll-behavior: auto;
+}
 .home-stack-marker { height: 0; pointer-events: none; scroll-margin-top: var(--stack-top); }
 
 .home-stack-card {
