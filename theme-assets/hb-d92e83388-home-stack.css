@@ -32,7 +32,9 @@ html[data-style] .home-stack-intro p { max-width: none; margin: 0; }
   transition: none;
 }
 
-.home-stack-marker { height: 0; pointer-events: none; }
+/* A scene link lands at the sticky header, without the site's second navigation offset. */
+html:has(.home-stack-marker:target) { scroll-padding-top: 0; }
+.home-stack-marker { height: 0; pointer-events: none; scroll-margin-top: var(--stack-top); }
 
 .home-stack-card {
   position: sticky;
@@ -63,12 +65,11 @@ html[data-style] .home-stack .home-stack-card img {
 }
 
 /* Keep the theme editor's existing slot IDs when changing the default photographs. */
-.home-stack-card--play { --stack-x: 56%; --stack-y: 35%; }
-.home-stack-card--controls { --stack-x: 52%; --stack-y: 50%; }
-.home-stack-card--terrain { --stack-x: 70%; --stack-y: 62%; }
+.home-stack-card--play { --stack-x: 53%; --stack-y: 20%; }
+.home-stack-card--controls { --stack-x: 47%; --stack-y: 70%; }
+.home-stack-card--terrain { --stack-x: 52%; --stack-y: 70%; }
 .home-stack-card--hello { --stack-x: 62%; --stack-y: 50%; }
 .home-stack-card--quiet { --stack-x: 9%; --stack-y: 69%; }
-.home-stack-card--breakfast { --stack-x: 65%; --stack-y: 76%; }
 
 .home-stack-card::after {
   content: "";
@@ -77,6 +78,9 @@ html[data-style] .home-stack .home-stack-card img {
   background: linear-gradient(to top, rgb(8 9 11 / .86), rgb(8 9 11 / .56) 14%, transparent 39%);
   pointer-events: none;
 }
+
+/* Keep the photograph on its own layer as the sticky stack meets the orbit fade. */
+.home-stack-card:last-child picture { transform: translateZ(0); }
 
 .home-stack-card:last-child::before {
   content: "";
@@ -143,11 +147,8 @@ html[data-style] .home-stack .home-stack-copy p {
   .home-stack-card {
     min-height: min(84vw, calc(100svh - var(--stack-top)));
   }
-  .home-stack-card--play { --stack-x: 54%; }
-  .home-stack-card--controls { --stack-x: 50%; }
   .home-stack-card--hello { --stack-x: 59%; }
   .home-stack-card--quiet { --stack-x: 2%; }
-  .home-stack-card--breakfast { --stack-x: 67%; }
   .home-stack-card::after,
   .home-stack-card:last-child::after {
     background: linear-gradient(to top, rgb(8 9 11 / .92), rgb(8 9 11 / .60) 20%, transparent 49%);
@@ -170,6 +171,35 @@ html[data-style] .home-stack .home-stack-copy p {
   }
 }
 
+/* The three new compositions leave the lowest fifth of the frame for copy. */
+@media (orientation: portrait) and (max-width: 560px) {
+  .home-stack-card--story .home-stack-copy { padding-bottom: 3.6vw; }
+  .home-stack-card--story .home-stack-caption { font-size: 7.6vw; }
+  html[data-style] .home-stack .home-stack-card--story .home-stack-copy p {
+    margin-top: 1vw;
+    font-size: clamp(13px, 3.7vw, 15px);
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .home-stack-card--play { --stack-y: 39%; }
+  .home-stack-card--controls { --stack-y: 45%; }
+  .home-stack-card--terrain { --stack-y: 54%; }
+  .home-stack-card--story::after {
+    background: linear-gradient(24deg, rgb(8 9 11 / .8), transparent 44%);
+  }
+  .home-stack-card--controls .home-stack-copy {
+    width: 20%;
+    padding-inline: 3.2vw .5vw;
+  }
+  .home-stack-card--controls .home-stack-caption {
+    font-size: min(3.15vw, 7.2svh);
+  }
+}
+@media (max-height: 530px) and (min-aspect-ratio: 2/1) {
+  .home-stack-card--story .home-stack-caption { font-size: min(3.55vw, 32px); }
+  .home-stack-card--controls .home-stack-copy { width: 27%; }
+  html[data-style] .home-stack .home-stack-card--story .home-stack-copy p { font-size:clamp(12px, 1.52vw, 14px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .home-stack-card { position: relative; top: auto; }
 }
