@@ -94,7 +94,7 @@ const sceneReview = (() => {
   }
   function showGroup(view, group, revisionKey) {
     const key=group.key, i=current[key], x=group.items[i], choice=votes[key];
-    const next=keys[keys.indexOf(key)+1];
+    const next=photoGroups[photoGroups.indexOf(group)+1]?.key;
     view.innerHTML = `<div class="scene-layout">
       <section class="scene-main" aria-label="场景预览">
         <div class="row scene-top"><h1>${group.title}</h1>
@@ -108,13 +108,13 @@ const sceneReview = (() => {
         <p class="scene-detail">${x.description}</p>
       </section>
       <section class="scene-ballot">
-        <div class="row"><h2>选择方案</h2><button id="compareBtn">五稿同看</button></div>
+        <div class="row"><h2>首轮方案</h2><button id="compareBtn">五稿同看</button></div>
         <div class="scene-options">${group.items.map((item,j)=>`<button data-index="${j}" aria-pressed="${j===i}" aria-label="预览 ${item.id} ${item.title}${j===choice.index?'，已选':''}">
           ${photo(item,'thumbnail')}<span class="scene-code">${item.id}</span>
           <span class="scene-title">${item.title}</span>${j===choice.index?'<span class="scene-check" aria-hidden="true">✓</span>':''}</button>`).join('')}</div>
         <div class="scene-actions"><button class="primary" id="choose">${choice.index===i?'取消选定 '+x.id:'选定 '+x.id}</button>
           <button id="next">${next?'下一组 →':'查看清单'}</button></div>
-        <label for="comment">本组备注（选填）<span class="scene-vote">${choice.index===-1?'待选':'已选 '+group.items[choice.index].id}</span></label>
+        <label for="comment">本组备注（选填）<span class="scene-vote">${choice.index===-1?'已归档':'已选 '+group.items[choice.index].id}</span></label>
         <textarea id="comment" maxlength="1500" rows="2" placeholder="写下喜欢的细节或修改意见"></textarea>
       </section>
     </div>`;

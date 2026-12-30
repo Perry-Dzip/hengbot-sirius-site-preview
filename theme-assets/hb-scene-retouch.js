@@ -25,7 +25,7 @@ function createRetouchReview(batch, originals, storeKey) {
   }
   for (const g of rounds) {
     g.vote = read(g);
-    g.preview = g.items.find(x => x.id === g.vote.id) || g.items[0];
+    g.preview = g.items.find(x => x.id === g.vote.id) || g.items.find(x=>x.id==='D01A') || g.items[0];
   }
 
   function updateBallot(g) {
@@ -34,7 +34,7 @@ function createRetouchReview(batch, originals, storeKey) {
     const id = g.vote.id;
     const selected = g.options.find(x => x.id === id);
     root.querySelector('[data-verdict]').textContent = selected
-      ? `已选 ${selected.id} · ${selected.title}` : '待选';
+      ? `已选 ${selected.id} · ${selected.title}` : '已归档';
     root.querySelector('[data-reset-choice]').hidden = !selected;
     for (const button of root.querySelectorAll('[data-vote]')) {
       const isSelected = button.dataset.vote === id;
@@ -218,7 +218,7 @@ function createRetouchReview(batch, originals, storeKey) {
     return '精修对比\n\n'+rounds.map(g => {
       const selected = g.options.find(x => x.id === g.vote.id);
       const winner = selected
-        ? (selected===g.before?'原稿':'精修稿')+' '+selected.id+' '+selected.title : '待选';
+        ? (selected===g.before?'原稿':'精修稿')+' '+selected.id+' '+selected.title : '已归档';
       return [g.title+' · '+winner, g.vote.note.trim()].filter(Boolean).join('\n');
     }).join('\n\n');
   }

@@ -67,27 +67,55 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <link rel="stylesheet" href="./theme-assets/hb-blog-review.css?v=4ba0fd785011">
 <link rel="stylesheet" href="./theme-assets/hb-beyond.css?v=1b84bc20f003">
 <link rel="stylesheet" href="./theme-assets/hb-beyond-review.css?v=33be2984f3a4">
+<link rel="stylesheet" href="./theme-assets/hb-workbench-archive.css?v=314c7da9f03c">
 </head>
-<body>
-<header><div class="brand"><img src="./theme-assets/hb-7947f2448-logo-black.png" alt="Hengbot">Sirius 选稿工作台</div><div class="end"><small id="saved" role="status"></small><button id="results" class="primary">选稿清单 <span id="count"></span></button></div></header>
-<main>
-<nav><div id="tabs" aria-label="选稿项目"></div><span class="sub">HENGBOT　/　SIRIUS</span></nav>
-<div id="view"></div>
-</main>
+<body class="wb">
+<a class="wb-skip" href="#view">跳到当前内容</a>
+<div class="wb-shell">
+  <button id="wb-mask" hidden aria-label="关闭目录" type="button" tabindex="-1"></button>
+  <aside class="wb-side" id="wb-side" aria-label="选稿目录">
+    <div class="wb-aside-top">
+      <a class="wb-brand" href="#overview" aria-label="Sirius 选稿工作台概览">
+        <img src="./theme-assets/hb-7947f2448-logo-black.png" alt="Hengbot" width="40" height="32">
+        <span>Sirius <b>选稿工作台</b></span>
+      </a>
+      <button data-wb-menu aria-label="关闭目录" class="wb-icon-only">×</button>
+    </div>
+    <nav id="wb-nav" aria-label="工作台导航"></nav>
+    <div class="wb-local"><span aria-hidden="true"></span>选择和备注保存在当前浏览器</div>
+  </aside>
+  <main id="wb-work">
+    <div class="wb-toolbar">
+      <button aria-controls="wb-side" class="wb-icon-only" data-wb-menu id="wb-toggle" aria-expanded="false" aria-label="打开目录"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+      <div id="wb-trail"></div>
+      <div class="wb-cmd">
+        <small id="saved" role="status"></small>
+        <a id="wb-remaining" href="#exploded"><span id="count"></span></a>
+        <button id="results" class="primary"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M5 3h14v18H5zM8.5 8h7M8.5 12h7M8.5 16h4"/></svg>选稿清单</button>
+      </div>
+    </div>
+    <div id="wb-main">
+      <div id="wb-context" hidden></div>
+      <div id="view" tabindex="-1"></div>
+    </div>
+  </main>
+</div>
 <dialog id="compare"><div class="row"><h2 id="compareTitle">三稿同看</h2><button data-close>关闭</button></div><div class="gallery"></div></dialog>
 <dialog id="summary"><div class="row"><h2>选稿清单</h2><button data-close>关闭</button></div>
-<p class="sub">选择只保存在当前浏览器。复制这份清单发回对话，即可按选稿更新页面。</p>
+<p class="sub">预览页采用的版本与本机改选分开记录。复制或下载后，可发回对话。</p>
+<label class="wb-include"><input type="checkbox" id="include-record"> 包含往期选择与备注</label>
 <textarea id="output" readonly aria-label="选稿结果"></textarea>
 <div class="row"><button id="download">下载清单</button><button id="copy" class="primary">复制选稿结果</button></div></dialog>
 <dialog id="scene-zoom" aria-label="查看大图"></dialog>
 <script src="./theme-assets/hb-exploded-view.js?v=7c51a1aee48e"></script>
 <script src="./theme-assets/hb-scene-choices.js?v=494795138f13"></script>
-<script src="./theme-assets/hb-scene-review.js?v=0ef01567788e"></script>
+<script src="./theme-assets/hb-scene-review.js?v=960c5328143e"></script>
 <script src="./theme-assets/hb-scene-retouch-data.js?v=49ffb09cba0c"></script>
-<script src="./theme-assets/hb-scene-retouch.js?v=0da05862847c"></script>
+<script src="./theme-assets/hb-scene-retouch.js?v=de4a9b61528a"></script>
 <script src="./theme-assets/hb-scene-final-data.js?v=b22917d80437"></script>
-<script src="./theme-assets/hb-scene-final.js?v=51811e41cb45"></script>
-<script src="./theme-assets/hb-scene-copy.js?v=e5e3fac32686"></script>
+<script src="./theme-assets/hb-scene-depth-data.js?v=0aab614eba5b"></script>
+<script src="./theme-assets/hb-scene-final.js?v=2280de8a5ff6"></script>
+<script src="./theme-assets/hb-scene-copy.js?v=85183fc3943f"></script>
 <script src="./theme-assets/hb-beyond-review.js?v=4233ffee7d20"></script>
 <script src="./theme-assets/hb-blog-topics.js?v=afb937c4d94d"></script>
 <script src="./theme-assets/hb-blog-review.js?v=61b6fb60b863"></script>
@@ -123,18 +151,45 @@ let votes={},storage=true;
 try{votes=JSON.parse(localStorage.getItem(storeKey))||{}}catch{storage=false}
 for(const g of info){
   const v=votes[g.key]||{};
-  votes[g.key]={index:Number.isInteger(v.index)&&(v.index===-1||g.items[v.index])?v.index:(g.released??-1),note:typeof v.note==='string'?v.note:''};
+  votes[g.key]={index:Number.isInteger(v.index)&&(v.index===-1||g.items[v.index])?v.index:(g.released??g.preview??-1),note:typeof v.note==='string'?v.note:''};
 }
 const current=Object.fromEntries(info.map(g=>[g.key,votes[g.key].index>=0?votes[g.key].index:(g.preview??g.released??0)]));
 const retouch=typeof createRetouchReview==='function'&&typeof sceneRetouchData!=='undefined'&&sceneRetouchData
   ?createRetouchReview(sceneRetouchData,photoGroups,storeKey):null;
-const finalReview=typeof window.makeSceneFinal==='function'&&typeof sceneFinalData!=='undefined'&&retouch
-  ?window.makeSceneFinal({groups:sceneFinalData.groups,old:[...photoGroups,...sceneRetouchData.groups].flatMap(g=>g.items),base:'./theme-assets/',show,refresh:tabs,logo:'./theme-assets/hb-7947f2448-logo-black.png'}):null;
-const captions=typeof createSceneCaptions==='function' && finalReview
-  ?createSceneCaptions(sceneFinalData.groups,storeKey,pages):null;
+const homeChoice=Object.freeze({P:'P01F',D:'D01J',A:'A01F'});
+const captionChoice=Object.freeze({P01F:0,D01J:3,A01F:1});
+const partChoice=Object.freeze({body:4,leg:1,head:1,battery:4});
+const previewChoices=Object.freeze({'kit-art':3,autonomy:2,bionic:2});
+const recentGroups=sceneDepthData.groups;
+const archiveLink=k=>k.replace('final-','history-').replace('shortlist','history-board');
+const originalRoute=k=>k.replace('history-board','shortlist').replace('history-','final-');
+const originalPhotos=[...photoGroups,...sceneRetouchData.groups].flatMap(g=>g.items);
+const archiveConfig={groups:sceneFinalData.groups,old:originalPhotos,base:'./theme-assets/',show:k=>show(archiveLink(k)),refresh:tabs,logo:'./theme-assets/hb-7947f2448-logo-black.png',history:true,featured:homeChoice};
+const priorReview=window.makeSceneFinal(archiveConfig);
+const finalReview=window.makeSceneFinal({...archiveConfig,history:false,edition:'depth',show,groups:recentGroups,adopted:homeChoice,
+  old:[...originalPhotos,...sceneFinalData.groups.flatMap(g=>g.items.map(i=>({...i,id:i.id+'-R3'})))]});
+const captions=createSceneCaptions(recentGroups,storeKey,pages,captionChoice);
+const historyKeys=priorReview.keys.map(archiveLink);
 const editorial=window.makeBlogReview?.({show,refresh:tabs,summary:()=>summary('blog')});
-const companions=createCompanionReview(storeKey, pages, tabs);
-const fromUrl=()=>[...keys,companions.key,...(editorial?.keys||[]),...(captions?.keys||[]),...(finalReview?.keys||[]),...(retouch?.keys||[]),'heroes','display','approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
+const otherPets=typeof createCompanionReview==='function'?createCompanionReview(storeKey,pages,tabs):null;
+function reviewList(){
+  const pages=[{key:'exploded',label:'部件拆解动效',done:votes.exploded.index===0,art:'box'}];
+  if(otherPets)pages.push({key:otherPets.key,label:'新物种探索',channel:'首页过渡 · 6 套图文',done:!!otherPets.count(),art:'photo'});
+  if(editorial){
+    const state=editorial.summary().split('\n');
+    for(const key of editorial.keys){
+      const id=key.split('-').at(-1),line=state.find(t=>t.startsWith('BLOG-'+id+' · '));
+      pages.push({key,label:({'006':'动作与指令','007':'3D 打印与组装'})[id]||'博客选题 '+id,channel:'BLOG-'+id,short:id+' ',done:!!line&&!line.includes(' · 待定'),art:'file'});
+    }
+    const blogItems=pages.filter(item=>editorial.keys.includes(item.key));
+    if(blogItems.filter(item=>item.done).length!==editorial.count()){
+      for(const item of blogItems)item.done=editorial.count()===blogItems.length;
+    }
+  }
+  return pages;
+}
+const screenKeys=new Set([...keys,...(editorial?.keys||[]),...(otherPets?[otherPets.key]:[]),...captions.keys,...finalReview.keys,...historyKeys,...retouch.keys,'overview','heroes','display','approved','design-copy']);
+const fromUrl=()=>screenKeys.has(location.hash.slice(1))?location.hash.slice(1):'overview';
 let active=fromUrl();
 // Direct links may be open in separate tabs. Merge untouched groups before saving.
 function refreshVotes(keep){
@@ -147,25 +202,34 @@ function refreshVotes(keep){
     Object.assign(votes[g.key],{index:v.index,note:typeof v.note==='string'?v.note:''});
   }
 }
-window.addEventListener('storage',e=>{if(e.key===storeKey){refreshVotes(active);tabs()}});
+window.addEventListener('storage',e=>{
+  if(e.key===storeKey||e.key===null){
+    const prior=votes.exploded.index;
+    refreshVotes();
+    if(e.newValue===null){votes.exploded.index=-1;votes.exploded.note=''}
+    if(active==='overview'&&prior!==votes.exploded.index)desk.dashboard($('#view'));
+    if(active==='exploded'){
+      if(document.activeElement!==$('#comment'))$('#comment').value=votes.exploded.note;
+      $('#view').dispatchEvent(new Event('wb-motion-sync'));
+    }
+    tabs();
+  }
+});
 function save(){
   refreshVotes(active);
-  try{localStorage.setItem(storeKey,JSON.stringify(votes));storage=true}catch{storage=false}
+  try{
+    const saved=JSON.parse(localStorage.getItem(storeKey))||{};
+    if(keys.includes(active))saved[active]={...saved[active],...votes[active]};
+    localStorage.setItem(storeKey,JSON.stringify(saved));storage=true;
+  }catch{storage=false}
   $('#saved').textContent=storage?'已保存在本机':'请复制清单保存';
 }
-function tabs(){
-  const count=keys.filter(k=>votes[k].index>=0).length+detailIds.filter(k=>lineVotes[k].index>=0).length;
-  $('#count').textContent=(count+companions.count()+(retouch?.count()||0)+(finalReview?.count()||0)+(captions?.count()||0)+(editorial?.count()||0))+' / '+(1+keys.length+detailIds.length+(retouch?.keys.length||0)+(finalReview?3:0)+(captions?.keys.length||0)+(editorial?.keys.length||0));
-  $('#tabs').classList.toggle('be-on',!!editorial);
-  $('#tabs').classList.toggle('sc-enabled',!!captions);
-  $('#tabs').classList.toggle('has-retouch',!!retouch);
-  $('#tabs').classList.toggle('hbf-enabled',!!finalReview);
-  $('#tabs').innerHTML=[...info.slice(0,4),{key:'heroes',title:'<span class=hb-hero-prefix>首页 </span>Hero'},{key:'display',title:'大屏预览'},...info.slice(4),...(retouch?[retouch.tab(active)]:[]),...(finalReview?[finalReview.tab(active)]:[]),...(captions?[captions.tab()]:[]),companions.tab(),...(editorial?[editorial.tab(active)]:[]),{key:'approved',title:'已定稿'}].map(({key,title})=>
-    `<button data-tab="${key}" aria-pressed="${key===active}">${title}${votes[key]?.index>=0?'<i>✓</i>':''}</button>`).join('');
-}
-function show(key){
+function tabs(){desk.update()}
+function show(key,entry){
+  if(!screenKeys.has(key))return;
+  desk.setDrawer(false);
   if(key!==active){history.pushState(null,'','#'+key);active=key}
-  render();window.scrollTo({top:0,behavior:'instant'});
+  render(entry);window.scrollTo({top:0,behavior:'instant'});
 }
 function part(name,id){
   let file={body:'home-glance-poster',flatlay:id==='starter'?'kit-starter-1223':'kit-essentials-black-1223'}[name]||'kit-compare-'+name;
@@ -226,7 +290,7 @@ const lineVotes={};
 function readLine(k){
   let o;
   try{o=JSON.parse(localStorage.getItem(lineKey(k)))}catch{storage=false}
-  lineVotes[k]={index:Number.isInteger(o?.index)&&lineBook[k][o.index]?o.index:-1,
+  lineVotes[k]={index:Number.isInteger(o?.index)&&lineBook[k][o.index]?o.index:partChoice[k],
     note:typeof o?.note==='string'?o.note:''};
 }
 detailIds.forEach(readLine);
@@ -273,17 +337,52 @@ function renderExploded(view){
         <p class="meta" id="line-count"></p>
       </section>
     </div>`;
+  const motion=active==='exploded';
+  view.classList.toggle('wb-reading-copy',!motion);
+  const pane=view.querySelector('.hb-x-notes');
+  const controls=view.querySelector('.hb-x-subnav');
+  const monitor=view.querySelector('.hb-x-monitor');
+  const actions=view.querySelector('.hb-x-motion-actions'), comment=$('#comment').closest('label');
+  const extras=document.createElement('section');
+  extras.className='wb-motion-review';
+  if(motion){
+    pane.hidden=true;
+    view.querySelector('.hb-x-layout').append(extras);
+    extras.innerHTML=`<div class="wb-check-title"><h2>聚焦与分解</h2><small id="wb-anim-state"></small></div>
+       <p>依次切换四个部位，检查镜头移动、零件分离的幅度和节奏。再点同一部位可重播。</p>
+       <div class="wb-jump-parts"></div><a href="#design-copy" class="wb-copy-ref">四组部件文案已定稿 ${desk.icon('arrow',15)}</a>
+       <div class="wb-decision"></div><div class="wb-decide-buttons"></div>`;
+    extras.querySelector('.wb-jump-parts').append(controls);
+    extras.querySelector('.wb-decision').append(comment);
+    monitor.append($('#detail-reference'));
+    extras.querySelector('.wb-decide-buttons').append($('#choose'),$('#next'));
+    actions.remove();
+    $('#choose').classList.add('primary');
+    monitor.querySelector('.note').textContent='拖动画面可改变视角。头部电路、芯片和镜头为功能示意。';
+  }else{
+    actions.querySelector('#choose').hidden=true;
+    comment.hidden=true;
+    view.querySelector('h1').innerHTML='部件文案<span>Every detail has purpose.</span>';
+    monitor.insertAdjacentHTML('beforeend','<a class="wb-copy-ref" href="#exploded">查看部件拆解动效 →</a>');
+  }
   const scene=$('sirius-exploded');
+
   let part='body';
-  const testing=Object.fromEntries(detailIds.map(k=>[k,Math.max(0,lineVotes[k].index)]));
+  const testing=Object.fromEntries(detailIds.map(k=>[k,partChoice[k]]));
   Object.assign(scene.copies,testing);
   const reference=$('#detail-reference img');
   function update(){
     const picked=lineVotes[part].index, test=testing[part], cn=partLabels[part][1];
     $('#detail-name').textContent=cn+'文案';
-    $('#line-count').textContent='本轮已选 '+detailIds.filter(k=>lineVotes[k].index>=0).length+' / 4 组　·　'+(picked>=0?cn+'已选 '+num(picked):cn+'待定');
-    $('#choose-line').textContent=(picked===test?'取消选定':'选定 '+cn+' '+num(test));
-    $('#choose').textContent=vote.index===0?'取消选定动效':'选定这版动效';
+    $('#line-count').textContent='归档文案 '+detailIds.filter(k=>lineVotes[k].index>=0).length+' / 4 组　·　'+cn+'采用 '+num(partChoice[part])+(picked!==partChoice[part]?' · 本机 '+num(picked):'');
+    $('#choose-line').textContent=picked===test?(picked===partChoice[part]?'已定稿':'恢复定稿'):test===partChoice[part]?'恢复定稿':'本机改选 '+num(test);
+    $('#choose-line').disabled=picked===test&&picked===partChoice[part];
+    $('#choose').textContent=vote.index===0?'撤销确认':'确认这版动效';
+    $('#choose').setAttribute('aria-pressed',String(vote.index===0));
+    if(motion){
+      $('#wb-anim-state').textContent=vote.index===0?'本机已确认':'待确认';
+      $('#wb-anim-state').classList.toggle('confirmed',vote.index===0);
+    }
     $('#note-for').textContent=cn+'文案意见（选填）';
     $('#line-note').value=lineVotes[part].note;
     $('#detail-language').textContent=scene.dataset.language==='en'?'中文':'English';
@@ -294,7 +393,7 @@ function renderExploded(view){
     $('#detail-page').href=pages+'pre-order.html?'+args+'#design-title';
     view.querySelectorAll('[data-study]').forEach(btn=>{
       btn.setAttribute('aria-pressed',String(btn.dataset.study===scene.selected));
-      btn.dataset.chosen=String(lineVotes[btn.dataset.study].index>=0);
+      btn.dataset.chosen=String(!motion&&lineVotes[btn.dataset.study].index>=0);
     });
     const zh=scene.dataset.language==='zh';
     $('.hb-x-options').innerHTML=lineBook[part].map((lines,i)=>`
@@ -340,7 +439,8 @@ function renderExploded(view){
   $('#detail-language').onclick=()=>{scene.dataset.language=scene.dataset.language==='en'?'zh':'en';update()};
   $('#detail-theme').onclick=()=>{scene.dataset.tone=scene.dataset.tone==='light'?'dark':'light';update()};
   $('#choose-line').onclick=()=>{
-    lineVotes[part].index=lineVotes[part].index===testing[part]?-1:testing[part];
+    if(lineVotes[part].index===testing[part])preview(partChoice[part]);
+    lineVotes[part].index=testing[part];
     saveLine(part);tabs();update();
   };
   $('#line-note').oninput=e=>{lineVotes[part].note=e.target.value;saveLine(part)};
@@ -356,18 +456,19 @@ function renderExploded(view){
     const key=detailIds.find(k=>lineKey(k)===e.key);
     if(key){
       readLine(key);
-      testing[key]=Math.max(0,lineVotes[key].index);
+      testing[key]=motion?partChoice[key]:lineVotes[key].index;
       if(scene.selected===key)scene.setOption(key,testing[key]);
       else scene.copies[key]=testing[key];
       tabs();update();
     }
   };
   window.addEventListener('storage',onChange,{signal:scene.stopper.signal});
+  view.addEventListener('wb-motion-sync',update,{signal:scene.stopper.signal});
   const review=new URLSearchParams(location.search);
   if(review.get('lang')==='zh')scene.dataset.language='zh';
   const requested=review.get('detail');
   if(detailIds.includes(requested))scene.select(requested);
-  else update();
+  update();
 }
 
 // The very same poster and film encodes as the two production Hero scenes.
@@ -621,24 +722,26 @@ function renderDisplay(view){
   resize(index);frame.src=self.href;
 }
 
-function render(){
+function render(entry){
   tabs();
   const view=$('#view');
   view.querySelector('.hb-display-box')?.dispatchEvent(new Event('close'));
   view.querySelector('.hb-hero-pair')?.dispatchEvent(new Event('close'));
   view.querySelectorAll('.hb-hero-pair video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});
-  companions.dispose();
-  if(finalReview?.keys.includes(active)){finalReview.show(view,active);return}
-  finalReview?.dispose();
+  view.classList.remove('wb-reading-copy');
+  otherPets?.dispose();priorReview.dispose();finalReview.dispose();
+  if(otherPets?.key===active){otherPets.mount(view);return}
   if(editorial?.keys.includes(active)){editorial.show(view,active);return}
-  if(active===companions.key){companions.mount(view);return}
+  if(active==='overview'){desk.dashboard(view);return}
+  if(historyKeys.includes(active)){priorReview.show(view,originalRoute(active));return}
+  if(finalReview.keys.includes(active)){finalReview.show(view,active,entry);return}
   if(captions?.keys.includes(active)){captions.show(view,active);return}
   if(active==='display'){renderDisplay(view);return}
   if(active==='heroes'){renderHeroes(view);return}
   const scene=photoGroups.find(g=>g.key===active);
   if(scene){sceneReview.showGroup(view,scene,retouch?.forScene(active));return}
   if(retouch?.keys.includes(active)){retouch.show(view,active);return}
-  if(active==='exploded'){renderExploded(view);return}
+  if(active==='exploded'||active==='design-copy'){renderExploded(view);return}
   if(active==='approved'){
     view.innerHTML=`<div class="row"><h1>已定稿<span>预购页三组动效 · 首页五张场景图</span></h1><a href="${pages}index.html#home-stack-title" target="_blank" rel="noopener">首页 ↗</a></div>
     <div class="approved">${[
@@ -650,12 +753,13 @@ function render(){
     ${(captions?.scenes||[]).map(g=>`<figure>
       <div class="approved-img"><img alt="${g.photo.title}" src="./theme-assets/${g.photo.desktop}"></div>
       <figcaption><small>图 ${g.order}　${g.title}　/　${g.id}</small>
-        <h3 lang="en">${g.lines[0][1]}</h3><p lang="en">${g.lines[0][2]}</p>
-        <a class="sc-link" href="#${g.key}">当前默认稿 · 选择文案 →</a>
+        <h3 lang="en">${g.lines[captionChoice[g.id]][1]}</h3><p lang="en">${g.lines[captionChoice[g.id]][2]}</p>
+        <a class="sc-link" href="#${g.key}">已采用 ${'ABCDE'[captionChoice[g.id]]} · 查看图文 →</a>
       </figcaption></figure>`).join('')}
     ${approved.map(([key,title,code,line,sub],i)=>`<figure>
     <div class="approved-img"><img alt="${title}" src="${assets}scene-${key}-1228-sm.webp"></div><figcaption><small>图 ${i+4}　${title}　/　${code}</small><h3 lang="en">${line}</h3><p lang="en">${sub}</p></figcaption></figure>`).join('')}
     </div>`;
+    view.insertAdjacentHTML('beforeend','<div class="wb-more wb-totheme"><a href="#kit-art">'+desk.icon('photo')+'<span>套装图 · 04</span>'+desk.icon('arrow')+'</a><a href="#design-copy">'+desk.icon('file')+'<span>部件文案 · 4 组</span>'+desk.icon('arrow')+'</a></div>');
     for(const button of view.querySelectorAll('[data-film]'))playback(button,button.dataset.film,Number(button.dataset.take));
     return;
   }
@@ -669,20 +773,21 @@ function render(){
     <div class="controls">${kit?'<span>两列为同一方案下的两套配置</span>':`<div class="end"><button id="mode">循环播放</button>GIF · ${g.duration}</div>`}
     <a target="_blank" rel="noopener" href="${target(active,i)}">在预购页查看 ↗</a></div>
     <p class="note"><strong>${kit?'预购页已采用 04':'已采用 '+num(g.released)}</strong>${g.tip}</p></section>
-   <section><div class="row"><h2>选择方案</h2><span class="sub">${choice.index<0?'尚未选定':'已选 '+num(choice.index)}</span></div>
+   <section><div class="row"><h2>归档方案</h2><span class="sub">${choice.index<0?'已归档':'已选 '+num(choice.index)}</span></div>
     ${g.items.map(([title,detail],j)=>`<button class="option" data-index="${j}" aria-pressed="${j===i}">
       ${kit?product('essentials',j):`<img alt="" class="thumb" src="${film(active,j)}">`}
       <span><b><span class="no">${num(j)}</span>${title}</b><small>${detail}</small></span>
       <span class="check">${j===choice.index?'✓':''}</span></button>`).join('')}
-    <div class="action"><button class="primary" id="choose">${choice.index===i?'取消选定':'选定 '+num(i)}</button><button id="next">${n===keys.length-1?'查看清单':'下一组 →'}</button></div>
+    <div class="action"><button class="primary" id="choose">${choice.index===i?(i===previewChoices[g.key]?'已定稿':'恢复定稿'):i===previewChoices[g.key]?'恢复定稿':'本机改选 '+num(i)}</button><button id="next">查看清单</button></div>
     <label>修改意见（选填）<textarea id="comment" rows="2" maxlength="1500" placeholder="记录这一组想调整的细节"></textarea></label>
-    <p class="meta" style="margin-top:12px">${kit?'点击方案切换预览，选定后写入清单。':'悬停画面预览，或点击「循环播放」。选定后写入清单。'}</p></section>
+    <p class="meta" style="margin-top:12px">${kit?'本机改选只写入清单，预购页保留 04。':'悬停画面预览，或点击「循环播放」。选定后写入清单。'}</p></section>
    </div>`;
   if(!kit)playback($('#stage'),active,i);
   $('#comment').value=choice.note;
   $('#comment').oninput=e=>{choice.note=e.target.value;save()};
-  $('#choose').onclick=()=>{choice.index=choice.index===i?-1:i;save();render();$('#choose').focus({preventScroll:true})};
-  $('#next').onclick=()=>n===keys.length-1?summary():show(keys[n+1]);
+  $('#choose').disabled=i===previewChoices[g.key]&&choice.index===i;
+  $('#choose').onclick=()=>{choice.index=choice.index===i?previewChoices[g.key]:i;current[g.key]=choice.index;save();render();$('#choose').focus({preventScroll:true})};
+  $('#next').onclick=()=>summary();
   $('#compareBtn').onclick=()=>{
     $('#compareTitle').textContent=g.title+' · '+compareText;
     $('.gallery').classList.toggle('four',g.items.length===4);
@@ -692,17 +797,59 @@ function render(){
 }
 function choiceLabel(item,i){return Array.isArray(item)?num(i)+' '+item[0]:item.id+' '+item.title}
 function summary(onlyCaptions=false){
-  refreshVotes(active);
-  const justCopy=onlyCaptions===true && captions;
-  const onlyBlog=onlyCaptions==='blog' && editorial;
-  $('#summary h2').textContent=onlyBlog?'博客选题':justCopy?'首页场景文案':'选稿清单';
-  $('#output').value=onlyBlog?editorial.summary():justCopy?captions.summary():'Sirius 官网选稿\n\n'+info.map(g=>{
-    const {index,note}=votes[g.key];
-    return g.title+' · '+(index<0?'待定':choiceLabel(g.items[index],index))+(note.trim()?'\n'+note.trim():'');
-  }).join('\n\n')+'\n\n'+lineSummary()+(retouch?'\n\n'+retouch.summary():'')+(finalReview?'\n\n'+finalReview.summary():'')+(captions?'\n\n'+captions.summary():'')+'\n\n'+companions.summary()+(editorial?'\n\n'+editorial.summary():'');
+  refreshVotes();
+  const justCopy=onlyCaptions===true,justBlog=onlyCaptions==='blog'&&editorial;
+  const note=t=>t?.trim()?'\n'+t.trim():'';
+  const animation='部件拆解动效 · 聚焦与分解'+note(votes.exploded.note);
+  const motionOK=votes.exploded.index===0;
+  const sceneText=captions.scenes.map(g=>[g.title+' · '+g.id+' '+g.photo.title+' · '+'ABCDE'[captionChoice[g.id]],...desk.acceptedText(g)].join('\n')).join('\n\n');
+  const detailText=detailIds.map(k=>[partLabels[k][1]+'文案 · '+num(partChoice[k]),...lineBook[k][partChoice[k]]].join('\n')).join('\n\n');
+  const work=info.slice(0,3).map(g=>g.title+' · '+choiceLabel(g.items[previewChoices[g.key]],previewChoices[g.key])).join('\n');
+  const pending=reviewList().filter(s=>!s.done);
+  const current=[pending.length?'待确认 '+pending.length+' 项\n'+pending.map(t=>t.key==='exploded'?animation:(t.channel?t.channel+' · ':'')+t.label).join('\n'):'本轮已全部确认',
+    ...(motionOK?['本机已确认\n'+animation]:[]),
+    '首页场景 · 已定稿\n'+sceneText,
+    '预购页 · 已定稿\n'+work+'\n\nEvery detail has purpose. · 设计用意\n'+detailText];
+  const local=info.filter(g=>g.key!=='exploded').map(g=>{
+    const {index,note:text}=votes[g.key];return g.title+' · '+(index<0?'已归档':choiceLabel(g.items[index],index))+note(text);
+  });
+  const extras=[];
+  captions.scenes.forEach(g=>{
+    if(g.vote.index!==captionChoice[g.id]||g.vote.note.trim())extras.push(g.title+'文案 · '+'ABCDE'[g.vote.index]+' '+g.lines[g.vote.index].slice(1).join(' ')+note(g.vote.note));
+  });
+  for(const k of detailIds){
+    const v=lineVotes[k];
+    if(v.index!==partChoice[k]||v.note.trim())extras.push(partLabels[k][1]+'文案 · '+num(v.index)+' '+lineBook[k][v.index].join(' ')+note(v.note));
+  }
+  for(const g of info.slice(0,3)){
+    const v=votes[g.key];if(v.index!==previewChoices[g.key]||v.note.trim())extras.push(local[info.indexOf(g)]);
+  }
+  if(extras.length)current.push('本机改选与备注 · 不影响预览页\n'+extras.join('\n\n'));
+  const baseline=Object.values(homeChoice).join(',');
+  for(const mode of [false,true]){
+    const b=finalReview.ballot(mode);
+    if(b.list.some(q=>q.alternates.length||q.notes.length)||b.list.map(x=>x.first).join(',')!==baseline) current.push('本机调整 · '+finalReview.summary(mode));
+  }
+  if(otherPets&&(otherPets.count()||otherPets.summary().includes('\n')))current.push(otherPets.summary());
+  if(editorial&&(editorial.count()||editorial.summary().includes('\n备注')))current.push(editorial.summary());
+  const simple=justBlog?editorial.summary():justCopy?captions.summary():'Sirius 官网选稿\n\n'+current.join('\n\n');
+  const record=[...local,lineSummary(),retouch.summary(),priorReview.summary(),priorReview.summary(true),finalReview.summary(),finalReview.summary(true),captions.summary()].join('\n\n');
+  $('#summary h2').textContent=justBlog?'博客选题':justCopy?'首页场景文案':'选稿清单';
+  $('#include-record').checked=false;
+  $('#include-record').closest('label').hidden=!!(justCopy||justBlog);
+  $('#include-record').onchange=e=>{
+     $('#output').value=simple+(e.target.checked?'\n\n——————————\n归档记录与本机备注\n\n'+record:'');
+     $('#copy').textContent='复制选稿结果';$('#output').scrollTop=0;
+  };
+  $('#output').value=simple;$('#output').scrollTop=0;
   $('#copy').textContent='复制选稿结果';$('#summary').showModal();
 }
 $('#results').onclick=()=>summary();
+document.addEventListener('click',event=>{
+  if(event.target.closest('[data-b-export]')){
+    $('#include-record').checked=false;$('#include-record').closest('label').hidden=true;
+  }
+},true);
 $('#copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('#output').value);$('#copy').textContent='已复制'}
   catch{$('#output').select();$('#copy').textContent=document.execCommand('copy')?'已复制':'已选中，请手动复制'}
@@ -727,13 +874,14 @@ document.addEventListener('click',event=>{
     next.focus({preventScroll:true});
   }
 });
-function focusTab(){$('[data-tab="'+active+'"]').focus({preventScroll:true})}
+function focusTab(){$('#view').focus({preventScroll:true})}
 window.onpopstate=()=>{
   editorial?.consume();
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
-  active=fromUrl();render();
+  desk.setDrawer(false);active=fromUrl();render();
 };
-render();
 </script>
+<script src="./theme-assets/hb-workbench-archive.js?v=c77ae44c06f6"></script>
+<script>render();</script>
 </body>
 </html>

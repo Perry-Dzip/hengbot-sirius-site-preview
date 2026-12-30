@@ -9,15 +9,16 @@ const check=icon('<path d="m4 12 5 5L20 6"/>',17),left=icon('<path d="m15 5-7 7 
 const phone=icon('<rect x="6" y="2" width="12" height="20" rx="2.3"/><path d="M11 18.5h2"/>',16),desktop=icon('<rect x="2" y="3.5" width="20" height="13.5" rx="2"/><path d="M12 17v3.4M8 20.4h8"/>',16);
 const down=icon('<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',17),close=icon('<path d="m6 6 12 12m0-12L6 18"/>',21);
 const zoom=icon('<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 7v6"/>',17);
-const date='2026-12-29',safeNames=new Set(['final-pet','final-print','final-arena','shortlist']);
+const safeNames=new Set(['final-pet','final-print','final-arena','shortlist']);
 const by=(arr,k='id')=>Object.fromEntries(arr.map(q=>[q[k],q]));
 function makeSceneFinal(config){
  const {groups,old,base='',offline=false,show,refresh,logo}=config,keys=[...safeNames],lookup=by(groups,'key');
+ const depth=config.edition==='depth',adopted=config.adopted||{},date=depth?'2026-12-30':'2026-12-29';
  const previous=by(old);
  const finals=by(groups.flatMap(g=>g.items)),all={...previous,...finals};
  const selectedNames={P01R:'本次所选',D01A:'外观参考',A01R:'本次所选'};
  for(const g of groups)for(const x of g.items){if(!previous[x.before])throw Error('Missing reference '+x.before)}
- const storagePrefix='hb-sirius-scenes-r3-1229:',temp=Object.create(null),unsaved=new Set();let noDisk=false;
+ const storagePrefix=depth?'hb-sirius-scenes-r4-1230:':'hb-sirius-scenes-r3-1229:',temp=Object.create(null),unsaved=new Set();let noDisk=false;
  // A local file can lose its origin store on reload. Keep this tab's edits available
  // for export without copying them into other browsers or earlier rounds.
  const tabPrefix=offline&&location.protocol==='file:'?storagePrefix+'tab:'+location.pathname+':':'';
@@ -46,11 +47,11 @@ function makeSceneFinal(config){
  }
  let view,root,g=groups[0],isBoard=false,device='desktop',dlg,signal,bye,flashTimer;
  let selectedOnly=false;
- const pos=Object.fromEntries(groups.map(t=>[t.key,0])),manualBefore={};
+ const pos=Object.fromEntries(groups.map(t=>[t.key,Math.max(0,t.items.findIndex(q=>q.id===(config.featured||adopted)[t.code]))])),manualBefore={};
  const prefix=mode=>mode?'board:':'edit:';
  const groupFor=id=>groups.find(row=>row.code===id[0]);
  const now=()=>g.items[pos[g.key]];
- const sameCamera=q=>q?.before==='D01A';
+ const sameCamera=q=>(q?.origin||q?.before)==='D01A';
  let pinned='';
  const LEFT=item=>all[sameCamera(item)&&pinned?(pinned===item.id?item.before:pinned):manualBefore[item.id]||item.before];
  function useReference(id){
@@ -66,11 +67,12 @@ function makeSceneFinal(config){
  const current=()=>[LEFT(now()),now()];
  const safePath=(x)=>escape(x);
  const path=(item,key)=>safePath((item.absolute?'':base)+item[key]);
- const checked=(id,mode=isBoard)=>read(prefix(mode)+'chosen:'+id[0])===id;
+ const first=(tag,mode)=>read(prefix(mode)+'chosen:'+tag)||adopted[tag]||'';
+ const checked=(id,mode=isBoard)=>first(id[0],mode)===id;
  const liked=(id,mode=isBoard)=>read(prefix(mode)+'reserve:'+id)==='1';
  const text=(id,mode=isBoard)=>read(prefix(mode)+'note:'+id);
  const chosen=(group,mode=isBoard)=>{
-  const id=read(prefix(mode)+'chosen:'+group.code);
+  const id=first(group.code,mode);
   return id[0]===group.code&&(mode?finals:all)[id]||null;
  };
  const count=(mode=false)=>groups.filter(c=>chosen(c,mode)).length;
@@ -79,12 +81,13 @@ function makeSceneFinal(config){
    group:row.title,first:chosen(row,mode)?.id||'',alternates:ids.filter(id=>id[0]===row.code&&liked(id,mode)&&!checked(id,mode)),
    notes:ids.filter(id=>id[0]===row.code&&text(id,mode).trim()).map(id=>({id,text:text(id,mode)}))
   }));
-  return {round:'Sirius / '+date,view:mode?'新稿终选':'修订对比',list};
+  return {round:'Sirius / '+date,view:depth?(mode?'景深版图集':'景深对比'):(mode?'上版图集':'终选对比'),list};
  };
- const label=id=>id+' '+(all[id]?.title||'');
+ const printed=id=>id.endsWith('-R3')?id.slice(0,-3)+'（调整前）':id;
+ const label=id=>printed(id)+' '+(all[id]?.title||'');
  function summary(mode=false){
   const b=ballot(mode);
-  return b.round+' · '+b.view+'\n\n'+b.list.map(q=>[q.group+' · '+(q.first?label(q.first):'待选'),q.alternates.length?'备选  '+q.alternates.map(label).join('、'):'',...q.notes.map(t=>'['+t.id+'] '+t.text.trim())].filter(Boolean).join('\n')).join('\n\n');
+  return b.round+' · '+b.view+'\n\n'+b.list.map(q=>[q.group+' · '+(q.first?label(q.first):'已归档'),q.alternates.length?'备选  '+q.alternates.map(label).join('、'):'',...q.notes.map(t=>'['+t.id+'] '+t.text.trim())].filter(Boolean).join('\n')).join('\n\n');
  }
  function file(name,payload,mime='text/plain;charset=utf-8'){
   const a=document.createElement('a'),url=URL.createObjectURL(new Blob([payload],{type:mime}));
@@ -94,26 +97,28 @@ function makeSceneFinal(config){
   const a=root?.querySelector('.hbf-toast');if(!a)return;
   a.textContent=s;a.classList.add('hbf-lit');clearTimeout(flashTimer);flashTimer=setTimeout(()=>a.classList.remove('hbf-lit'),2700)
  }
- const msg=()=>noDisk||unsaved.size?'部分更改仅在本页有效，关闭前请下载清单':'选择和备注保存在当前浏览器，换设备前请下载清单';
+ const msg=()=>noDisk||unsaved.size?'本机未能保存，请下载清单':depth?'本机改选不影响首页':'历史记录保存在当前浏览器';
  function update(hint=''){
   if(!root)return;
   root.querySelectorAll('[data-r3-role]').forEach(el=>{
    const id=el.dataset.r3Id,t=el.dataset.r3Role;
    if(t==='pick'){
     const h=checked(id);el.setAttribute('aria-pressed',String(h));
-    el.innerHTML=(h?check:'')+(h?'已选首选':'设为首选');
-    el.setAttribute('aria-label',(h?'取消首选 ':'设为首选 ')+id)
+    const onSite=id===adopted[id[0]];
+    el.innerHTML=(h?check:'')+(onSite?(h?'首页采用':'恢复首页稿'):h?'本机首选':'设为首选');
+    el.disabled=onSite&&h;
+    el.setAttribute('aria-label',el.textContent+' '+printed(id))
    }else if(t==='like'){
     const h=liked(id);el.disabled=checked(id);el.setAttribute('aria-pressed',String(h));el.innerHTML=heart+(h?'已备选':'备选');
     el.setAttribute('aria-label',(h?'移出备选 ':'加入备选 ')+id)
    }else if(t==='badge'){
     el.classList.toggle('is-chosen',checked(id));el.classList.toggle('is-liked',liked(id)&&!checked(id));
     el.innerHTML=checked(id)?check:liked(id)?heart:'';
-   }else if(t==='number'){el.textContent=count(isBoard)+' / 3'}
+   }else if(t==='number'){el.hidden=true}
    else if(t==='save'){el.textContent=msg()}
    else if(t==='group'){
     const pick=chosen(lookup[el.dataset.r3Group]);
-    el.textContent=pick?'首选 '+pick.id:'待选'
+    el.textContent=pick?'首选 '+pick.id:'已归档'
    }else if(t==='note'){
     if(el!==document.activeElement)el.value=text(id)
    }
@@ -143,22 +148,22 @@ function makeSceneFinal(config){
  const btn=(op,inner,cls='',attrs='')=>`<button type="button" data-r3="${op}" class="${cls}" ${attrs}>${inner}</button>`;
  const action=(op,id)=>btn(op,'','hbf-'+op,`data-r3-role="${op}" data-r3-id="${id}"`);
  const mark=id=>`<b class="hbf-badge" data-r3-role="badge" data-r3-id="${id}"></b>`;
- const notes=q=>`<label class="hbf-noteline"><span>${q.id} 备注</span><textarea data-r3-id="${q.id}" data-r3-role="note" rows="2" maxlength="4000" aria-label="${q.id} 修改备注" placeholder="写下想保留或调整的细节">${escape(text(q.id))}</textarea></label>`;
+ const notes=q=>`<label class="hbf-noteline"><span>${printed(q.id)} 备注</span><textarea data-r3-id="${q.id}" data-r3-role="note" rows="2" maxlength="4000" aria-label="${q.id} 修改备注" placeholder="写下想保留或调整的细节">${escape(text(q.id))}</textarea></label>`;
  const orig=q=>q.png?`<a class="hbf-orig" href="${escape(q.png)}" target="_blank" rel="noopener">${down}4K 原图</a>`:'';
  const bar=q=>`<div class="hbf-bar">${action('pick',q.id)}${action('like',q.id)}${orig(q)}</div>`;
  const modes=()=>`<div class="hbf-mode" role="group" aria-label="预览画幅">${btn('desktop',desktop+'桌面','',`aria-pressed="${device==='desktop'}"`)}${btn('mobile',phone+'手机','',`aria-pressed="${device==='mobile'}"`)}</div>`;
- const savebuttons=()=>`<div class="hbf-tools">${btn('report',down+'本轮清单 <span data-r3-role="number"></span>','hbf-dark')}</div>`;
+ const savebuttons=()=>`<div class="hbf-tools">${btn('report',down+(depth?'本轮清单':'历史清单')+'<span data-r3-role="number"></span>','hbf-dark')}</div>`;
  const pic=(q,style='',key=device)=>`<img class="${style}" draggable="false" alt="${escape(q.alt||q.title)}" style="object-position:${escape(q.objectPosition||'50% 50%')}" src="${path(q,key)}" decoding="async">`;
  function displayChange(){
-  const href=offline?'新稿终选.html':location.pathname+location.search+'#shortlist';
-  return `<a class="hbf-boardlink" href="${escape(href)}" rel="noopener" target="_blank">只看 20 张新稿 ${icon('<path d="M6 18 18 6M7 6h11v11"/>',16)}</a>`;
+  const href=offline?'新稿终选.html':location.pathname+location.search+(config.history?'#history-board':'#shortlist');
+  return `<a class="hbf-boardlink" href="${escape(href)}" rel="noopener" target="_blank">查看 20 张图 ${icon('<path d="M6 18 18 6M7 6h11v11"/>',16)}</a>`;
  }
- const refs=item=>[...new Set([item.before,g.anchor,item.id.slice(0,3),...(item.id.startsWith('D01')?['D01R','D01B','D01C','D01D','D01E']:[])])].filter(k=>previous[k]);
+ const refs=item=>[...new Set([item.before,item.origin,g.anchor,item.id.slice(0,3),...(item.id.startsWith('D01')?['D01R','D01B','D01C','D01D','D01E']:[])])].filter(k=>previous[k]);
  const order=item=>[...refs(item),...g.items.map(x=>x.id).filter(id=>id!==item.id)];
  function pairCard(q,side){
-  const labels=selectedNames[q.id]||(finals[q.id]?'同组新稿':'同场旧稿');
+  const labels=q.id.endsWith('-R3')?'调整前':selectedNames[q.id]||(finals[q.id]?'同组新稿':'同场旧稿');
   return `<section class="hbf-card"><div class="hbf-line">
-    <div class="hbf-caption"><span class="hbf-type ${side?'hbf-new':''}">${side?'新稿':labels}</span><span class="hbf-id">${q.id}</span><strong>${escape(q.title)}</strong></div>
+    <div class="hbf-caption"><span class="hbf-type ${side?'hbf-new':''}">${side?(depth?'调整后':'终选稿'):labels}</span><span class="hbf-id">${q.id.replace(/-R3$/,'')}</span><strong>${escape(q.title)}</strong></div>
     ${side?'':`<label class="hbf-refs">换参照<select data-r3-refs aria-label="切换左侧对照图">${[['旧稿',refs(now())],['同组新稿',g.items.map(r=>r.id).filter(id=>id!==now().id)]].map(([group,ids])=>`<optgroup label="${group}">${ids.map(id=>`<option value="${id}" ${q.id===id?'selected':''}>${escape(label(id))}</option>`).join('')}</optgroup>`).join('')}</select></label>`}
     </div>${btn('zoom',pic(q)+`<span class="hbf-expand">${expand}</span>`,'hbf-image',`data-r3-id="${q.id}" aria-label="放大对比 ${q.id}"`)}
     ${bar(q)}${notes(q)}</section>`;
@@ -179,20 +184,20 @@ function makeSceneFinal(config){
    <div class="hbf-mid"><div class="hbf-pager">${btn('back',left,'','aria-label="上一张"')}<span>${pos[g.key]+1} / ${g.items.length}</span>${btn('next',right,'','aria-label="下一张"')}</div>
     <p>${escape(i.description)}</p><div class="hbf-tools">${modes()}${btn('zoom',zoom+'同步放大','hbf-zoomlink')}</div></div>
    <div class="hbf-pair is-${device}">${current().map(pairCard).join('')}</div>
-   <div class="hbf-foot"><span data-r3-role="save"></span><span>每组可选 1 张首选，备选不限。未选的备注也会导出。</span>
+   <div class="hbf-foot"><span data-r3-role="save"></span><span>${depth?'左侧可切换往期稿。点击图片可同步放大。':'本轮已归档，选择和备注可随清单导出。'}</span>
    ${offline&&g.code==='D'?'<a href="外壳分析/外壳与配件.html#'+i.id+'" target="_blank" rel="noopener">查看 '+i.id+' 的外壳模型 ↗</a>':''}</div>
    <div class="hbf-toast" role="status"></div>`;
   update();moveStrip()
  }
- const boardCard=q=>`<article class="hbf-entry">
+ const boardCard=q=>`<article class="hbf-entry" data-home="${q.id===adopted[q.id[0]]}">
   ${btn('single',pic(q).replace('decoding="async"','loading="lazy" decoding="async"')+mark(q.id)+'<span class="hbf-expand">'+expand+'</span>','hbf-image',`data-r3-id="${q.id}" aria-label="查看 ${escape(label(q.id))}"`)}
-  <div class="hbf-caption"><span class="hbf-id">${q.id}</span><strong>${escape(q.title)}</strong></div>
+  <div class="hbf-caption"><span class="hbf-id">${q.id.replace(/-R3$/,'')}</span><strong>${escape(q.title)}</strong></div>
   <div class="hbf-choices">${bar(q)}${btn('remark','备注','hbf-comment',`data-r3-id="${q.id}"`)}</div></article>`;
  function board(){
   root.innerHTML=`<div class="hbf-brief">
    <div class="hbf-brand">${logo?`<img alt="Hengbot" src="${escape(logo)}">`:''}<h1>Sirius <span>场景终选</span></h1></div>
    <div class="hbf-tools">${modes()}${savebuttons()}</div></div>
-   <div class="hbf-bsub"><span>20 张候选图，每组 1 张首选，备选不限。</span><span data-r3-role="save"></span></div>
+   <div class="hbf-bsub"><span>${depth?'首页已采用 P01F、D01J、A01F。点图片可放大。':'12 月 30 日首轮终选，共 20 张。'}</span><span data-r3-role="save"></span></div>
    <div class="hbf-bnav">${groups.map(q=>btn('jump',q.title+`<small>${q.items.length}</small>`,'',`data-r3-dst="${q.key}"`)).join('')}${btn('filter','只看已选','hbf-filter')}</div>
    <div class="hbf-empty" hidden>这里还没有首选或备选。${btn('filter','回到全部新稿')}</div>
    ${groups.map((row,j)=>`<section class="hbf-section" id="section-${row.code}">
@@ -230,7 +235,7 @@ function makeSceneFinal(config){
  }
  function report(){
   let d=modal('hbf-report','本轮清单');
-  d.innerHTML=`<div class="hbf-dialoghead"><h2>${isBoard?'场景终选':'横向对比'} · 本轮清单</h2>${btn('dismiss',close,'hbf-cross','aria-label="关闭清单"')}</div>
+  d.innerHTML=`<div class="hbf-dialoghead"><h2>${isBoard?'场景终选':'横向对比'} · ${depth?'本轮清单':'历史清单'}</h2>${btn('dismiss',close,'hbf-cross','aria-label="关闭清单"')}</div>
     <textarea readonly aria-label="本轮选图和备注"></textarea>
     <p>清单含首选、备选和所有备注。下载后可交给图片处理会话。</p>
     <div class="hbf-tools">${btn('copy','复制清单')}${btn('json','下载 JSON')}${btn('txt',down+'下载清单','hbf-dark')}</div>`;
@@ -335,9 +340,9 @@ function makeSceneFinal(config){
  function init(v,key,itemId){
   dispose();
   view=v;isBoard=key==='shortlist';g=lookup[key]||groups[0];
-  if(!isBoard&&view.dataset.hbfVisited!==key){
-   const selection=chosen(g,false);
-   if(selection&&!view.dataset['hbf'+g.code]){
+  if(!isBoard&&view.dataset.hbfVisited!==(depth?'d':'h')+key){
+   const selection=depth?finals[adopted[g.code]]:chosen(g,false);
+   if(selection&&!view.dataset[(depth?'hbd':'hbh')+g.code]){
     let at=g.items.findIndex(q=>q.id===selection.id);
     if(at<0){
      at=g.items.findIndex(q=>q.before===selection.id);
@@ -346,10 +351,10 @@ function makeSceneFinal(config){
     }
     if(at>=0)pos[g.key]=at;
    }
-   view.dataset['hbf'+g.code]='1';view.dataset.hbfVisited=key;
+   view.dataset[(depth?'hbd':'hbh')+g.code]='1';view.dataset.hbfVisited=(depth?'d':'h')+key;
   }
-  if(offline&&!isBoard&&itemId){const at=g.items.findIndex(e=>e.id===itemId);if(at>=0)pos[g.key]=at}
-  document.body.classList.toggle('hbf-present',isBoard);
+  if(!isBoard&&itemId){pinned='';delete manualBefore[itemId];const at=g.items.findIndex(e=>e.id===itemId);if(at>=0)pos[g.key]=at}
+  document.body.classList.toggle('hbf-present',offline&&isBoard);
   view.innerHTML=`<div class="hbf ${isBoard?'hbf-board':'hbf-compare'}" aria-label="${isBoard?'场景新稿':'修订对比'}"></div>`;
   root=view.firstElementChild;bye=new AbortController();signal=bye.signal;
   root.addEventListener('input',e=>{
@@ -385,7 +390,7 @@ function makeSceneFinal(config){
     value=!checked(id);
     write(prefix(isBoard)+'chosen:'+id[0],value?id:'');
     if(value)write(prefix(isBoard)+'reserve:'+id,'');
-    update(value?groupFor(id).title+' · 首选 '+id:'已取消首选 '+id);break;
+    update(value?groupFor(id).title+' · 本机首选 '+printed(id):(depth?'已恢复首页稿 '+adopted[id[0]]:'已取消首选 '+id));break;
    case 'report':report();break;
    case 'txt':case 'json':
     file('Sirius-'+(isBoard?'场景终选':'修订对比')+'-'+date+'.'+d.r3,d.r3==='json'?JSON.stringify(ballot(),null,2):summary(isBoard),d.r3==='json'?'application/json':'text/plain;charset=utf-8');break;
@@ -409,7 +414,7 @@ function makeSceneFinal(config){
   root=null;
  }
  const tab=active=>({key:keys.includes(active)?active:groups[0].key,title:'场景终选'+(count(false)===3?'<i>✓</i>':'')});
- return {show:init,dispose,tab,keys,summary,count};
+ return {show:init,dispose,tab,keys,summary,count,ballot};
 }
 window.makeSceneFinal=makeSceneFinal;
 })(window);

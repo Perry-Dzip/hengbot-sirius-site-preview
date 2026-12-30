@@ -24,7 +24,7 @@ const sceneCaptionBook = [
 ];
 
 // Keep caption choices independent of photo ballots, including the final shortlist.
-function createSceneCaptions(finalGroups, storeKey, pages) {
+function createSceneCaptions(finalGroups, storeKey, pages, adopted) {
   const escape = sceneReview.escapeText;
   const letter = i => 'ABCDE'[i];
   const scenes = sceneCaptionBook.map((g, index) => {
@@ -41,15 +41,15 @@ function createSceneCaptions(finalGroups, storeKey, pages) {
     if (g.unsaved) return g.vote;
     let value;
     try { value = JSON.parse(localStorage.getItem(g.storage)); }
-    catch { return g.vote || {index:-1,note:''}; }
+    catch { return g.vote || {index:adopted[g.id],note:''}; }
     return {
-      index:Number.isInteger(value?.index) && g.lines[value.index] ? value.index : -1,
+      index:Number.isInteger(value?.index) && g.lines[value.index] ? value.index : adopted[g.id],
       note:typeof value?.note==='string' ? value.note : ''
     };
   }
   for (const g of scenes) {
     g.vote = read(g);
-    g.preview = Math.max(g.vote.index, 0);
+    g.preview = adopted[g.id];
   }
   const count = () => scenes.filter(g => g.vote.index >= 0).length;
   const tab = () => ({key:current, title:'场景文案'+(count()===scenes.length?'<i>✓</i>':'')});
@@ -58,7 +58,7 @@ function createSceneCaptions(finalGroups, storeKey, pages) {
       const {index,note} = g.vote;
       const line = g.lines[index];
       const heading = '图 '+g.order+' · '+g.title+' · '+g.id+' '+g.photo.title+' · ';
-      return [heading+(line?letter(index)+' '+line[0]:'待选'), ...(line?line.slice(1):[]), note.trim()].filter(Boolean).join('\n');
+      return [heading+(line?letter(index)+' '+line[0]:'无本机改选'), ...(line?line.slice(1):[]), note.trim()].filter(Boolean).join('\n');
     }).join('\n\n');
   }
   function update(g, patch) {
@@ -99,7 +99,7 @@ function createSceneCaptions(finalGroups, storeKey, pages) {
     <span class="sc-overlay"><strong></strong><span></span></span>
   </span>`;
   const list = g => g.lines.map(([tone,h,d,zh,zd],i)=>`<button data-try="${i}" class="sc-line">
-    <span class="sc-line-top"><b>${letter(i)}</b> ${tone}${i===0?'<small>首页默认</small>':''}<i hidden>${check}已选</i></span>
+    <span class="sc-line-top"><b>${letter(i)}</b> ${tone}${i===adopted[g.id]?'<small>首页采用</small>':''}<i hidden>${check}已选</i></span>
     <strong lang="en">${escape(h)}</strong>
     <span lang="en">${escape(d)}</span>
     <span class="sc-zh"><b>${escape(zh)}</b> ${escape(zd)}</span>
@@ -110,12 +110,12 @@ function createSceneCaptions(finalGroups, storeKey, pages) {
     if (!root) return;
     const g = scenes.find(s=>s.key===root.dataset.captionView);
     const picked = g.vote.index, same = picked===g.preview;
-    root.querySelector('[data-sc-progress]').textContent='已选 '+count()+' / '+scenes.length;
+    root.querySelector('[data-sc-progress]').textContent='已定稿 · '+letter(adopted[g.id]);
     for (const s of scenes) {
       const el=root.querySelector('[data-scene="'+s.key+'"]');
       el.querySelector('i').hidden = s.vote.index<0;
       el.querySelector('small').textContent = s.id;
-      el.querySelector('i').setAttribute('aria-label',s.vote.index<0?'待选':'已选 '+letter(s.vote.index));
+      el.querySelector('i').setAttribute('aria-label',s.vote.index<0?'无本机改选':'已选 '+letter(s.vote.index));
     }
     for (const btn of root.querySelectorAll('[data-try]')) {
       const i=Number(btn.dataset.try);
@@ -123,8 +123,10 @@ function createSceneCaptions(finalGroups, storeKey, pages) {
       const badge=btn.querySelector('i');
       if (badge) badge.hidden = i!==picked;
     }
-    root.querySelector('[data-sc-status]').textContent=picked<0?'待选':'已选 '+letter(picked)+' · '+g.lines[picked][0];
-    root.querySelector('[data-sc-vote]').textContent=(same?'取消选定 ':picked<0?'选定 ':'改选 ')+letter(g.preview);
+    root.querySelector('[data-sc-status]').textContent='首页采用 '+letter(adopted[g.id])+(picked!==adopted[g.id]?' · 本机改选 '+letter(picked):' · '+g.lines[picked][0]);
+    const button=root.querySelector('[data-sc-vote]');
+    button.textContent=same?(picked===adopted[g.id]?'已定稿':'恢复首页稿'):g.preview===adopted[g.id]?'恢复首页稿':'本机改选 '+letter(g.preview);
+    button.disabled=same&&picked===adopted[g.id];
     root.querySelector('[data-sc-vote]').setAttribute('aria-pressed',String(same));
     root.querySelector('[data-sc-warn]').textContent=g.unsaved?'浏览器无法保存，请复制本轮清单。':'';
   }
@@ -154,7 +156,7 @@ function createSceneCaptions(finalGroups, storeKey, pages) {
     view.innerHTML=`<section class="sc-review" data-caption-view="${g.key}">
       <div class="row sc-heading">
         <h1>首页场景文案<span data-sc-progress></span></h1>
-        <button data-sc-list>本轮清单</button>
+        <button data-sc-list>文案清单</button>
       </div>
       <div class="sc-scenes" role="group" aria-label="首页场景">
         ${scenes.map(s=>`<button data-scene="${s.key}" aria-current="${s===g?'page':'false'}">
@@ -179,7 +181,7 @@ function createSceneCaptions(finalGroups, storeKey, pages) {
           </div>
         </div>
         <div class="sc-options">
-          <div class="row sc-hint"><h2>五版文案</h2><span>点文案预览，选定后才记入清单</span></div>
+          <div class="row sc-hint"><h2>五版文案</h2><span>可试读其他版本，改选只记在本机</span></div>
           <div class="sc-compact"><div class="sc-picks" role="group" aria-label="切换文案">${picks(g)}</div><button data-sc-all>五版同看</button></div>
           <div class="sc-lines">${list(g)}</div>
         </div>
@@ -205,7 +207,7 @@ function createSceneCaptions(finalGroups, storeKey, pages) {
       if (d.scene) { show(d.scene); return; }
       if ('scList' in d || ('scNext' in d && !next)) { summary(true); return; }
       if ('scNext' in d) { show(next.key); return; }
-      if ('scVote' in d) { update(g,{index:g.vote.index===g.preview?-1:g.preview}); return; }
+      if ('scVote' in d) { if(g.vote.index===g.preview)g.preview=adopted[g.id]; update(g,{index:g.preview}); preview(root,g); return; }
       if ('scAll' in d) { root.querySelector('.sc-all').showModal(); return; }
       if (btn.classList.contains('sc-open')) { root.querySelector('.sc-large').showModal(); return; }
       if ('try' in d) {
