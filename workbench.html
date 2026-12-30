@@ -65,6 +65,8 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <link rel="stylesheet" href="./theme-assets/hb-scene-final.css?v=8495de027a62">
 <link rel="stylesheet" href="./theme-assets/hb-scene-copy.css?v=e8ba0d2542ed">
 <link rel="stylesheet" href="./theme-assets/hb-blog-review.css?v=4ba0fd785011">
+<link rel="stylesheet" href="./theme-assets/hb-beyond.css?v=1b84bc20f003">
+<link rel="stylesheet" href="./theme-assets/hb-beyond-review.css?v=33be2984f3a4">
 </head>
 <body>
 <header><div class="brand"><img src="./theme-assets/hb-7947f2448-logo-black.png" alt="Hengbot">Sirius 选稿工作台</div><div class="end"><small id="saved" role="status"></small><button id="results" class="primary">选稿清单 <span id="count"></span></button></div></header>
@@ -86,6 +88,7 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <script src="./theme-assets/hb-scene-final-data.js?v=b22917d80437"></script>
 <script src="./theme-assets/hb-scene-final.js?v=51811e41cb45"></script>
 <script src="./theme-assets/hb-scene-copy.js?v=e5e3fac32686"></script>
+<script src="./theme-assets/hb-beyond-review.js?v=4233ffee7d20"></script>
 <script src="./theme-assets/hb-blog-topics.js?v=afb937c4d94d"></script>
 <script src="./theme-assets/hb-blog-review.js?v=61b6fb60b863"></script>
 <script>
@@ -130,7 +133,8 @@ const finalReview=typeof window.makeSceneFinal==='function'&&typeof sceneFinalDa
 const captions=typeof createSceneCaptions==='function' && finalReview
   ?createSceneCaptions(sceneFinalData.groups,storeKey,pages):null;
 const editorial=window.makeBlogReview?.({show,refresh:tabs,summary:()=>summary('blog')});
-const fromUrl=()=>[...keys,...(editorial?.keys||[]),...(captions?.keys||[]),...(finalReview?.keys||[]),...(retouch?.keys||[]),'heroes','display','approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
+const companions=createCompanionReview(storeKey, pages, tabs);
+const fromUrl=()=>[...keys,companions.key,...(editorial?.keys||[]),...(captions?.keys||[]),...(finalReview?.keys||[]),...(retouch?.keys||[]),'heroes','display','approved'].includes(location.hash.slice(1))?location.hash.slice(1):'kit-art';
 let active=fromUrl();
 // Direct links may be open in separate tabs. Merge untouched groups before saving.
 function refreshVotes(keep){
@@ -151,12 +155,12 @@ function save(){
 }
 function tabs(){
   const count=keys.filter(k=>votes[k].index>=0).length+detailIds.filter(k=>lineVotes[k].index>=0).length;
-  $('#count').textContent=(count+(retouch?.count()||0)+(finalReview?.count()||0)+(captions?.count()||0)+(editorial?.count()||0))+' / '+(keys.length+detailIds.length+(retouch?.keys.length||0)+(finalReview?3:0)+(captions?.keys.length||0)+(editorial?.keys.length||0));
+  $('#count').textContent=(count+companions.count()+(retouch?.count()||0)+(finalReview?.count()||0)+(captions?.count()||0)+(editorial?.count()||0))+' / '+(1+keys.length+detailIds.length+(retouch?.keys.length||0)+(finalReview?3:0)+(captions?.keys.length||0)+(editorial?.keys.length||0));
   $('#tabs').classList.toggle('be-on',!!editorial);
   $('#tabs').classList.toggle('sc-enabled',!!captions);
   $('#tabs').classList.toggle('has-retouch',!!retouch);
   $('#tabs').classList.toggle('hbf-enabled',!!finalReview);
-  $('#tabs').innerHTML=[...info.slice(0,4),{key:'heroes',title:'<span class=hb-hero-prefix>首页 </span>Hero'},{key:'display',title:'大屏预览'},...info.slice(4),...(retouch?[retouch.tab(active)]:[]),...(finalReview?[finalReview.tab(active)]:[]),...(captions?[captions.tab()]:[]),...(editorial?[editorial.tab(active)]:[]),{key:'approved',title:'已定稿'}].map(({key,title})=>
+  $('#tabs').innerHTML=[...info.slice(0,4),{key:'heroes',title:'<span class=hb-hero-prefix>首页 </span>Hero'},{key:'display',title:'大屏预览'},...info.slice(4),...(retouch?[retouch.tab(active)]:[]),...(finalReview?[finalReview.tab(active)]:[]),...(captions?[captions.tab()]:[]),companions.tab(),...(editorial?[editorial.tab(active)]:[]),{key:'approved',title:'已定稿'}].map(({key,title})=>
     `<button data-tab="${key}" aria-pressed="${key===active}">${title}${votes[key]?.index>=0?'<i>✓</i>':''}</button>`).join('');
 }
 function show(key){
@@ -623,9 +627,11 @@ function render(){
   view.querySelector('.hb-display-box')?.dispatchEvent(new Event('close'));
   view.querySelector('.hb-hero-pair')?.dispatchEvent(new Event('close'));
   view.querySelectorAll('.hb-hero-pair video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});
+  companions.dispose();
   if(finalReview?.keys.includes(active)){finalReview.show(view,active);return}
   finalReview?.dispose();
   if(editorial?.keys.includes(active)){editorial.show(view,active);return}
+  if(active===companions.key){companions.mount(view);return}
   if(captions?.keys.includes(active)){captions.show(view,active);return}
   if(active==='display'){renderDisplay(view);return}
   if(active==='heroes'){renderHeroes(view);return}
@@ -693,7 +699,7 @@ function summary(onlyCaptions=false){
   $('#output').value=onlyBlog?editorial.summary():justCopy?captions.summary():'Sirius 官网选稿\n\n'+info.map(g=>{
     const {index,note}=votes[g.key];
     return g.title+' · '+(index<0?'待定':choiceLabel(g.items[index],index))+(note.trim()?'\n'+note.trim():'');
-  }).join('\n\n')+'\n\n'+lineSummary()+(retouch?'\n\n'+retouch.summary():'')+(finalReview?'\n\n'+finalReview.summary():'')+(captions?'\n\n'+captions.summary():'')+(editorial?'\n\n'+editorial.summary():'');
+  }).join('\n\n')+'\n\n'+lineSummary()+(retouch?'\n\n'+retouch.summary():'')+(finalReview?'\n\n'+finalReview.summary():'')+(captions?'\n\n'+captions.summary():'')+'\n\n'+companions.summary()+(editorial?'\n\n'+editorial.summary():'');
   $('#copy').textContent='复制选稿结果';$('#summary').showModal();
 }
 $('#results').onclick=()=>summary();

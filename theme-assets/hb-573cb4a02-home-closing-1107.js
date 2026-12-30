@@ -23,9 +23,12 @@ mountHomeSection('.home-closing-sequence', (closing, scope) => {
     if (!inView || !canScrub()) return;
     const rect = transition.getBoundingClientRect();
     const vh = window.innerHeight;
-    const p = smooth((vh * .85 - rect.top) / (rect.height + vh * .15));
+    // Keep the original 40svh fade even when the concept artwork is taller.
+    const span = Math.min(rect.height, Math.max(260, Math.min(380, .4 * vh)));
+    const p = smooth((vh * .85 - rect.top) / (span + vh * .15));
     if (p === lastProgress || (p > 0 && p < 1 && Math.abs(p - lastProgress) < .001)) return;
     lastProgress = p;
+    closing.style.setProperty('--concept-reveal', smooth((p - .53) / .45).toFixed(3));
     closing.style.setProperty('--closing-darkness', `${(p * 100).toFixed(2)}%`);
     closing.classList.toggle('is-dim', p >= .525);
     closing.style.setProperty('--closing-afterglow', (Math.sin(p * Math.PI) * .42).toFixed(3));

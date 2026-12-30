@@ -182,8 +182,16 @@ html[data-style] .hb-support-compact .hb-support-group a {
 }
 
 .hb-support-compact .hb-support-policies ul {
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 12px;
+}
+
+/* Separate order policies from data and legal policies in both menus. */
+.hb-support-compact .hb-support-policies li:nth-child(4) { grid-row-start: 1; }
+@media (min-width: 951px) {
+  .hb-support-panel .hb-support-policies li:nth-child(4) { grid-row-start: 1; }
 }
 
 html[data-style] .hb-support-compact .hb-support-blog {
