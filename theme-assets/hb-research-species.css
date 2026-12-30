@@ -29,35 +29,39 @@ body[data-hb-research-modal] { position: fixed; inset: var(--scroll-offset) 0 au
 .hb-research--species .dialog-tools { display: flex; align-items: center; gap: clamp(11px, 2.4vw, 30px); }
 .hb-research--species .dialog-tools { flex-shrink: 0; gap: 8px; }
 
+/* The artwork is already tone-matched. Keep the ink and paper neutral. */
+.hb-research--species {
+  --sketch-paper:#fff;
+  --sketch-ink:#171717;
+  --sketch-banner:var(--hb-research-hero);
+}
+html[data-theme=dev] .hb-research--species {
+  --sketch-paper:#000;
+  --sketch-ink:#f3f3f3;
+  --sketch-banner:var(--hb-research-hero-dark);
+}
 .hb-research--species .worldview {
-  min-height: clamp(320px, 58vw, 710px);
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: end center;
-  background: radial-gradient(ellipse at 47% 39%, #483827 0%, #241e1b 43%, #131212 86%);
-  background-size: cover;
-  background-position: center 53%;
-  border-bottom: 1px solid #413735;
+  display:grid;
+  align-items:end;
+  min-height:clamp(330px,39vw,850px);
+  background:linear-gradient(to top,var(--sketch-paper) 2%,color-mix(in srgb,var(--sketch-paper) 94%,transparent) 15%,transparent 48%),
+             var(--sketch-banner) left center / cover no-repeat var(--sketch-paper);
 }
-.hb-research--species .worldview.has-hero {
-  background-image: linear-gradient(0deg, #0e0c0ce0 0%, #0e0c0c15 43%, #0e0c0c00 70%), var(--hb-research-hero);
+.hb-research.hb-research--species .worldview h1 {
+  text-align:center;
+  text-wrap:balance;
+  padding:12px 15px clamp(24px,3.5vw,65px);
+  font:370 clamp(36px,5.1vw,96px)/1.1 var(--design-display,system-ui,sans-serif);
+  letter-spacing:-.043em;
+  color:var(--sketch-ink);
+  text-shadow:0 0 18px var(--sketch-paper);
 }
-.hb-research--species .worldview h1 {
-  padding: 30px 16px clamp(30px, 5vw, 72px);
-  font: 760 clamp(3.4rem, 8.5vw, 8rem)/.98 system-ui, sans-serif;
-  letter-spacing: -.075em;
-  color: #fff8ef;
-  text-align: center;
-  text-shadow: 0 3px 25px #140d09;
-}
-
 .hb-research--species .gallery { padding: clamp(28px, 4vw, 62px) 0 0; }
 .hb-research--species .concepts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; scroll-margin-top: 15px; }
 .hb-research--species .concept { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; }
 .hb-research--species .concept-open { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
 .hb-research--species .concept-open:focus-visible { outline-offset: -4px; }
-.hb-research--species .concept-media { display: block; overflow: hidden; background: #302927; }
+.hb-research--species .concept-media { display: block; overflow: hidden; background: var(--sketch-paper); }
 .hb-research--species .concept-media img { aspect-ratio: 3 / 2; object-fit: contain; transition: transform 420ms var(--movement); }
 .hb-research--species .concept-open:hover img { transform: scale(1.035); }
 .hb-research--species .concept-name { display: block; padding: 12px 13px 3px; font-weight: 720; }
@@ -109,13 +113,16 @@ body[data-hb-research-modal] { position: fixed; inset: var(--scroll-offset) 0 au
 .hb-research--species .dialog-head h2 { font-size: clamp(1.22rem, 3vw, 2rem); line-height: 1.16; }
 .hb-research--species .dialog-close { border: 1px solid var(--line); }
 .hb-research--species .detail-body { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-.hb-research--species .detail-figure { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: #262120; }
+.hb-research--species .detail-figure { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--sketch-paper); }
 .hb-research--species .detail-figure > img { aspect-ratio: 3 / 2; object-fit: contain; max-height: 58vh; }
-.hb-research--species .image-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; }
+.hb-research--species .image-controls { background:var(--research-bg); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; }
 .hb-research--species .image-controls > span { padding-right: 3px; color: var(--muted); font-size: .76rem; white-space: nowrap; }
 .hb-research--species .segmented { display: inline-flex; gap: 3px; padding: 3px; background: #171515; border: 1px solid var(--line); border-radius: 6px; }
 .hb-research--species .segmented button { min-height: 35px; padding: 5px 10px; background: transparent; color: var(--muted); border: 0; border-radius: 4px; font-size: .81rem; }
-.hb-research--species .segmented button[aria-pressed="true"] { color: var(--paper); background: #483a38; }
+.hb-research--species .detail :is(.segmented, .locale-switch) button[aria-pressed="true"] {
+  color: var(--sketch-paper);
+  background: var(--sketch-ink);
+}
 .hb-research--species .detail-content { min-width: 0; }
 .hb-research--species .detail-content > p { color: var(--muted); font-size: .95rem; }
 .hb-research--species .detail-actions { display: flex; gap: 1px; margin-block: 6px 11px; }
@@ -180,8 +187,8 @@ body[data-hb-research-modal] { position: fixed; inset: var(--scroll-offset) 0 au
 }
 @media (max-width: 690px) {
   .hb-research--species .shell { width: calc(100% - 26px); }
-  .hb-research--species .worldview { min-height: clamp(277px, 75vw, 440px); }
-  .hb-research--species .worldview h1 { font-size: clamp(3rem, 12vw, 5rem); }
+  .hb-research--species .worldview { min-height: clamp(249px, 67vw, 440px); }
+  .hb-research.hb-research--species .worldview h1 { font-size: clamp(27px,6.9vw,44px); padding-bottom:22px; }
   .hb-research--species .detail { width: min(530px, calc(100% - 20px)); max-height: 91dvh; }
   .hb-research--species .detail-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .hb-research--species .dialog-inner { padding: 12px; }

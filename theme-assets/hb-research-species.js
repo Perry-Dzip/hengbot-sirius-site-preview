@@ -7,7 +7,7 @@ const researchLocales = ['zh', 'en'];
 const speciesStrings = {
   previewNotice: ['概念预览。当前未开放提交反馈。', 'Concept preview. Feedback is not open yet.'],
   previewOnly: ['当前未开放提交反馈。', 'Feedback is not open yet.'],
-  pageTitle: ['下一位伙伴 · HENGBOT', 'Who’s Next? · HENGBOT'],
+  pageTitle: ['新物种探索 · HENGBOT', 'Exploring New Species · HENGBOT'],
   skipLink: ['跳到新物种', 'Skip to new species'],
   brandHome: ['HENGBOT 调研首页', 'HENGBOT research home'],
   siteNav: ['调研导航', 'Research navigation'],
@@ -16,7 +16,7 @@ const speciesStrings = {
   newSpecies: ['新物种探索', 'Explore New Companions'],
   newSpeciesCompact: ['新物种', 'New Companions'],
   locale: ['页面语言', 'Page language'],
-  heroTitle: ['下一位伙伴', 'Who’s Next?'],
+  heroTitle: ['新物种探索', 'Exploring new species.'],
   concepts: ['新物种概念', 'New species concepts'],
   noneOfThese: ['没有喜欢的物种？', 'None of these?'],
   suggestSpecies: ['推荐一个新物种', 'Suggest a species'],
@@ -178,7 +178,8 @@ const specimen = [
 
 const byId = new Map(specimen.map(concept => [concept.id, concept]));
 const researchImages = JSON.parse(researchRoot.querySelector('[data-hb-research-images]').textContent);
-const imgPath = (id, view) => researchImages[id][view];
+const pageTone = () => document.documentElement.dataset.theme === 'dev' ? 'dark' : 'light';
+const imgPath = (id, view) => researchImages[id][view][pageTone()];
 const feedbackApi = researchRoot.dataset.hbResearchApi;
 const icons = {
   like: '<path class="heart" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/>',
@@ -260,6 +261,15 @@ concepts.innerHTML = specimen.map((concept, index) => `
     <div class="concept-actions" role="group">${actionButtons(concept)}</div>
   </article>`
 ).join('');
+
+// Reuse the open detail and its selected view across an appearance change.
+const sketchTone = new MutationObserver(() => {
+  for (const card of concepts.querySelectorAll('[data-concept]')) {
+    card.querySelector('.concept-media img').src = imgPath(card.dataset.concept, 'hero');
+  }
+  if (activeSpecies && detail.open) detailImage.src = imgPath(activeSpecies, activeImageView);
+});
+sketchTone.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
 for (const close of researchRoot.querySelectorAll('[data-close]')) close.innerHTML = svg('close');
 
