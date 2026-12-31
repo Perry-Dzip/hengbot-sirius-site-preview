@@ -129,7 +129,8 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <script src="./theme-assets/hb-scene-copy.js?v=85183fc3943f"></script>
 <script src="./theme-assets/hb-beyond-review.js?v=0369694bc5d9"></script>
 <script src="./theme-assets/hb-blog-topics.js?v=fde7ca71e4c7"></script>
-<script src="./theme-assets/hb-blog-v3.js?v=3744883a38db"></script>
+<template id="hb7-module" data-css="./theme-assets/hb-blog-007.css?v=e051e65a4ef2" data-js="./theme-assets/hb-blog-007.js?v=cf1f689921c9"></template>
+<script src="./theme-assets/hb-blog-v3.js?v=a6778cfbb025"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -253,12 +254,13 @@ function reviewList(){
   pages.push(...homeRefinements.map(i=>({key:i.key,label:i.scene,channel:'首页精修 · '+i.id,done:!!sceneCompare.read(i).choice,art:'photo'})));
   if(otherPets)pages.push({key:otherPets.key,label:'新物种探索',channel:'首页过渡 · 6 套图文',done:true,art:'photo'});
   if(editorial){
-    pages.push({key:'blog-006',label:'3D 打印创意',channel:'BLOG-006',short:'006 ',done:!editorial.pending().length,art:'file'});
+    pages.push({key:'blog-007',label:'选题与关键词',channel:'BLOG-007',short:'007 ',done:!editorial.pending().includes('blog-007'),art:'file'},
+      {key:'blog-006',label:'3D 打印创意',channel:'BLOG-006',short:'006 ',done:true,art:'file'});
   }
   return pages;
 }
 const tracks=[
-  {key:'seo',title:'SEO',owner:'网站-SEO',icon:'file',description:'BLOG-006 · 粗稿 V3 · 中英对照审阅',routes:editorial?.keys||[]},
+  {key:'seo',title:'SEO',owner:'网站-SEO',icon:'file',description:'BLOG-007 · 选题与关键词　/　006 · 已审稿',routes:editorial?.keys||[]},
   {key:'images',title:'图片处理',owner:'运营-图片处理',icon:'photo',description:'首页场景与图文、新物种、套装图',
     routes:[...homeRefinements.map(i=>i.key),'companions','kit-art','shortlist',...photoGroups.map(g=>g.key),...retouch.keys,...historyKeys,...depthKeys,...finalReview.keys,...captions.keys]},
   {key:'frontend',title:'前端效果',owner:'网站-前端3',icon:'screen',description:'页面交互、部件拆解与展示适配',routes:[...reviewDesk.routes,'exploded','design-copy','heroes','display']},
@@ -266,7 +268,7 @@ const tracks=[
 ];
 const trackFor=key=>tracks.find(t=>t.key===key||t.routes.includes(key));
 const screenKeys=new Set(['overview','approved',...tracks.flatMap(t=>[t.key,...t.routes])]);
-const fromUrl=()=>location.hash==='#blog-007'?'blog-006':screenKeys.has(location.hash.slice(1))?location.hash.slice(1):'overview';
+const fromUrl=()=>screenKeys.has(location.hash.slice(1))?location.hash.slice(1):'overview';
 let active=fromUrl();
 // Direct links may be open in separate tabs. Merge untouched groups before saving.
 function refreshVotes(keep){
@@ -820,7 +822,7 @@ function render(entry){
   if(reviewDesk.routes.includes(active)){reviewDesk.mount(view,active,tabs);return}
   if(homeRefinements.some(i=>i.key===active)){sceneCompare.mount(view,active);return}
   if(otherPets?.key===active){otherPets.mount(view);return}
-  if(editorial && (active==='seo'||editorial.keys.includes(active))){editorial.show(view,'blog-006');return}
+  if(editorial && (active==='seo'||editorial.keys.includes(active))){editorial.show(view,active==='seo'?'blog-007':active);return}
   if(active==='overview'||tracks.some(t=>active===t.key)){desk.dashboard(view);return}
   if(historyKeys.includes(active)){priorReview.show(view,originalRoute(active));return}
   if(depthKeys.includes(active)){depthReview.show(view,active.replace('depth-board','shortlist').replace('depth-','final-'),entry);return}
@@ -898,7 +900,7 @@ function choiceLabel(item,i){return Array.isArray(item)?num(i)+' '+item[0]:item.
 function summary(mode){
   refreshVotes();
   const track=trackFor(active);
-  const scoped={'blog':editorial?.summary(),'true':captions.summary(),companions:otherPets?.summary()}[mode];
+  const scoped={'blog':editorial?.summary(true),'true':captions.summary(),companions:otherPets?.summary()}[mode];
   const note=t=>t?.trim()?'\n备注 · '+t.trim():'';
   const sceneText=captions.scenes.map(g=>[g.title+' · '+g.id+'（'+approvedVersion(g.id)+'） '+g.photo.title+' · '+'ABCDE'[captionChoice[g.id]],...desk.acceptedText(g)].join('\n')).join('\n\n');
   const detailText=detailIds.map(k=>[partLabels[k][1]+'文案 · '+num(partChoice[k]),...lineBook[k][partChoice[k]]].join('\n')).join('\n\n');

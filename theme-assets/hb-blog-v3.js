@@ -15,7 +15,7 @@
  function readKey(){
     const r=location.hash.match(/^#(blog-00[67])~([A-Za-z0-9_-]{43})$/);
     if(!r)return '';
-    history.replaceState(history.state,'',location.pathname+location.search+'#blog-006');
+    history.replaceState(history.state,'',location.pathname+location.search+'#'+r[1]);
     return r[2]
  }
  const first=readKey();
@@ -45,7 +45,7 @@
    let vote=pick(saved.pick),note=String(saved.note||''),draft=Math.max(vote,0),host,locked=false;
    let tab=0,market=0,category=0,mechanism=0,filter='',maxKD=false,chosen=-1,rank=0;
    const panels=['选题判断','关键词 <sup>'+s.terms.length+'</sup>','内容与案例','站内表现','审阅'];
-   const exportText=()=>['BLOG-006 · 3D 打印创意 · '+(vote<0?'待定':'选择 '+('ABC'[vote])),...(vote<0?[]:s.headlines[vote].slice(0,2)), '主关键词 · 3d print ideas','切入点 · 7 个会动的项目，按所需硬件从少到多排列。','备注 · '+(note.trim()||'无'),'BLOG-007 · 动作与指令顺延，本次不审。'].join('\n');
+   const exportText=()=>['BLOG-006 · 3D 打印创意 · '+(vote<0?'待定':'选择 '+('ABC'[vote])),...(vote<0?[]:s.headlines[vote].slice(0,2)), '主关键词 · 3d print ideas','切入点 · 7 个会动的项目，按所需硬件从少到多排列。','备注 · '+(note.trim()||'无')].join('\n');
    const store=()=>{
      try{localStorage.setItem(cache,JSON.stringify({pick:vote,note}));locked=false}catch{locked=true}
      const tip=host.querySelector('.p6-save');if(tip)tip.textContent=locked?'本机存储不可用，请导出意见':'已保存在本机';
@@ -157,7 +157,7 @@
        <div class="p6-title"><label for="p6-comment">审阅意见</label><small class="p6-save">${locked?'本机存储不可用，请导出意见':'备注自动保存在本机'}</small></div>
        <textarea id="p6-comment" rows="4" placeholder="记录想替换的案例、用词或需要核实的地方">${esc(note)}</textarea>
        <div class="p6-row">${tag('approve',vote===draft?'已选 '+('ABC'[draft])+'　✓':'确认标题 '+('ABC'[draft]),'class="p6-main"')}${tag('export','导出审阅意见')}${vote<0?'':tag('clear','撤回选择')}</div>
-       <p class="p6-note">选择和备注仅存于当前浏览器，导出后可复制或下载。本次不会发布文章。BLOG-007「动作与指令」已顺延。</p>
+       <p class="p6-note">选择和备注仅存于当前浏览器，导出后可复制或下载。本次不会发布文章。新选题请从左侧进入 BLOG-007。</p>
        ${earlier?fold('上版选题的本机记录 · 只读',earlier):''}`
    }
    const renderers=[overview,research,content,report,review];
@@ -204,7 +204,7 @@
      }else q('[data-pr="'+el.dataset.pr+'"]')?.focus({preventScroll:true})
    }
    function draw(){
-      host.innerHTML=`<article class="pr6">${intro()}<div class="p6-body"></div><footer><span>BLOG-006　/　3D 打印创意</span><span>下一篇　007 · 动作与指令　已顺延</span></footer></article>`;
+      host.innerHTML=`<article class="pr6">${intro()}<div class="p6-body"></div><footer><span>BLOG-006　/　3D 打印创意</span><span><a href="#blog-007">下一篇　007 · 选题与关键词 →</a></span></footer></article>`;
       body();
       const root=q('.pr6');
       root.addEventListener('click',handle);
@@ -289,9 +289,49 @@
       brief=f.contentWindow.hbDraftReview?.result()||'';flag=!!e.data.decision;
       api.refresh()
    });
-   const pending=()=>haveData?(flag?[]:['blog-006']):topic.pending();
-   return {...topic,show:open,pending,count:()=>+!pending().length,
-     summary:()=>[last?.querySelector('#hb6draft')?.contentWindow?.hbDraftReview?.result?.()||brief,topic.summary()].filter(Boolean).join('\n\n'),
+   const sevenId='blog-007',memo='hb-sirius-review-007-20270101';
+   const question=['What Can Canine Robots Do on Their Own?','Can an AI Dog Understand You?','What’s It Like to Live With a Robotic Pet?'];
+   const kw=['canine robots','ai dog','robotic pet'];
+   let latest=null,unsaved=false,activePage='',moduleJob;
+   function read(){
+      let rec=unsaved?latest:get(memo);
+      return {vote:[0,1,2].includes(rec?.vote)?rec.vote:null,note:typeof rec?.note==='string'?rec.note.slice(0,3500):''}
+   }
+   function report(){
+      const {vote,note}=read();
+      return ['BLOG-007 · 网站-SEO · 选题审核',vote==null?'选题待定':'选择 '+('ABC'[vote])+' · '+question[vote]+'\n主关键词 · '+kw[vote],'备注 · '+(note.trim()||'无')].join('\n');
+   }
+   const ui={read,save(v){
+      latest=v;try{localStorage.setItem(memo,JSON.stringify(v));unsaved=false}catch{unsaved=true}
+      api.refresh();return !unsaved;
+   },export(){api.summary()}};
+   const getFile=(el,attr,url)=>new Promise((ok,fail)=>{
+     const node=document.createElement(el);
+     if(el==='link')node.rel='stylesheet';
+     node.onload=ok;node.onerror=()=>{node.remove();fail(new Error('resource unavailable'))};
+     node[attr]=url;document.head.append(node)
+   });
+   async function render7(view){
+      const ticket=++revision;
+      const hook=document.querySelector('#hb7-module').dataset;
+      if(!moduleJob)moduleJob=Promise.all([
+        getFile('link','href',hook.css),getFile('script','src',hook.js)
+      ]);
+      const mount=document.createElement('div');mount.setAttribute('role','status');mount.textContent='正在打开选题资料…';view.replaceChildren(mount);
+      try{
+        await moduleJob;
+        if(ticket===revision&&mount.isConnected)await window.hb7desk(view,opened,ui);
+      }catch{
+        moduleJob=null;if(ticket!==revision||!view.isConnected||!['blog-007','seo'].includes(document.body.dataset.review))return;
+        const retry=document.createElement('button');retry.textContent='重新载入 007';retry.onclick=()=>render7(view);view.replaceChildren(retry)
+      }
+   }
+   const priorNotes=()=>[last?.querySelector('#hb6draft')?.contentWindow?.hbDraftReview?.result?.()||brief,topic.summary()].filter(Boolean).join('\n\n');
+   const pending=()=>read().vote==null?[sevenId]:[];
+   window.addEventListener('storage',e=>{if(e.key===memo&&!unsaved)api.refresh()});
+   return {...topic,keys:[sevenId,...topic.keys],
+     show(view,page){activePage=page;return page===sevenId?render7(view):open(view)},pending,count:()=>2-pending().length,
+     summary:single=>single?(activePage===sevenId?report():priorNotes()):[report(),'BLOG-006 · 3D 打印创意 · 终稿已审核',brief].filter(Boolean).join('\n\n'),
      consume(){if(location.hash.includes('~')){mode='draft';doc='';brief='';haveData=flag=false}topic.consume()}
    };
  }
