@@ -44,7 +44,7 @@
       const buf=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
       sheetKey=await crypto.subtle.importKey('raw',buf,'AES-GCM',false,['decrypt']);
     }
-    const res=await fetch(new URL(pack+path+'.bin'+(path==='index'?'?v=0e4c4bb63e2f':''),root),{credentials:'omit',referrerPolicy:'no-referrer'});
+    const res=await fetch(new URL(pack+path+'.bin'+(path==='index'?'?v=d972487ac393':''),root),{credentials:'omit',referrerPolicy:'no-referrer'});
     if(!res.ok)throw Error('file');
     const bytes=new Uint8Array(await res.arrayBuffer());
     return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:new TextEncoder().encode(path)},sheetKey,bytes.slice(12));
