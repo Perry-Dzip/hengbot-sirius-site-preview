@@ -18,10 +18,13 @@
   const active=!!(local||token||/^#launch(?:-|$)/.test(location.hash));
   const routes=active?meta.map(v=>v[0]):[];
   const nav=Object.fromEntries(meta.map(x=>[x[0],x[1]]));
+  
   let pending={};
   const get=k=>{
     if(pending[k])return pending[k];
-    try{return JSON.parse(localStorage.getItem(choices+'.'+k))||{}}catch{return {}}
+    let record;
+    try {record = JSON.parse(localStorage.getItem(choices+'.'+k))}catch{}
+    return {choice:payload?.defaults?.[k]||'',...record};
   };
   const put=(k,fields)=>{
     const obj={...get(k),...fields};
@@ -44,7 +47,7 @@
       const buf=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
       sheetKey=await crypto.subtle.importKey('raw',buf,'AES-GCM',false,['decrypt']);
     }
-    const res=await fetch(new URL(pack+path+'.bin'+(path==='index'?'?v=d972487ac393':''),root),{credentials:'omit',referrerPolicy:'no-referrer'});
+    const res=await fetch(new URL(pack+path+'.bin'+(path==='index'?'?v=bc4af6abbf5b':''),root),{credentials:'omit',referrerPolicy:'no-referrer'});
     if(!res.ok)throw Error('file');
     const bytes=new Uint8Array(await res.arrayBuffer());
     return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:new TextEncoder().encode(path)},sheetKey,bytes.slice(12));
@@ -117,7 +120,7 @@
     const memo=q('[data-lr-note]');
     if(memo)memo.oninput=()=>{put(k,{note:memo.value});reflect()};
     window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(choices)){reflect();bump()}},{signal:signal.signal});
-    reflect();
+    reflect();bump();
     for(const img of qa('[data-lr-src]'))media(img.dataset.lrSrc).then(u=>{if(u)img.src=u}).catch(()=>{img.alt='图片暂时无法载入'});
     for(const btn of qa('[data-lr-toggle]')){
       btn.onclick=()=>{
@@ -164,10 +167,10 @@ function hero(q,qa,live,signal,media,enlarge){
     stage.dataset.screen=screen;stage.dataset.theme=theme;
     stage.dataset.version=version;stage.dataset.angle=angle;
     range.hidden=version!=='both';
-    full.textContent=version==='a'?'查看现稿原图':'查看 R01 原图';
-    replay.textContent=version==='a'?'播放现稿运镜':'播放 R01 运镜';
+    full.textContent=version==='a'?'查看旧版原图':'查看 R01 原图';
+    replay.textContent=version==='a'?'播放旧版运镜':'播放 R01 运镜';
     const name=file('b'),bytes=payload.sizes[name];
-    status.textContent=version==='a'?'现稿 · Shopify 当前素材':version==='both'?'左侧为现稿，右侧为 R01。左右拖动滑块。':`R01 · ${Math.round(bytes/1000)} KB · ${isPortrait()?'900 × 1600':'1920 × 1080'}`;
+    status.textContent=version==='a'?'旧版 · 12 月 31 日':version==='both'?'左侧为旧版，右侧为 R01。左右拖动滑块。':`R01 · ${Math.round(bytes/1000)} KB · ${isPortrait()?'900 × 1600':'1920 × 1080'}`;
   }
   function halt(){
     seq++;film.onended=film.onerror=null;
@@ -194,7 +197,7 @@ function hero(q,qa,live,signal,media,enlarge){
     btn.onclick=()=>{model[btn.dataset.lrAction]=btn.dataset.lrValue;still()};
   }
   range.oninput=()=>stage.style.setProperty('--divider',range.value+'%');
-  full.onclick=()=>enlarge(file(model.version==='a'?'a':'b',false,true),`${model.version==='a'?'现稿':'R01'} · ${model.angle==='side'?'侧面':'转身后'}`);
+  full.onclick=()=>enlarge(file(model.version==='a'?'a':'b',false,true),`${model.version==='a'?'旧版':'R01'} · ${model.angle==='side'?'侧面':'转身后'}`);
   replay.onclick=async()=>{
     if(model.version==='both')model.version='b';
     model.angle='side';await still();
