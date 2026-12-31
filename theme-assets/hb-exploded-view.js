@@ -454,13 +454,23 @@
     return {group,position,spot,lensPoint,dispose};
   }
 
-  function configureAssets(){
+  function configureAssets(engine){
+    // The selection desk has its own map. Shopify's section editor can mount
+    // a section independently, before the page's shared asset map exists.
     // The bundled showcase resolves original GLB and face paths through this hook.
     if(globalThis.HBSiriusDraft)return;
+    const paths=typeof detailFiles!=='undefined'?detailFiles:Object.fromEntries(Object.entries({
+      '/models/sirius.glb':'hb-sirius-display-a4ad2003c6.glb',
+      '/models/battery-case.json':'hb-6c1cda317-battery-case.json',
+      '/behaviours/motion.glb':'hb-0b3ceb2e9-motion.glb',
+      '/behaviours/faces/face_generic_idle_idle__v0000.gif':'hb-3a765e3fe-face_generic_idle_idle__v0000.gif',
+      '/behaviours/faces/face_focused_curiouslookaround2_brief__v0000.gif':'hb-a223dafb0-face_focused_curiouslookaround2_brief__v0000.gif',
+      '/behaviours/faces/face_calm_wink_brief__v0001.gif':'hb-49e86c917-face_calm_wink_brief__v0001.gif'
+    }).map(([name,file])=>[name,new URL(file,engine).href]));
     function asset(input){
       const url=new URL(input instanceof Request?input.url:input,document.baseURI);
-      return url.origin===location.origin && Object.hasOwn(detailFiles,url.pathname)
-        ? new URL(detailFiles[url.pathname],document.baseURI).href : input;
+      return url.origin===location.origin && Object.hasOwn(paths,url.pathname)
+        ? new URL(paths[url.pathname],document.baseURI).href : input;
     }
     globalThis.HBSiriusDraft={
       asset,media:asset,
@@ -508,6 +518,12 @@
 
     connectedCallback(){
       const root=document.documentElement;
+      delete this.dataset.ready;
+      delete this.dataset.fallback;
+      delete this.dataset.pending;
+      this.move=null;
+      this.width=this.height=0;
+      this.starting=false;
       this.stopper=new AbortController();
       const events={signal:this.stopper.signal};
       const get=s=>this.querySelector(s);
@@ -586,6 +602,7 @@
         this.setLabels();
         this.setWords(this.wordKey);
         if(this.rig){this.lightScene();this.fit()}
+        else if(this.bound)this.setAlt();
       };
       this.prefs();
       this.prefsObserver=new MutationObserver(this.prefs);
@@ -608,7 +625,8 @@
         if(e.key==='Escape'&&this.selected)this.select(null);
       },events);
       this.reduced.addEventListener('change',()=>{
-        if(this.reduced.matches&&this.move){this.halt();this.seek(1)}
+        if(this.fallback)this.previewPart(this.selected);
+        else if(this.reduced.matches&&this.move){this.halt();this.seek(1)}
         this.setControls();
       },events);
       const park=()=>{
@@ -620,12 +638,12 @@
       this.viewport=new IntersectionObserver(([e])=>{this.inView=e.isIntersecting;park()});
       this.viewport.observe(this.stage);
       if(!bench&&parts.includes(args.get('detail')))this.select(args.get('detail'));
-      if(bench)this.init();
+      if(bench||this.selected)this.init();
       else {
         this.startup=new IntersectionObserver(([entry])=>{
           if(!entry.isIntersecting)return;
           this.startup.disconnect();this.init();
-        },{rootMargin:'700px 0px'});
+        },{rootMargin:navigator.connection?.saveData?'80px 0px':'135% 0px'});
         this.startup.observe(this.stage);
       }
     }
@@ -645,7 +663,7 @@
       let alt=this.zh?(part?'Sirius '+part+'拆解视图':'Sirius 整机'):(part?'Sirius — '+part+' assembly':'Sirius robot dog');
       if(this.bound==='head'&&this.insert)alt+=this.zh?'，AI 芯片和摄像头结构示意':', with illustrated AI chip and camera';
       if(this.rig)this.rig.canvas.setAttribute('aria-label',alt);
-      if(this.fallback)this.poster.alt=alt;
+      if(!this.rig)this.poster.alt=alt;
     }
     setWords(key){
       this.wordKey=key;
@@ -680,10 +698,27 @@
       this.copy.style.translate='0 '+((1-f)*(closing?-6:10)).toFixed(2)+'px';
     }
     async init(){
+      if(this.starting||this.rig||this.stopper.signal.aborted)return;
+      this.starting=true;
+      this.startup?.disconnect();
       const signal=this.stopper.signal;
       try{
         if(location.protocol==='file:')throw Error('Local image review');
-        configureAssets();
+        // Check the same canvas the renderer will use. Avoid fetching the rig or
+        // opening extra graphics contexts when this browser cannot draw it.
+        const canvas=document.createElement('canvas');
+        const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});
+        if(!gl || gl.isContextLost()){this.useFallback();return}
+        const engine=new URL(this.dataset.engine,document.baseURI);
+        configureAssets(engine);
+        // No request until this section approaches the viewport and WebGL works.
+        // Overlap the largest transfer with module download and compilation.
+        const modelBytes=globalThis.HBSiriusDraft.fetch('/models/sirius.glb',{signal})
+          .then(response=>{
+            if(!response.ok)throw Error('Sirius model '+response.status);
+            return response.arrayBuffer();
+          });
+        modelBytes.catch(()=>{}); // consumed by the rig after import, even for a fast error
         const [api,{normalField,polishDisplay}]=await Promise.all([
           import(new URL(this.dataset.engine,document.baseURI).href),
           import(new URL(this.dataset.surface,document.baseURI).href)
@@ -691,7 +726,8 @@
         if(signal.aborted)return;
         const [rig,insert]=await Promise.all([
           api.mountReserveDetailShowcase(this.querySelector('.hb-x-host'),{
-            autoplay:false,reducedMotion:false,preset:'body'
+            canvas,modelBytes,autoplay:false,reducedMotion:false,preset:'body',
+            standUrl:this.dataset.stand||new URL('hb-detail-stand.glb',engine).href
           }),
           this.dataset.electronics ? new api.GLTFLoader().loadAsync(this.dataset.electronics)
             .then(file=>makeInsert(api,file.scene))
@@ -699,6 +735,11 @@
         ]);
         if(signal.aborted){rig.dispose();insert?.dispose();return}
         this.rig=rig;
+        rig.canvas.addEventListener('webglcontextlost',event=>{
+          event.preventDefault();
+          if(signal.aborted||this.rig!==rig)return;
+          this.useFallback();
+        },{signal});
         this.insert=insert;
         if(insert)rig.scene.add(insert.group);
         this.vector=new api.Vector3();
@@ -733,21 +774,58 @@
         this.resize.observe(this.frameBox);
         for(const tag of this.tags.querySelectorAll('span'))this.resize.observe(tag);
         this.interactions();
+        this.bound=undefined;
         this.bind(null);
         this.fit();
+        this.poster.alt='';
+        delete this.dataset.pending;
         this.dataset.ready='true';
         if(this.badge)this.badge.textContent='整机';
         if(this.range)this.range.disabled=this.play.disabled=false;
-        if(this.selected)this.select(this.selected);
+        if(this.selected){
+          // A tap during loading already showed the selected part. Keep the
+          // framing and the copy in place when the live renderer takes over.
+          this.select(this.selected,false);
+          this.seek(1);
+          if(!this.reduced.matches)this.resume();
+        }
       }catch(error){
         if(signal.aborted)return;
         if(location.protocol!=='file:')console.warn('Sirius model preview:',error.message);
-        this.disposeRig();
-        this.fallback=true;
-        this.dataset.fallback='true';
-        this.select(this.selected);
-        const scrub=this.querySelector('.hb-x-scrub');
-        if(scrub)scrub.hidden=true;
+        this.useFallback();
+      }
+    }
+    useFallback(){
+      this.halt();
+      delete this.dataset.ready;
+      delete this.dataset.pending;
+      this.dataset.fallback='true';
+      this.fallback=true;
+      this.disposeRig();
+      this.querySelector('.hb-x-host').replaceChildren();
+      this.guide.replaceChildren();
+      this.tags.style.opacity=this.shade.style.opacity='0';
+      this.previewPart(this.selected);
+      const scrub=this.querySelector('.hb-x-scrub');
+      if(scrub)scrub.hidden=true;
+    }
+    previewPart(key){
+      this.copy.style.opacity=key?'1':'0';
+      this.copy.style.translate='none';
+      this.bound=key;
+      this.setAlt();
+      this.setWords(key);
+      this.poster.loading='eager';
+      const single=key?this.dataset[key]:this.posterSrc;
+      const motion=key&&this.dataset['clip'+key[0].toUpperCase()+key.slice(1)];
+      const animate=this.fallback && motion && !this.reduced.matches && !navigator.connection?.saveData;
+      // Keep the same camera and the same part labels when WebGL is disabled.
+      // Only the selected clip is fetched, and a failed clip falls back to its last frame.
+      this.poster.onerror=animate?()=>{this.poster.onerror=null;this.poster.src=single}:null;
+      this.poster.src=animate?motion:single;
+      if(!this.fallback){
+        this.toggleAttribute('data-pending',!!key);
+        this.init();
       }
     }
     lightScene(){
@@ -820,11 +898,7 @@
       this.reset.disabled=!key;
       this.dispatchEvent(new CustomEvent('sirius-part',{detail:{key}}));
       if(!this.rig){
-        if(this.fallback){
-          this.copy.style.opacity=key?1:0;
-          this.poster.src=key?this.dataset[key]:this.posterSrc;
-          this.bound=key;this.setAlt();this.setWords(key);
-        }else if(!key)this.setWords(null);
+        this.previewPart(key);
         return;
       }
       let velocity;
@@ -994,13 +1068,13 @@
       this.insert?.dispose();
       this.insert=null;
       this.rig?.dispose();
-      this.backdrop?.map.dispose();
+      this.backdrop?.map.dispose();this.backdrop=null;
       this.rig=null;
     }
     disconnectedCallback(){
       this.halt();
       this.stopper.abort();
-      this.viewport.disconnect();
+      this.viewport?.disconnect();
       this.startup?.disconnect();
       this.prefsObserver.disconnect();
       this.disposeRig();

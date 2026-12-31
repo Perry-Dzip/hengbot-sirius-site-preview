@@ -18,11 +18,11 @@
   top:calc(var(--prologue-still-height)*1.51); transform:translateY(-50%); padding:0; list-style:none;
   display:grid; gap:clamp(13px,3.2svh,34px); max-width:33%;
 }
-.hb-prologue-copy h2,.hb-prologue-copy h3 {
+.hb-prologue-copy h1,.hb-prologue-copy h2 {
   color:#f4f1ee; font-family:var(--design-display,system-ui); font-weight:320; margin:0;
 }
-.hb-prologue-copy h2 { font-size:clamp(35px,5vw,77px); line-height:1.04; letter-spacing:-.055em; text-wrap:balance }
-.hb-prologue-copy h3 { font-size:clamp(24px,3.2vw,46px); line-height:1.07; letter-spacing:-.036em }
+.hb-prologue-copy h1 { font-size:clamp(35px,5vw,77px); line-height:1.04; letter-spacing:-.055em; text-wrap:balance }
+.hb-prologue-copy h2 { font-size:clamp(24px,3.2vw,46px); line-height:1.07; letter-spacing:-.036em }
 .hb-prologue-copy p {
   color:#d0cbc9; font:400 clamp(13px,1.25vw,17px)/1.42 var(--design-body,system-ui);
   margin:6px 0 0; max-width:32ch;
@@ -93,8 +93,8 @@
   }
   .hb-prologue:not(.is-enhanced) .hb-prologue-copy--lead { bottom:calc(var(--prologue-still-height)*1.16 + env(safe-area-inset-bottom)) }
   .hb-prologue:not(.is-enhanced) .hb-prologue-copy--traits { bottom:calc(var(--prologue-still-height)*.1 + env(safe-area-inset-bottom)) }
-  .hb-prologue-copy h2 { font-size:clamp(30px,8.15vw,54px); max-width:15ch; text-wrap:pretty }
-  .hb-prologue-copy h3 { font-size:clamp(22px,5.7vw,35px) }
+  .hb-prologue-copy h1 { font-size:clamp(30px,8.15vw,54px); max-width:15ch; text-wrap:pretty }
+  .hb-prologue-copy h2 { font-size:clamp(22px,5.7vw,35px) }
   .hb-prologue-copy p { margin-top:3px }
   /* Anchor the entire move to the muzzle, even on tall phone screens. */
   .hb-prologue-frame img,.hb-prologue-media video { object-position:23% center }
@@ -108,8 +108,8 @@
 }
 @media (max-height:530px) and (orientation:landscape) {
   .hb-prologue-copy--traits { gap:8px }
-  .hb-prologue-copy h2 { font-size:clamp(28px,8svh,44px) }
-  .hb-prologue-copy h3 { font-size:clamp(18px,5.8svh,32px) }
+  .hb-prologue-copy h1 { font-size:clamp(28px,8svh,44px) }
+  .hb-prologue-copy h2 { font-size:clamp(18px,5.8svh,32px) }
   .hb-prologue-copy p { margin-top:2px; font-size:12px }
 }
 
@@ -120,7 +120,7 @@
 .hb-prologue[data-studio=light] .hb-prologue-stage {
   color:#171a20; background:#f6f7f8;
 }
-.hb-prologue[data-studio=light] .hb-prologue-copy :is(h2,h3) { color:#1c2026 }
+.hb-prologue[data-studio=light] .hb-prologue-copy :is(h1,h2) { color:#1c2026 }
 .hb-prologue[data-studio=light] .hb-prologue-copy p,
 .hb-prologue[data-studio=light] .hb-prologue-cue { color:#3e454f }
 .hb-prologue[data-studio=light] .hb-prologue-steps button::before { background:#20242c55 }
@@ -145,8 +145,8 @@
 @media (min-width:701px) and (max-aspect-ratio:19/20) {
   .hb-prologue-frame img,.hb-prologue-media video {object-position:center 34%}
   .hb-prologue-copy {max-width:86%}
-  .hb-prologue-copy h2 {font-size:clamp(45px,5svh,76px);max-width:17ch}
-  .hb-prologue-copy h3 {font-size:clamp(32px,3.5svh,47px)}
+  .hb-prologue-copy h1 {font-size:clamp(45px,5svh,76px);max-width:17ch}
+  .hb-prologue-copy h2 {font-size:clamp(32px,3.5svh,47px)}
   .hb-prologue-copy p {font-size:clamp(15px,1.62svh,21px);max-width:38ch}
   .hb-prologue-copy--traits,.hb-prologue.is-enhanced .hb-prologue-copy--traits {gap:1.35svh}
 }

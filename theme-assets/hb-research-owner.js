@@ -943,11 +943,12 @@ review.addEventListener("cancel", event => {
   void closeReview();
 });
 
+const hbFeedbackEnglishTitle = document.title;
 function renderSurveyLanguage() {
   const dialogScroll = review.open ? review.scrollTop : 0;
   const activeAnswer = document.activeElement?.dataset.answerEdit;
   document.documentElement.lang = surveyLocale === "en" ? "en" : "zh-CN";
-  document.title = t("一起改进 Sirius · HENGBOT");
+  document.title = surveyLocale === "en" ? hbFeedbackEnglishTitle : t("一起改进 Sirius · HENGBOT");
   surveyRefreshCopies();
   researchRoot.dispatchEvent(new CustomEvent('hengbot:researchlanguagechange', { bubbles: true, detail: { language: surveyLocale } }));
   const meter = findId("progress");

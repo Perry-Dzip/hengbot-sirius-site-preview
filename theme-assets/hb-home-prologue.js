@@ -72,11 +72,6 @@ mountHomeSection('[data-home-prologue]', (intro, scope) => {
     }
     if (isReduced() || selected < 0) return;
     if (current === 1) void play(idle, 1, {startAt: time});
-    else {
-      prepare(approach);
-      prepare(idle);
-    }
-    prepare(retreat);
   }
 
   function prepare(video) {
@@ -183,9 +178,6 @@ mountHomeSection('[data-home-prologue]', (intro, scope) => {
         openingSeen = true;
         intro.classList.add('is-first-loading');
         void play(opening, index);
-        prepare(approach);
-        prepare(idle);
-        prepare(retreat);
       } else if (previous === 1 && activeVideo === approach) {
         void play(retreat, 0, { startAt: mirroredTime(approach) });
       } else if (previous === 1 && activeVideo === idle) {
@@ -209,11 +201,8 @@ mountHomeSection('[data-home-prologue]', (intro, scope) => {
           const crossfade = activeVideo === opening && !opening.ended;
           void play(approach, index, { crossfade, startAt });
         }
-        prepare(idle);
-        prepare(retreat);
       } else {
         void play(idle, index);
-        prepare(retreat);
       }
     }
   }
@@ -262,6 +251,20 @@ mountHomeSection('[data-home-prologue]', (intro, scope) => {
     });
   }
 
+  // The first shot needs only the opening clip. Queue the next shot on
+  // intent, then its loop as soon as the transition starts playing.
+  function cueNext() {
+    if (isReduced() || selected !== 0 || document.hidden || navigator.connection?.saveData) return;
+    prepare(approach);
+  }
+  scope.on(steps, 'pointerenter', cueNext);
+  scope.on(steps, 'focusin', cueNext);
+  scope.on(stage, 'touchstart', cueNext, {passive:true});
+  scope.on(stage, 'wheel', event => {if (event.deltaY > 0) cueNext()}, {passive:true});
+  scope.on(approach, 'playing', () => {if (selected===1 && !isReduced()) prepare(idle)});
+  scope.on(idle, 'playing', () => {
+    if (selected===1 && !isReduced() && !navigator.connection?.saveData) prepare(retreat);
+  });
   scope.on(approach, 'ended', () => {
     if (selected === 1 && activeVideo === approach) void play(idle, 1);
   });

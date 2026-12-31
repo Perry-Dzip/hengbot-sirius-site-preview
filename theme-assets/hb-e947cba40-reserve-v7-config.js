@@ -21,7 +21,7 @@ export const boxContents = Object.freeze([
 
 // Keep the comparison footer aligned with the visible radio options.
 const referencePrice = (key, fallback) => {
-  const field = document.querySelector('[name="sirius-kit"][data-kit="'+key+'"]');
+  const field = globalThis.document?.querySelector('[name="sirius-kit"][data-kit="'+key+'"]');
   return Number(field?.dataset.price) || fallback;
 };
 export const kits = Object.freeze([

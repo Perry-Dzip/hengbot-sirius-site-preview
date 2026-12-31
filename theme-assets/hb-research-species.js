@@ -2,16 +2,19 @@
 "use strict";
 const researchRoot = document.querySelector('[data-hb-research="species"]');
 if (!researchRoot) return;
+// Draft links are for internal review. Never copy arbitrary query strings or editor tokens.
+const previewTheme = window.Shopify?.theme;
+const draftId = previewTheme?.role === 'unpublished' && Number.isSafeInteger(previewTheme.id) ? previewTheme.id : null;
 const speciesStrings = {
   actions: "Actions for {name}",
   like: "Like",
   unlike: "Unlike",
   comment: "Comment",
-  share: "Share",
+  share: draftId ? "Copy draft link" : "Share",
   likeLabel: "Like {name} ({count})",
   unlikeLabel: "Unlike {name} ({count})",
   commentActionLabel: "Comment on {name} ({count})",
-  shareLabel: "Share {name}",
+  shareLabel: draftId ? "Copy draft link for {name}" : "Share {name}",
   appearanceAlt: "Appearance concept for {name}",
   commentNudge: "Want to tell us why you like it?",
   writeComment: "Write a comment",
@@ -19,7 +22,7 @@ const speciesStrings = {
   commentRequired: "Please write a comment first.",
   sending: "Submitting…",
   commentPosted: "Comment posted.",
-  copiedLink: "Link copied. It opens this species directly.",
+  copiedLink: draftId ? "Draft link copied for internal review." : "Link copied. It opens this species directly.",
   copyLink: "Copy the link to this species",
   remove: "Remove",
   removeFile: "Remove {name}",
@@ -539,11 +542,13 @@ commentForm.addEventListener('submit', async event => {
 });
 
 async function shareConcept(id) {
-  const url = new URL(location.href);
+  const url = new URL(location.pathname, location.origin);
+  if (draftId) url.searchParams.set('preview_theme_id', String(draftId));
+  if (new URLSearchParams(location.search).get('view') === 'new-companions') {
+    url.searchParams.set('view', 'new-companions');
+  }
   url.searchParams.set('species', id);
-  url.searchParams.delete('lang');
-  url.hash = '';
-  if (navigator.share) {
+  if (!draftId && navigator.share) {
     try {
       await navigator.share({ title: byId.get(id).name + ' · HENGBOT', url: url.href });
       return;

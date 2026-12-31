@@ -36,7 +36,7 @@ const envelope = (time, start, end, fade = .6) =>
   ramp((time - start) / fade) * (1 - ramp((time - end + fade) / fade));
 
 const assetBase = '/behaviours/';
-const localModelUrl = new URL('./hb-home-glance-sirius.glb', import.meta.url).href;
+const localModelUrl = new URL('./hb-sirius-studio-db7945c06b.glb', import.meta.url).href;
 const localSofaUrl = new URL('./hb-glance-sofa.glb', import.meta.url).href;
 
 function releaseTree(root) {

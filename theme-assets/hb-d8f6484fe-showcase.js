@@ -14401,9 +14401,12 @@ var Cd = (function() {
 	static async load(t, n) {
 		let r = new wu();
 		r.setMeshoptDecoder(Cd);
-		let i = await r.loadAsync(t, (e) => {
-			n && e.total && n(e.loaded / e.total);
-		});
+		// The exploded view starts its self-contained GLB while importing this module.
+		let i = typeof t?.then === "function"
+			? await r.parseAsync(await t, "")
+			: await r.loadAsync(t, (e) => {
+				n && e.total && n(e.loaded / e.total);
+			});
 		return new e(i);
 	}
 	rootAxisToWorld(e, t = new K()) {
@@ -14660,7 +14663,7 @@ var Cd = (function() {
 		}), this.loadTask);
 	}
 	async loadGeometry(e) {
-		let t = await new jo().loadAsync(e);
+		let t = typeof e === "string" ? await new jo().loadAsync(e) : e;
 		if (!t.index || t.index.count / 3 !== this.batteryTriangles) throw Error("battery-case.json does not match the shell mesh");
 		t.computeBoundingSphere(), t.computeBoundingBox(), t.boundingBox.getCenter(this.caseAnchor), this.caseAnchor.y = t.boundingBox.min.y + .001;
 		let n = new ai(t, this.rimMaterial());
@@ -15789,8 +15792,12 @@ var Nf = .22, Pf = .35, Ff = .9, If = .68, Lf = .35, Rf = .12, zf = 5.5, Bf = {
 		this.model = t, this.rig = n, this.library = r, this.face = i, this.sound = a, this.baseFace = o, this.source = new Of(t.object, r.animatedNodes), this.mixer = new $o(this.source.root);
 		let s = t.neck.getWorldPosition(new K());
 		Uf.copy(t.root.worldToLocal(s));
-		for (let e of Object.values(wf)) r.get(e);
-		for (let t of Object.values(Cf)) e.clipsOf(t).forEach((e) => r.get(e));
+		// The assembly viewer ships only the original stand pose.
+		if (r.standOnly) r.get(wf.stand);
+		else {
+			for (let e of Object.values(wf)) r.get(e);
+			for (let t of Object.values(Cf)) e.clipsOf(t).forEach((e) => r.get(e));
+		}
 		this.snap("stand");
 	}
 	static clipsOf(e) {
@@ -16172,10 +16179,10 @@ var Nf = .22, Pf = .35, Ff = .9, If = .68, Lf = .35, Rf = .12, zf = 5.5, Bf = {
 	constructor(e) {
 		this.map = e;
 	}
-	static async load(t) {
+	static async load(t, standUrl) {
 		let n = new wu();
 		n.setMeshoptDecoder(Cd);
-		let r = await n.loadAsync(`${qf}motion.glb`, (e) => {
+		let r = await n.loadAsync(standUrl || `${qf}motion.glb`, (e) => {
 			t && e.total && t(e.loaded / e.total);
 		}), i = /* @__PURE__ */ new Map();
 		for (let e of r.animations) {
@@ -16187,7 +16194,9 @@ var Nf = .22, Pf = .35, Ff = .9, If = .68, Lf = .35, Rf = .12, zf = 5.5, Bf = {
 				...t
 			});
 		}
-		return new e(i);
+		const library = new e(i);
+		library.standOnly = !!standUrl;
+		return library;
 	}
 	get(e) {
 		let t = this.map.get(e);
@@ -16221,8 +16230,12 @@ var Nf = .22, Pf = .35, Ff = .9, If = .68, Lf = .35, Rf = .12, zf = 5.5, Bf = {
 	buffers = /* @__PURE__ */ new Map();
 	active = /* @__PURE__ */ new Set();
 	wanted = [];
-	constructor(e) {
-		if (this.assetBase = e, this.enabled = localStorage.getItem(Zf) === "on", this.enabled) {
+	constructor(e, silent = false) {
+		this.assetBase = e;
+		this.enabled = false;
+		if (silent) return;
+		try { this.enabled = localStorage.getItem(Zf) === "on"; } catch {}
+		if (this.enabled) {
 			let e = () => {
 				window.removeEventListener("pointerdown", e), window.removeEventListener("keydown", e), this.enabled && this.ensureContext();
 			};
@@ -16424,7 +16437,8 @@ var Nf = .22, Pf = .35, Ff = .9, If = .68, Lf = .35, Rf = .12, zf = 5.5, Bf = {
 	height = 540;
 	controlRoot;
 	constructor(e, t) {
-		this.host = e, this.options = t, this.active = sp(t.preset) ?? "body", this.paused = t.autoplay === !1, this.reduced = t.reducedMotion ?? this.motionQuery.matches, this.controlRoot = t.controls ?? e, this.canvas.setAttribute("role", "img"), this.canvas.setAttribute("aria-label", `Sirius — ${tp[this.active]}`), this.canvas.style.cssText = "display:block;width:100%;height:100%;object-fit:contain;touch-action:pan-y;background:#080a0c", this.host.style.position ||= "relative", this.host.style.aspectRatio || (this.host.style.aspectRatio = this.mobileQuery.matches ? "4 / 3" : "16 / 9"), this.host.append(this.canvas), this.renderer = new vu({
+		if(t.canvas)this.canvas=t.canvas;
+		this.host = e, this.options = {...t}, this.active = sp(t.preset) ?? "body", this.paused = t.autoplay === !1, this.reduced = t.reducedMotion ?? this.motionQuery.matches, this.controlRoot = t.controls ?? e, this.canvas.setAttribute("role", "img"), this.canvas.setAttribute("aria-label", `Sirius — ${tp[this.active]}`), this.canvas.style.cssText = "display:block;width:100%;height:100%;object-fit:contain;touch-action:pan-y;background:#080a0c", this.host.style.position ||= "relative", this.host.style.aspectRatio || (this.host.style.aspectRatio = this.mobileQuery.matches ? "4 / 3" : "16 / 9"), this.host.append(this.canvas), this.renderer = new vu({
 			canvas: this.canvas,
 			antialias: !0,
 			alpha: !1,
@@ -16469,7 +16483,15 @@ var Nf = .22, Pf = .35, Ff = .9, If = .68, Lf = .35, Rf = .12, zf = 5.5, Bf = {
 		document.hidden && !this.capture ? (cancelAnimationFrame(this.raf), this.raf = 0) : (this.lastTime = 0, this.schedule());
 	};
 	async init() {
-		let [e, t] = await Promise.all([Dd.load(lp("models/sirius.glb")), Xf.load()]);
+		const detail = !!this.options.standUrl;
+		const bytes = this.options.modelBytes;
+		if (bytes) delete this.options.modelBytes;
+		let [e, t, pack, idle] = await Promise.all([
+			Dd.load(bytes || lp("models/sirius.glb")),
+			Xf.load(undefined, this.options.standUrl),
+			detail ? new jo().loadAsync(globalThis.HBSiriusDraft.asset("/models/battery-case.json")) : null,
+			detail ? ff.load(qf + "faces/" + Jf.calm + ".gif").catch(() => null) : null
+		]);
 		if (this.disposed) {
 			e.object.traverse((e) => {
 				e.isMesh && e.geometry.dispose();
@@ -16479,12 +16501,15 @@ var Nf = .22, Pf = .35, Ff = .9, If = .68, Lf = .35, Rf = .12, zf = 5.5, Bf = {
 		this.model = e;
 		let n = new Jd(e);
 		this.battery = new af(e), this.face = new bf(e, qf);
-		let r = new Qf(qf);
-		r.enabled = !1, this.motion = new Gf(e, n, t, this.face, r, Jf.calm), this.scene.add(e.object), await Promise.all([this.battery.ready, this.face.preload("faces", [
-			Jf.calm,
-			Jf.curious,
-			Jf.wink
-		])]);
+		let r = new Qf(qf, true);
+		if (idle) this.face.assets.set("faces/" + Jf.calm, Promise.resolve(idle));
+		r.enabled = false;
+		this.motion = new Gf(e, n, t, this.face, r, Jf.calm);
+		this.scene.add(e.object);
+		await Promise.all([
+			pack ? this.battery.load(pack) : this.battery.ready,
+			this.face.preload("faces", detail ? [Jf.calm] : [Jf.calm, Jf.curious, Jf.wink])
+		]);
 		let i = e.body.children.find((e) => e.material === this.battery.packMaterial);
 		if (!i) throw Error("The original removable battery could not be loaded.");
 		this.pack = i, this.pack.material = e.materials.shell.clone(), this.motion.snap("stand"), this.motion.setQuiet(!0), this.motion.lookWeight = 0, this.motion.lookAt(null);

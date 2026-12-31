@@ -1,6 +1,6 @@
 // Align the product story with the PRE-ORDER comparison. The Liquid
 // markup remains readable before the scene player or translations load.
-import {boxContents, kits} from './hb-e947cba40-reserve-v7-config.js?v=e3f9a7528395';
+import {boxContents, kits} from './hb-e947cba40-reserve-v7-config.js?v=6fff83f8ef61';
 
 const root = document.documentElement;
 const starter = kits.find(kit => kit.id === 'starter');

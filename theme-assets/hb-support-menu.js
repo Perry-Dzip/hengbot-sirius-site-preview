@@ -6,6 +6,13 @@
   const desktopMenus = '[data-hb-support-menu], [data-hb-cocreate-menu]';
   const compactMenus = '.hb-support-compact, .hb-cocreate-menu--compact';
 
+  function revealPreview(menu) {
+    menu.querySelectorAll('img[data-flyout-src]').forEach(image => {
+      image.src = image.dataset.flyoutSrc;
+      image.removeAttribute('data-flyout-src');
+    });
+  }
+
   // The kit page already switches to its own chapter bar. This behavior belongs
   // to the home and Sirius reading experience, including their compact menus.
   function followReading(header) {
@@ -110,6 +117,7 @@
 
     function open(entry, source) {
       if (header.inert || !entry.menu.getClientRects().length) return;
+      revealPreview(entry.menu);
       if (entry !== active) {
         close(active?.panel.contains(document.activeElement));
         for (const disclosure of compact) disclosure.open = false;
@@ -230,6 +238,7 @@
     for (const disclosure of compact) {
       disclosure.addEventListener('toggle', () => {
         if (!disclosure.open || mobileNav.hidden) return;
+        revealPreview(disclosure);
         close();
         for (const other of compact) if (other !== disclosure) other.open = false;
       });
