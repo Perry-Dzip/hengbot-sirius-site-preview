@@ -1,6 +1,6 @@
 /* A comparison is a viewing action. Only the decision buttons change a ballot. */
 const sceneCompare = (() => {
-  const keyFor = item => 'hb.sirius.scene.r6.' + item.id;
+  const keyFor = item => 'hb.sirius.scene.r6.' + item.id + (item.id==='A01F'?'.05':'');
   const labels = {old:'调整前', current:'调整后'};
   const fallback = new Map();
   let frame = '';
@@ -9,7 +9,7 @@ const sceneCompare = (() => {
     if (fallback.has(key)) return fallback.get(key);
     let data;
     try { data = JSON.parse(localStorage.getItem(key)); } catch {}
-    return {choice:['old','current'].includes(data?.choice) ? data.choice : '',
+    return {choice:['old','current'].includes(data?.choice) ? data.choice : (item.id==='A01F'?'current':''),
       note:typeof data?.note === 'string' ? data.note : ''};
   }
   function save(item, delta) {
@@ -24,7 +24,7 @@ const sceneCompare = (() => {
     if ('choice' in delta) tabs();
   }
   function report() {
-    return ['首页三图 · R6 同位对比', ...homeRefinements.map(item => {
+    return ['首页三图 · 赛事 05 与其他场景', ...homeRefinements.map(item => {
       const {choice,note} = read(item);
       return item.id + ' ' + item.scene + ' · ' + (labels[choice] || '待选') +
         (note.trim() ? '\n备注 · ' + note.trim() : '');

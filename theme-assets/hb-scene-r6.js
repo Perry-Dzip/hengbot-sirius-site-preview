@@ -53,28 +53,28 @@ const homeRefinements = [
   },
   {
     "id": "A01F",
-    "name": "红桥下警戒对峙",
+    "name": "05 · 回身迎击",
     "scene": "赛事对抗",
     "key": "scene-arena",
     "old": {
-      "desktop": "hb-scene-1230-r5-a01f.webp",
-      "mobileLandscape": "hb-scene-1230-r5-a01f-sm.webp",
-      "mobilePortrait": "hb-scene-1230-r5-a01f-sm.webp",
-      "thumb": "hb-scene-1230-r5-a01f-thumb.webp",
-      "desktop4k": "hb-scene-1230-r5-a01f.webp"
-    },
-    "current": {
       "desktop4k": "hb-scene-1230-r6-a01f-4k.webp",
       "desktop": "hb-scene-1230-r6-a01f.webp",
       "mobileLandscape": "hb-scene-1230-r6-a01f-sm.webp",
       "mobilePortrait": "hb-scene-1230-r6-a01f-portrait.webp",
       "thumb": "hb-scene-1230-r6-a01f-thumb.webp"
     },
+    "current": {
+      "desktop4k": "hb-arena-1231-05-4k.webp",
+      "desktop": "hb-arena-1231-05.webp",
+      "mobileLandscape": "hb-arena-1231-05-sm.webp",
+      "mobilePortrait": "hb-arena-1231-05-portrait.webp",
+      "thumb": "hb-arena-1231-05-sm.webp"
+    },
     "beforePosition": [
       52,
       70
     ],
-    "alt": "窗光照进红桥赛场，哮天半蹲警戒，面对伸出夹爪的轮式机器人。",
-    "description": "哮天压低前身，和带夹爪的轮式机器人正面相遇。"
+    "alt": "窗光落在红桥赛场，哮天回身抬起前爪，迎向驶来的轮式机器人。",
+    "description": "赛场 05 已用于首页。左右切换可对照上一版的正面对峙。"
   }
 ];

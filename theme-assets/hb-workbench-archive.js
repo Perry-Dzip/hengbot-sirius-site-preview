@@ -34,7 +34,7 @@ const desk=(()=>{
  let lastKey='',lastFlag=null;
  document.querySelector('.wb-skip').onclick=e=>{e.preventDefault();$('#view').focus({preventScroll:true})};
  const navLink=(key,label,ico='',end='')=>`<a href="#${key}" data-wb-go="${key}"${key===active?' aria-current="page"':''}>${ico?icon(ico):''}<span>${label}</span>${end}</a>`;
- const tagFor=(key,review)=>review.find(x=>x.key===key)?.done===false?'待选':(key.startsWith('scene-')||key.startsWith('blog-'))?'本机已选':
+ const tagFor=(key,review)=>key==='launch'?'验收':key.startsWith('launch-')&&review.find(x=>x.key===key)?.done?'已选':review.find(x=>x.key===key)?.done===false?'待选':(key.startsWith('scene-')||key.startsWith('blog-'))?'本机已选':
    ['heroes','display'].includes(key)?'预览':key==='companions'?'06 · 已采用':key==='kit-art'?'04 · 已采用':
    ['bionic','autonomy'].includes(key)?'03 · 已采用':['exploded','design-copy'].includes(key)?'已采用':'归档';
  const entries=(track,review)=>{
@@ -45,7 +45,7 @@ const desk=(()=>{
      case 'images':return [...homeRefinements.map(i=>page(i.key)),page('companions'),item('kit-art','套装图','box'),item('shortlist','上版终选图集','photo','历史记录'),
        ...sceneRows.map(row=>item(row.keys[0],row.title,row===captionRow?'file':'stack',row.when,row.keys)),
        item('depth-board','景深版图集','folder'),item('history-board','上版图集','folder')];
-     case 'frontend':return [page('exploded'),item('design-copy','部件文案'),item('heroes','首页 Hero','film'),item('display','大屏预览','screen')];
+     case 'frontend':return [...reviewDesk.routes.map(page),page('exploded'),item('design-copy','部件文案'),item('heroes','首页 Hero','film'),item('display','大屏预览','screen')];
      case 'motion':return [item('autonomy','玩球动效','film'),item('bionic','仿生特写','film')];
    }
  };
@@ -161,6 +161,7 @@ const desk=(()=>{
    const todo=review.filter(r=>!r.done);
    v.innerHTML=`<section class="wb-dash">
      <div class="wb-intro"><h1>选稿概览</h1><p>按任务进入对应会话的选稿区。复制清单时，负责会话会一起带上。</p></div>
+     ${reviewDesk.active?'<a href="#launch" class="lr-entry"><b>上线前检查</b><span>首屏、预售价、调研与账户　→</span></a>':''}
      <div class="wb-hubs">${tracks.map(t=>{
        const n=remaining(t,review);
        return `<a href="#${t.key}"><div>${icon(t.icon,21)}<h2>${t.title}</h2>${n?`<small>${n} 项待选</small>`:''}${icon('arrow',17)}</div>
