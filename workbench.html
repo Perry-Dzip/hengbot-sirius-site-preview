@@ -75,6 +75,7 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <link rel="stylesheet" href="./theme-assets/hb-workbench-archive.css?v=0155d6060006">
 <link rel="stylesheet" href="./theme-assets/hb-scene-compare.css?v=69857624a4e4">
 <link rel="stylesheet" href="./theme-assets/hb-launch.css?v=63434f6055f2">
+<link rel="stylesheet" href="./theme-assets/hb-ops-27.css?v=97951154d618">
 </head>
 <body class="wb">
 <a class="wb-skip" href="#view">跳到当前内容</a>
@@ -119,6 +120,8 @@ dialog#summary{width:min(540px,92vw)}#output{margin-bottom:16px;min-height:200px
 <script src="./theme-assets/hb-scene-choices.js?v=494795138f13"></script>
 <script src="./theme-assets/hb-scene-r6.js?v=7fc33332c03e"></script>
 <script src="./theme-assets/hb-launch.js?v=3abf14838f1d"></script>
+<template id="hb-ops-feed" data-url="./theme-assets/hb-ops-27.bin?v=b1bb353b800e"></template>
+<script src="./theme-assets/hb-ops-27.js?v=cf4169582730"></script>
 <script src="./theme-assets/hb-scene-compare.js?v=faf36aca8f7b"></script>
 <script src="./theme-assets/hb-scene-review.js?v=960c5328143e"></script>
 <script src="./theme-assets/hb-scene-retouch-data.js?v=49ffb09cba0c"></script>
@@ -248,9 +251,11 @@ const historyKeys=priorReview.keys.map(archiveLink);
 const editorial=window.makeBlogReview?.({show,refresh:tabs,summary:()=>summary('blog')});
 const otherPets=typeof createCompanionReview==='function'?createCompanionReview(storeKey,pages,tabs,()=>summary('companions')):null;
 const reviewDesk=window.HBLaunch||{routes:[],reviews:()=>[],summary:()=>'',exit(){}};
+const opsDesk=window.HBOps||{active:false,reviews:()=>[],exit(){},summary:()=>''};
 function reviewList(){
   const pages=[{key:'exploded',label:'部件拆解动效',done:true,art:'box'}];
   pages.push(...reviewDesk.reviews());
+  pages.push(...opsDesk.reviews());
   pages.push(...homeRefinements.map(i=>({key:i.key,label:i.scene,channel:'首页精修 · '+i.id,done:!!sceneCompare.read(i).choice,art:'photo'})));
   if(otherPets)pages.push({key:otherPets.key,label:'新物种探索',channel:'首页过渡 · 6 套图文',done:true,art:'photo'});
   if(editorial){
@@ -260,6 +265,7 @@ function reviewList(){
   return pages;
 }
 const tracks=[
+  ...(opsDesk.active?[{key:'ops',title:'活动运营',owner:'运营',icon:'clock',description:'情人节组合与 2027 年活动节奏',routes:opsDesk.routes}]:[]),
   {key:'seo',title:'SEO',owner:'网站-SEO',icon:'file',description:'BLOG-007 · 粗稿 1 中英审阅　/　006 · 已发布',routes:editorial?.keys||[]},
   {key:'images',title:'图片处理',owner:'运营-图片处理',icon:'photo',description:'首页场景与图文、新物种、套装图',
     routes:[...homeRefinements.map(i=>i.key),'companions','kit-art','shortlist',...photoGroups.map(g=>g.key),...retouch.keys,...historyKeys,...depthKeys,...finalReview.keys,...captions.keys]},
@@ -819,6 +825,8 @@ function render(entry){
   otherPets?.dispose();priorReview.dispose();depthReview.dispose();finalReview.dispose();
   view.querySelector('.sc-review')?.dispatchEvent(new Event('dispose'));
   reviewDesk.exit();
+  opsDesk.exit();
+  if(opsDesk.active&&(active==='ops'||opsDesk.routes.includes(active))){opsDesk.mount(view,active,tabs,()=>summary());return}
   if(reviewDesk.routes.includes(active)){reviewDesk.mount(view,active,tabs);return}
   if(homeRefinements.some(i=>i.key===active)){sceneCompare.mount(view,active);return}
   if(otherPets?.key===active){otherPets.mount(view);return}
@@ -909,6 +917,7 @@ function summary(mode){
     const v=votes[g.key];return g.title+' · '+(v.index<0?'已归档':choiceLabel(g.items[v.index],v.index))+note(v.note);
   };
   const groups={
+    ops:[opsDesk.summary()],
     seo:[editorial?.summary()],
     images:[sceneCompare.summary(),otherPets?.summary(),'首页场景 · 选定文案\n'+sceneText,'套装图 · 已定稿\n'+work(info.find(g=>g.key==='kit-art'))],
     frontend:[reviewDesk.summary(),'部件拆解动效 · 已定稿 · 聚焦与分解'+note(votes.exploded.note),
@@ -953,7 +962,7 @@ function summary(mode){
       if(!scoped&&include.checked&&records[t.key])parts.push('归档记录与本机备注',...records[t.key]);
       return parts.filter(Boolean).join('\n\n');
     });
-    include.closest('label').hidden=!!scoped||scope.value==='seo';
+    include.closest('label').hidden=!!scoped||scope.value==='seo'||scope.value==='ops';
     $('#summary h2').textContent=({blog:'博客选题',true:'首页场景文案',companions:'新物种探索'})[mode]||'选稿清单';
     $('#output').value='Sirius 官网选稿\n'+blocks.join('\n\n——————————\n\n');
     $('#output').scrollTop=0;
@@ -995,7 +1004,7 @@ window.onpopstate=()=>{
   desk.setDrawer(false);active=fromUrl();render();
 };
 </script>
-<script src="./theme-assets/hb-workbench-archive.js?v=d1680f724053"></script>
+<script src="./theme-assets/hb-workbench-archive.js?v=83108cc373b9"></script>
 <script>render();</script>
 </body>
 </html>

@@ -41,6 +41,7 @@ const desk=(()=>{
    const item=(key,label,ico='file',suffix=tagFor(key,review),keys=[key])=>({key,label,ico,suffix,keys});
    const page=key=>{const r=review.find(x=>x.key===key);return item(key,(r.short||'')+r.label,r.art)};
    switch(track.key){
+     case 'ops':return track.routes.map(key=>{const r=review.find(x=>x.key===key);return item(key,r.label,r.art,r.done?'已选':'待选')});
      case 'seo':return track.routes.map(page);
      case 'images':return [...homeRefinements.map(i=>page(i.key)),page('companions'),item('kit-art','套装图','box'),item('shortlist','上版终选图集','photo','历史记录'),
        ...sceneRows.map(row=>item(row.keys[0],row.title,row===captionRow?'file':'stack',row.when,row.keys)),
